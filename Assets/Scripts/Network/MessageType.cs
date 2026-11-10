@@ -4,11 +4,16 @@ namespace GunGunAZ.Network {
         JoinRoom,
         KickPlayer,
         ChangeMap,
+        StartGame,
+        UpdateItems,
         // S2c message type
         JoinAccepted,
         JoinRejected,
         PlayerJoined,
         PlayerLeft,
-        MapChanged
+        MapChanged,
+        GameStarting,
+        GameCountdownAborted,
+        GameStarted
     }
 }

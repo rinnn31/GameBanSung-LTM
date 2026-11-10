@@ -1,4 +1,5 @@
-﻿using GunGunAZ.GameCore.Data;
+﻿using GunGi.Network.Packets;
+using GunGunAZ.GameCore.Data;
 using GunGunAZ.Network;
 using GunGunAZ.Network.Packets;
 using GunGunAZ.Shared;
@@ -23,7 +24,11 @@ namespace GunGunAZ.GameCore {
 
         public event Action JoinAccepted;
         public event Action<int, PlayerData> PlayerJoined;
+        public event Action<int> PlayerLeft;
         public event Action<string> MapChanged;
+        public event Action<int> GameStarting;
+        public event Action GameStarted;
+        public event Action GameCountdownAborted;
 
         public void Connect(string host, int port, PlayerData player) {
             if (IsRunning()) {
@@ -42,11 +47,28 @@ namespace GunGunAZ.GameCore {
 
             _endpoint.Subscribe<S2CJoinAcceptedPacket>((id, packet) => HandleJoinAccepted(id, packet, player));
             _endpoint.Subscribe<S2CPlayerJoinedPacket>(HandlePlayerJoined);
-            _endpoint.Subscribe<S2CMapChangedPacket>(HandleMapChanged);
+            _endpoint.Subscribe<S2CPlayerLeftPacket>(HandlePlayerLeft);
 
+            _endpoint.Subscribe<S2CMapChangedPacket>(HandleMapChanged);
+            _endpoint.Subscribe<S2CGameStartingPacket>((id, packet) => GameStarting?.Invoke(packet.SecondsToStart));
+            _endpoint.Subscribe<S2CGameCountdownAbortedPacket>((id, packet) => GameCountdownAborted?.Invoke());
             transport.StartClient();
             transport.Connect(host, port);
         }
+
+        public void Close() {
+            _endpoint.Close();
+            _endpoint = null;
+
+            Players = null;
+            SelectedMapId = null;
+            IsHost = false;
+            HostPlayerName = null;
+            ClientPlayer = null;
+            PlayerItems.Clear();
+        }
+
+        public int Port => _endpoint.Transport.GetLocalPort();
 
         public bool IsRunning() => _endpoint != null && _endpoint.Transport.IsRunning;
 
@@ -54,11 +76,9 @@ namespace GunGunAZ.GameCore {
             _endpoint?.Poll();
         }
 
+        #region Server To Client
         private void HandleJoinAccepted(int peerId, S2CJoinAcceptedPacket packet, PlayerData player) {
             Players = packet.Players;
-            for (int i = 0; i< 4; i++) {
-                Debug.Log($"Player {i}: {Players[i] != null}");
-            }
             SelectedMapId = packet.SelectedMapId;
 
             ClientPlayer = player;
@@ -74,12 +94,24 @@ namespace GunGunAZ.GameCore {
             PlayerJoined?.Invoke(packet.PlayerSlotIdx, packet.Player);
         }
 
+        private void HandlePlayerLeft(int peerId, S2CPlayerLeftPacket packet) {
+            for (int i = 0; i < Players.Length; i++) {
+                if (Players[i].PlayerName.ToLower() == packet.PlayerName.ToLower()) {
+                    Players[i] = null;
+                    PlayerLeft?.Invoke(i);
+                }
+            }
+        }
+
         private void HandleMapChanged(int peeId, S2CMapChangedPacket packet) {
             SelectedMapId = packet.NewMapId;
 
             MapChanged?.Invoke(SelectedMapId);
         }
 
+        #endregion
+
+        #region Client To Server
         public void RequestChangeMap(int delta) {
             if (IsHost) {
                 _endpoint.SendToAll(new C2SChangeMapPacket() { Delta = delta });
@@ -90,5 +122,17 @@ namespace GunGunAZ.GameCore {
             PlayerItems.Clear();
             PlayerItems.AddRange(items);
         }
+
+        public void RequestStartGame() {
+            if (IsHost) {
+                _endpoint.SendToAll(new C2SStartGamePacket());
+            }
+        }
+
+        public void RequestUpdateItems(List<string> items) {
+            _endpoint.SendToAll(new C2SUpdateItemPacket() { Items = items });
+        }
+
+        #endregion
     }
 }

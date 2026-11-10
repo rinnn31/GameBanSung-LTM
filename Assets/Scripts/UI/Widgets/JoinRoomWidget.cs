@@ -12,6 +12,7 @@ namespace GunGunAZ.UI.Widgets {
         public GameObject PnStateDialog;
 
         public event Action<string, int> JoinRoomPressed;
+        public event Action WidgetClosed;
 
         private void Start() {
             BtnJoin.onClick.AddListener(() => {
