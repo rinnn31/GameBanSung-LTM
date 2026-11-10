@@ -7,5 +7,7 @@
         public static readonly int MaxConnection = 4;
 
         public static readonly int MaxItemSlots = 6;
+
+        public static readonly int SecondsToStart = 5;
     }
 }

@@ -38,7 +38,7 @@ namespace GunGunAZ.UI.Scenes {
             });
 
             joinRoomWidget.JoinRoomPressed += (host, port) => JoinRoom(host, port);
-
+            joinRoomWidget.WidgetClosed += () => gameObject.SetActive(true);
             LoadPlayerData();
         }
 
@@ -88,6 +88,7 @@ namespace GunGunAZ.UI.Scenes {
             };
             Action<string> tempDisconnectedHandler = (reason) => {
                 stateReportWidget.SetStatus("Lỗi kết nối: " + reason, StateType.Result, () => {
+                    client.Close();
                     gameObject.SetActive(true);
                 });
             };
