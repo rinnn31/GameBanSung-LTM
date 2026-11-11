@@ -1,41 +1,44 @@
-# Game Unity 2D bắn súng theo lượt kiểu Worms – Chơi LAN
+# GunGunAZ – Game Unity 2D bắn súng theo lượt – Chơi LAN
 
 ## 1. Tổng quan
 
-Game 2D bắn súng theo lượt, lấy cảm hứng từ Worms. Hỗ trợ tối đa 4 người chơi trong cùng mạng LAN/Wi-Fi trên nền tảng **PC (Windows)**. Mỗi người chơi điều khiển 1 worm trong trận đấu.
+Game 2D bắn súng theo lượt, lấy cảm hứng từ Worms. Hỗ trợ tối đa 4 người chơi trong cùng mạng LAN/Wi-Fi trên nền tảng **PC (Windows)**. Mỗi người chơi (`Player`) điều khiển 1 nhân vật của mình trong trận.
 
 **Tính năng chính**
 
 | # | Màn hình / Tính năng | Mô tả |
-| - | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 1 | Main Menu                | Đổi tên người chơi, dò host trong mạng, tạo phòng, kết nối tới phòng qua IP thủ công hoặc discovery |
-| 2 | Lobby                    | Danh sách người chơi trong phòng, nút Bắt đầu (chỉ host bấm được, yêu cầu $\ge 2$ người) |
-| 3 | Game                     | Bắn theo lượt, di chuyển trái/phải có giới hạn (không nhảy, có gió), căn góc bằng phím Lên/Xuống, giữ phím Space để nạp lực, đạn nổ phá địa hình, gây sát thương |
-| 4 | Game Over                | Hiển thị người chiến thắng, tùy chọn quay lại Lobby/Menu |
+| - | -------------------- | ----- |
+| 1 | Main Menu | Nhập tên người chơi, tạo phòng (host) hoặc kết nối tới phòng bằng IP:Port |
+| 2 | Lobby | Danh sách người chơi (slot 0 là host), host đổi map, host bấm Bắt đầu (yêu cầu $\ge 2$ người) → đếm ngược `SecondsToStart` giây rồi vào trận |
+| 3 | Customize | Mỗi người chọn tối đa `MaxItemSlots` item (kéo-thả từ danh sách nguồn vào ô) trước khi bắt đầu |
+| 4 | Game | Bắn theo lượt: di chuyển trái/phải, chỉnh góc bắn, giữ Space nạp lực, thả để bắn, có gió |
+| 5 | Game Over | Hiển thị người thắng cuộc, quay về Lobby/Menu |
 
-**Ngoài phạm vi MVP**: vũ khí đa dạng, dây thừng, nước/chết đuối, chat trong game, internet/relay, bot AI, nhảy, đội (team), lưu replay.
+**Ngoài phạm vi MVP**: vũ khí đa dạng, sử dụng item trong trận, dây thừng, nước/chết đuối, chat, internet/relay, bot AI, nhảy, đội (team), replay, dò host tự động (discovery).
 
 **Tiêu chí hoàn thành MVP (Definition of Done)**
-- 2–4 máy Windows trong cùng LAN tạo phòng, tìm phòng, vào phòng và chơi trọn một trận từ Lobby đến Game Over.
-- Trạng thái worm, HP, lượt chơi, địa hình trên mọi máy giống nhau (server là nguồn sự thật).
-- Người chơi rớt mạng giữa trận không làm treo trận đấu.
+
+- 2–4 máy Windows trong cùng LAN tạo phòng, vào phòng và chơi trọn một trận từ Lobby đến Game Over.
+- Vị trí, HP, lượt chơi, gió trên mọi máy giống nhau (server là nguồn sự thật).
+- Người chơi thoát/rớt mạng giữa trận không làm treo trận đấu.
 - Có bản build Windows chạy độc lập (không cần Unity Editor).
 
 ---
 
-## 2. Công nghệ đề xuất
+## 2. Công nghệ
 
-| Hạng mục | Lựa chọn | Lý do |
-| - | - | - |
-| Unity | Unity 6 | Ổn định, hỗ trợ 2D tốt |
-| Nền tảng | Windows (PC) | Tối ưu hóa input bàn phím/chuột và cấu hình mạng cục bộ |
-| Render | URP 2D | Nhẹ, hiệu năng cao, đủ dùng cho placeholder art |
-| Mạng (transport) | **LiteNetLib** (UDP, thuần C#) | Có sẵn NetManager, broadcast discovery, reliable/unreliable channel, dễ tự viết giao thức |
-| Serialize | Tự viết `NetDataWriter/Reader` (LiteNetLib) | Gói tin nhỏ gọn, kiểm soát hoàn toàn |
-| Input | Unity Input System hoặc Input cũ | Đọc phím Space, Lên/Xuống, Trái/Phải |
-| UI | uGUI + TextMeshPro + Custom Font | Xây dựng giao diện Menu, Lobby, HUD đơn giản |
-| Lưu trữ cục bộ | `PlayerPrefs` | Lưu tên người chơi, âm lượng |
-| Kiểm thử logic | Unity Test Framework (EditMode) | Test `TerrainMask`, `WormSim`, `ProjectileSim` không cần chạy scene |
+| Hạng mục | Lựa chọn | Ghi chú |
+| -------- | -------- | ------- |
+| Unity | Unity 6 | |
+| Nền tảng | Windows (PC) | |
+| Render | URP 2D | |
+| Mạng (transport) | **LiteNetLib** (UDP) | Bọc qua `LiteNetTransport` |
+| Lớp gói tin | `NetEndpoint` + `INetMessage` | `Subscribe<T>` đăng ký handler theo kiểu packet, `Send(peerId, packet)`, `SendToAll(packet)`, `Disconnect(peerId, reason)`, `Poll()` |
+| Async | **UniTask** (Cysharp) | Dùng cho đếm ngược, tác vụ chờ |
+| Dữ liệu cấu hình | ScriptableObject (`ItemDataList`, `MapDataList`) | Gắn vào `GameManager` |
+| Input | Unity Input System hoặc Input cũ | Trái/Phải (A/D), Lên/Xuống, Space |
+| UI | uGUI + TextMeshPro | |
+| Lưu cục bộ | `PlayerPrefs` | Tên người chơi, âm lượng |
 
 ---
 
@@ -44,363 +47,430 @@ Game 2D bắn súng theo lượt, lấy cảm hứng từ Worms. Hỗ trợ tố
 ### 3.1 Mô hình: Host = Server + Client (Listen Server)
 
 ```
-┌──────────────────── Máy Host ────────────────────┐        ┌──── Máy Client ────┐
-│  ┌────────────┐   in-process   ┌──────────────┐  │  UDP   │  ┌──────────────┐  │
-│  │ GameServer │◄──────────────►│ GameClient   │  │◄──────►│  │ GameClient   │  │
-│  │ (logic)    │  (LocalLink)   │ (render/input│  │        │  │ (render/input│  │
-│  └────────────┘                │  /UI)        │  │        │  │  /UI)        │  │
-│                                └──────────────┘  │        │  └──────────────┘  │
-└──────────────────────────────────────────────────┘        └────────────────────┘
+┌──────────────────── Máy Host ─────────────────────┐        ┌──── Máy Client ────┐
+│  GameManager (MonoBehaviour, singleton,           │        │  GameManager       │
+│               DontDestroyOnLoad)                  │        │                    │
+│   ├─ GameServer (C# thuần)  ◄── UDP loopback ──┐  │  UDP   │   └─ GameClient    │
+│   └─ GameClient (C# thuần)  ───────────────────┘  │◄──────►│                    │
+└───────────────────────────────────────────────────┘        └────────────────────┘
 ```
+
+- `GameManager` giữ `Server` và `Client`, gọi `Server.Update()` và `Client.Update()` mỗi frame (mỗi hàm gọi `_endpoint.Poll()`).
+- Host chạy cả `GameServer` lẫn `GameClient`; `GameClient` của host kết nối tới server của chính nó qua `127.0.0.1:<port>` như mọi client khác (không có đường tắt in-process).
+- `GameServer.Start()` mở cổng ngẫu nhiên (`StartServer(0)`); host đọc cổng bằng `GetServerPort()` để hiển thị cho người khác nhập.
 
 **Nguyên tắc**
 
-1. **Server là nguồn sự thật duy nhất (authoritative)**: vị trí worm, HP, lượt chơi, kết quả đạn, vụ nổ, trạng thái địa hình, gió.
-2. **Client chỉ**: gửi *Input/Intent* (di chuyển, góc, lực, bắn), nhận *Event/Snapshot* và render.
-3. **Host cũng có một GameClient** kết nối tới GameServer của chính nó qua `LocalTransport` (không qua socket) để dùng chung code path với client thường.
-4. Code của `GameServer` **không được tham chiếu** `UnityEngine.MonoBehaviour/Renderer/UI`. Chỉ dùng struct thuần C# + `Vector2`.
-5. Mọi thao tác của client đều được server **kiểm tra hợp lệ** (đúng lượt, còn `moveBudget`, góc/lực trong giới hạn) trước khi áp dụng.
+1. **Server là nguồn sự thật duy nhất (authoritative)**: vị trí, hướng, góc, HP, lượt, gió, đạn, địa hình, ai còn sống.
+2. **Client chỉ** gửi *Input/Intent* (di chuyển, góc, bắn) và render theo *Event* nhận từ server.
+3. Mọi input đều được server kiểm tra hợp lệ (đúng lượt, còn `moveBudget`, góc/lực trong giới hạn, chưa bắn trong lượt) trước khi áp dụng.
+4. Định danh người chơi trong trận là **`PlayerSlotIdx`** (chỉ số slot 0..3, trùng với chỉ số trong mảng `Players`), không dùng `peerId` ở phía client.
+5. `GameServer` và code logic trận **không** kế thừa `MonoBehaviour`, không dùng UI/Renderer. (Cho phép `Vector2`, `Debug.Log`.)
 
-### 3.2 Phân tách tầng
-
-```
-Presentation (Unity)    : Scenes, Prefabs, UI, Camera, VFX, Audio
-Client logic            : ClientGameController, InputHandler, Interpolation
-Network (shared)        : Messages, Serializer, Transport, Discovery
-Server logic (pure C#)  : MatchState, TurnManager, WormSim, ProjectileSim, TerrainMask, DamageSystem
-Shared                  : Constants, Enums, Config
-```
-
-**Quy tắc phụ thuộc**: `Presentation → Client logic → Network ← Server logic`, tất cả đều có thể dùng `Shared`. `Server logic` **không** phụ thuộc `Presentation` hay `Client logic`.
-
-*(Lưu ý: Dự án không sử dụng Assembly Definition trong Unity 6 theo thỏa thuận ban đầu, cấu trúc được quản lý thông qua quy ước đặt tên thư mục và namespace.)*
-
-### 3.3 Cấu trúc thư mục dự án
+### 3.2 Phân tầng
 
 ```
-WormsLAN/
+Presentation (Unity)  : Scenes, Prefabs, UI, Camera, VFX, Audio, Views
+Client logic          : GameClient, ClientGameController, InputHandler, Interpolation
+Network               : NetEndpoint, LiteNetTransport, Packets
+Server logic (C#)     : GameServer, MatchState, TurnManager, PlayerSim, ProjectileSim, DamageSystem
+Shared                : Constants, GameConfig, PlayerData, TerrainMask, TerrainLoader
+```
+
+**Quy tắc phụ thuộc**: `Presentation → Client logic → Network ← Server logic`; tất cả có thể dùng `Shared`. Server logic không phụ thuộc Presentation/Client logic. Không dùng Assembly Definition; cấu trúc được giữ bằng thư mục và namespace.
+
+### 3.3 Cấu trúc thư mục
+
+`[có]` = đã có trong project, `[mới]` = sẽ thêm cho gameplay.
+
+```
+GunGunAZ/
 ├── Assets/
 │   ├── _Project/
-│   │   ├── Art/
-│   │   │   ├── Maps/                    # PNG bản đồ (Read/Write Enabled)
-│   │   │   ├── Sprites/                 # Placeholder worm, đạn, hiệu ứng nổ
-│   │   │   └── UI/                      # Icon, nền, custom font (TMP Font Asset)
-│   │   ├── Audio/
-│   │   │   ├── BGM/                     # Nhạc nền menu, nhạc trận đấu
-│   │   │   └── SFX/                     # Bấm nút, bước chân, bắn, nổ, va chạm
+│   │   ├── Art/ (Maps, Sprites, UI)
+│   │   ├── Audio/ (BGM, SFX)
 │   │   ├── Prefabs/
-│   │   │   ├── Worm.prefab
-│   │   │   ├── Projectile.prefab
-│   │   │   ├── ExplosionVFX.prefab
-│   │   │   └── UI/                      # PlayerListItem, RoomListItem, ...
+│   │   │   ├── Player.prefab            [mới]
+│   │   │   ├── Projectile.prefab        [mới]
+│   │   │   ├── ExplosionVFX.prefab      [mới]
+│   │   │   └── UI/
 │   │   ├── Scenes/
 │   │   │   ├── MainMenu.unity
 │   │   │   ├── Lobby.unity
-│   │   │   ├── Game.unity
-│   │   │   └── GameOver.unity
+│   │   │   ├── Customize.unity
+│   │   │   └── Game.unity               [mới]  (GameOver là panel trong scene Game)
 │   │   ├── Scripts/
-│   │   │   ├── Shared/                  # Dùng chung cho client và server
-│   │   │   │   ├── Constants.cs
-│   │   │   │   ├── Enums.cs
-│   │   │   │   └── GameConfig.cs
+│   │   │   ├── GameCore/
+│   │   │   │   ├── Data/
+│   │   │   │   │   ├── ItemData.cs                [có]
+│   │   │   │   │   ├── ItemDataList.cs            [có]
+│   │   │   │   │   ├── MapData.cs                 [có]
+│   │   │   │   │   ├── MapDataList.cs             [có]
+│   │   │   │   │   ├── PlayerData.cs              [có]  (thông tin lobby: tên, ...)
+│   │   │   │   │   └── PlayerIngameData.cs        [có → mở rộng]
+│   │   │   │   ├── Match/                         [mới]  (server logic thuần C#)
+│   │   │   │   │   ├── MatchState.cs
+│   │   │   │   │   ├── TurnManager.cs
+│   │   │   │   │   ├── PlayerSim.cs
+│   │   │   │   │   ├── ProjectileSim.cs
+│   │   │   │   │   └── DamageSystem.cs
+│   │   │   │   ├── GameClient.cs                  [có → thêm xử lý gameplay]
+│   │   │   │   ├── GameServer.cs                  [có → thêm phase MainGame]
+│   │   │   │   └── GameManager.cs                 [có]
 │   │   │   ├── Network/
-│   │   │   │   ├── NetworkManager.cs
-│   │   │   │   ├── ITransport.cs
-│   │   │   │   ├── LiteNetTransport.cs
-│   │   │   │   ├── LocalTransport.cs    # Host-client in-process
-│   │   │   │   ├── Discovery/
-│   │   │   │   │   ├── HostBroadcaster.cs
-│   │   │   │   │   └── HostScanner.cs
-│   │   │   │   └── Messages/
-│   │   │   │       ├── INetMessage.cs
-│   │   │   │       ├── MessageType.cs
-│   │   │   │       ├── ClientToServer.cs
-│   │   │   │       └── ServerToClient.cs
-│   │   │   ├── Server/                  # Pure C#, KHÔNG dùng UnityEngine.MonoBehaviour/UI
-│   │   │   │   ├── GameServer.cs
-│   │   │   │   ├── MatchController.cs
-│   │   │   │   ├── MatchState.cs
-│   │   │   │   ├── TurnManager.cs
-│   │   │   │   ├── WormSim.cs
-│   │   │   │   ├── ProjectileSim.cs
-│   │   │   │   ├── TerrainMask.cs
-│   │   │   │   └── DamageSystem.cs
-│   │   │   ├── Client/
-│   │   │   │   ├── GameClient.cs
-│   │   │   │   ├── ClientGameController.cs
-│   │   │   │   ├── InputHandler.cs
-│   │   │   │   ├── Interpolation.cs
-│   │   │   │   └── CameraFollow.cs
+│   │   │   │   ├── Packets/
+│   │   │   │   │   ├── C2SJoinRoomPacket.cs               [có]
+│   │   │   │   │   ├── C2SChangeMapPacket.cs              [có]
+│   │   │   │   │   ├── C2SUpdateItemPacket.cs             [có]
+│   │   │   │   │   ├── C2SStartGamePacket.cs              [có]
+│   │   │   │   │   ├── S2CJoinAcceptedPacket.cs           [có]
+│   │   │   │   │   ├── S2CPlayerJoinedPacket.cs           [có]
+│   │   │   │   │   ├── S2CPlayerLeftPacket.cs             [có]
+│   │   │   │   │   ├── S2CMapChangedPacket.cs             [có]
+│   │   │   │   │   ├── S2CGameStartingPacket.cs           [có]
+│   │   │   │   │   ├── S2CGameCountdownAbortedPacket.cs   [có]
+│   │   │   │   │   ├── S2CGameStartedPacket.cs            [có]
+│   │   │   │   │   ├── C2SMoveInputPacket.cs              [mới]
+│   │   │   │   │   ├── C2SAimPacket.cs                    [mới]
+│   │   │   │   │   ├── C2SFirePacket.cs                   [mới]
+│   │   │   │   │   ├── S2CTurnStartPacket.cs              [mới]
+│   │   │   │   │   ├── S2CPlayerMoveStatePacket.cs        [mới]
+│   │   │   │   │   ├── S2CPlayerAimPacket.cs              [mới]
+│   │   │   │   │   ├── S2CPlayerFirePacket.cs             [mới]
+│   │   │   │   │   ├── S2CPlayerPositionPacket.cs         [mới]
+│   │   │   │   │   └── S2CPlayerLostPacket.cs             [mới]
+│   │   │   │   ├── INetMessage.cs                 [có]
+│   │   │   │   ├── LiteNetTransport.cs            [có]
+│   │   │   │   ├── MessageType.cs                 [có → thêm id cho packet mới]
+│   │   │   │   └── NetEndpoint.cs                 [có]
+│   │   │   ├── Shared/
+│   │   │   │   ├── Terrain/
+│   │   │   │   │   ├── TerrainLoader.cs           [có]
+│   │   │   │   │   └── TerrainMask.cs             [có]
+│   │   │   │   ├── Constants.cs                   [có]
+│   │   │   │   └── GameConfig.cs                  [mới]  (thông số gameplay, mục 6.4)
 │   │   │   └── UI/
-│   │   │       ├── MainMenuController.cs
-│   │   │       ├── LobbyController.cs
-│   │   │       ├── HUDController.cs
-│   │   │       ├── AimIndicatorView.cs
-│   │   │       ├── GameOverPanel.cs
-│   │   │       ├── Views/
-│   │   │       │   ├── TerrainView.cs
-│   │   │       │   ├── WormView.cs
-│   │   │       │   └── ProjectileView.cs
-│   │   │       └── Audio/
-│   │   │           └── AudioManager.cs
-│   │   ├── Settings/                    # URP 2D Renderer, Input Actions
-│   │   └── Tests/
-│   │       └── EditMode/                # TerrainMaskTests, WormSimTests, ProjectileSimTests
-│   ├── Plugins/
-│   │   └── LiteNetLib/                  # Thư viện LiteNetLib
-│   └── TextMesh Pro/                    # TMP Essentials
+│   │   │       ├── Helpers/
+│   │   │       │   ├── ParallaxController.cs      [có]
+│   │   │       │   ├── SlotUIHandler.cs           [có]
+│   │   │       │   └── SourceItemDragHandler.cs   [có]
+│   │   │       ├── Scenes/
+│   │   │       │   ├── CustomizeScene.cs          [có]
+│   │   │       │   ├── LobbyScene.cs              [có]
+│   │   │       │   └── GameScene.cs               [mới]
+│   │   │       └── Game/                          [mới]
+│   │   │           ├── ClientGameController.cs    (áp dụng event vào view)
+│   │   │           ├── InputHandler.cs
+│   │   │           ├── Interpolation.cs
+│   │   │           ├── CameraFollow.cs
+│   │   │           ├── HUDController.cs
+│   │   │           ├── AimIndicatorView.cs
+│   │   │           ├── GameOverPanel.cs
+│   │   │           └── Views/ (TerrainView, PlayerView, ProjectileView)
+│   │   ├── Settings/                              # URP 2D Renderer, Input Actions
+│   │   └── Tests/EditMode/                        # TerrainMaskTests, PlayerSimTests, ProjectileSimTests, DamageSystemTests
+│   ├── Plugins/LiteNetLib/
+│   └── TextMesh Pro/
 ├── Packages/
 ├── ProjectSettings/
-├── Builds/                              # Bản build Windows (không commit)
+├── Builds/                                        # không commit
 ├── DOC.md
 ├── TASKS.md
-└── .gitignore                           # Bỏ qua Library/, Temp/, Obj/, Builds/, *.csproj, *.sln
+└── .gitignore
 ```
 
 **Quy ước đặt tên**
-- Namespace theo thư mục: `WormsLAN.Shared`, `WormsLAN.Network`, `WormsLAN.Server`, `WormsLAN.Client`, `WormsLAN.UI`.
-- Script đặt tên PascalCase, một class chính mỗi file, tên file trùng tên class.
-- Prefab/Scene đặt PascalCase; asset art/audio dùng `snake_case` (vd: `sfx_explosion.wav`).
-- Thư mục `Scripts/Server` và `Scripts/Shared` không được `using UnityEngine.UI` hay kế thừa `MonoBehaviour`.
 
-**Git**
-- Dùng Git, bật *Force Text* cho Asset Serialization và *Visible Meta Files*.
-- Mỗi thành viên làm việc trên nhánh riêng (`feature/<tên>`), merge vào `main` sau khi review.
-- Tránh nhiều người cùng sửa một Scene: mỗi người phụ trách scene/prefab riêng, chia nhỏ thành prefab khi cần.
+- Namespace: `GunGunAZ.GameCore`, `GunGunAZ.GameCore.Data`, `GunGunAZ.Network`, `GunGunAZ.Network.Packets`, `GunGunAZ.Shared`, `GunGunAZ.Shared.Player`, `GunGunAZ.UI`.
+- Packet đặt tên `C2S<Tên>Packet` (client → server) và `S2C<Tên>Packet` (server → client).
+- Script PascalCase, một class chính mỗi file, tên file trùng tên class.
+- Prefab/Scene PascalCase; asset art/audio `snake_case`.
+- Code trong `GameCore/Match`, `Network`, `Shared` không kế thừa `MonoBehaviour`, không dùng `UnityEngine.UI`.
+
+**Git**: Force Text, Visible Meta Files; mỗi người một nhánh `feature/<tên>`, merge vào `main` sau review; mỗi người phụ trách scene/prefab riêng để tránh xung đột.
 
 ---
 
 ## 4. Luồng màn hình
 
 ```
-┌───────────┐  Tạo phòng      ┌─────────┐  Bắt đầu   ┌──────┐   Kết thúc   ┌──────────┐
-│ MainMenu  │────────────────►│  Lobby  │───────────►│ Game │─────────────►│ GameOver │
-│           │  Kết nối phòng  │         │            │      │              │          │
-└───────────┘────────────────►└─────────┘            └──────┘              └────┬─────┘
-      ▲                           │ Rời phòng                                   │
-      └───────────────────────────┴─────────────────────────────────────────────┘
+┌──────────┐ Tạo phòng / Kết nối ┌───────┐ Customize ┌───────────┐
+│ MainMenu │────────────────────►│ Lobby │◄─────────►│ Customize │
+└──────────┘                     └───┬───┘           └───────────┘
+      ▲                              │ Host bấm Bắt đầu (đếm ngược)
+      │                              ▼
+      │                          ┌──────┐  còn ≤ 1 người sống  ┌──────────┐
+      └──────────────────────────│ Game │─────────────────────►│ GameOver │
+        Thoát / host rời         └──────┘                      └────┬─────┘
+      ▲                                                             │
+      └─────────────────────────────────────────────────────────────┘
 ```
 
 ### 4.1 Main Menu
-- Ô nhập **tên người chơi** (lưu `PlayerPrefs`, mặc định `Player####`, 3–16 ký tự).
-- Nút **Tạo phòng**: bật `GameServer` + `GameClient` local, chuyển sang màn hình Lobby.
-- Nút **Dò host** (Scan): client phát UDP broadcast, hiển thị danh sách phòng tìm thấy. Chọn phòng và bấm **Kết nối**.
-- Ô **nhập IP thủ công** dự phòng khi broadcast bị chặn.
-- Hiển thị thông báo lỗi khi kết nối thất bại (phòng đầy, sai phiên bản giao thức, timeout).
+
+- Ô nhập **tên người chơi** (lưu `PlayerPrefs`, 3–16 ký tự).
+- **Tạo phòng**: `GameServer.Start()` + `GameClient.Connect("127.0.0.1", port, player)` rồi chuyển sang Lobby; hiển thị port để người khác nhập.
+- **Kết nối**: nhập IP + port của host, gọi `GameClient.Connect(host, port, player)`.
+- Hiển thị lý do khi bị từ chối (nhận qua `Disconnected(reason)`): "Phòng đang chơi rồi", "Tên đã có người trong phòng sử dụng", "Phòng đầy người".
 
 ### 4.2 Lobby
-- Danh sách người chơi trong phòng, trạng thái, đánh dấu host.
-- Nút **Bắt đầu** (chỉ host thấy và bấm được; yêu cầu $\ge 2$ người chơi).
-- Nút **Rời phòng**. Nếu host rời, phòng đóng và mọi client quay về Main Menu.
-- Tên trùng nhau trong phòng được server tự thêm hậu tố (vd: `Bob`, `Bob (2)`).
+
+- Danh sách `Players[0..3]` (slot null = trống). Người vào đầu tiên ở slot 0 là host.
+- Host đổi map bằng `RequestChangeMap(delta)` (vòng quanh `MapDataList`); mọi client nhận `S2CMapChangedPacket`.
+- Mỗi người chỉnh item ở scene Customize; gửi `C2SUpdateItemPacket` (tối đa `MaxItemSlots`).
+- Host bấm **Bắt đầu** (cần $\ge 2$ người) → `S2CGameStartingPacket { SecondsToStart }`. Nếu có người rời trong lúc đếm ngược → `S2CGameCountdownAbortedPacket`.
+- Hết đếm ngược → `S2CGameStartedPacket`, mọi client load scene Game.
+- Phòng khóa khi đang đếm ngược hoặc đang trong trận (người mới bị từ chối).
 
 ### 4.3 Game
-- Màn hình thi đấu theo lượt (xem chi tiết mục 6).
+
+Xem mục 6.
 
 ### 4.4 Game Over
-- Bảng hiển thị người thắng cuộc, nút quay về Lobby hoặc Menu.
-- Trường hợp cả hai worm cuối cùng chết cùng lúc: hiển thị kết quả **hòa**.
+
+Hiển thị người thắng (người còn sống cuối cùng), nút quay về Lobby hoặc Menu. Nếu những người cuối cùng thua cùng lúc → hiển thị **hòa**.
 
 ---
 
 ## 5. Mạng và Giao thức
 
-### 5.1 Dò host cùng mạng (Discovery)
-- Host mở UDP listener ở cổng discovery (`47777`).
-- Client gửi gói `DiscoveryRequest` tới `255.255.255.255:47777` mỗi 1 giây.
-- Host phản hồi `DiscoveryResponse { roomName, hostName, playerCount, maxPlayers, gamePort, protocolVersion }`.
-- Danh sách phòng ở client tự xóa mục nếu quá 3 giây không nhận được phản hồi mới.
-- Khi broadcast bị chặn (router/firewall), người chơi dùng ô nhập IP thủ công.
+### 5.1 Kết nối
 
-### 5.2 Handshake & Tin nhắn
-- Sử dụng LiteNetLib kết nối qua cổng game riêng (vd: `47778`).
-- Khi kết nối, client gửi `connectionKey` kèm `protocolVersion` và tên người chơi; server trả `JoinAccepted { playerId }` hoặc `JoinRejected { reason }` (phòng đầy, đang trong trận, sai phiên bản).
-- Danh sách message chính:
-  - C→S: `RequestRename`, `StartGameRequest`, `MoveInput`, `AimInput`, `FireRequest`
-  - S→C: `JoinAccepted`, `JoinRejected`, `LobbyUpdate`, `MatchStart`, `TurnStart`, `WormState`, `ProjectileSpawned`, `Explosion`, `WormDied`, `TurnEnd`, `MatchEnd`
+- Host mở server ở cổng tự cấp; client kết nối bằng `host:port` với `Constants.ConnectionKey`.
+- Sau `PeerConnected`, client gửi `C2SJoinRoomPacket { Player }`; server trả `S2CJoinAcceptedPacket` hoặc `Disconnect(peerId, reason)`.
+- Discovery (UDP broadcast) **chưa có**, nằm ngoài MVP; dùng nhập IP:Port.
 
-### 5.3 Kênh truyền & tần suất
+### 5.2 Packet Lobby (đã có)
 
-| Message | Kênh LiteNetLib | Ghi chú |
-| - | - | - |
-| `JoinAccepted/Rejected`, `LobbyUpdate`, `MatchStart`, `TurnStart`, `TurnEnd`, `MatchEnd`, `WormDied`, `Explosion`, `ProjectileSpawned`, `FireRequest`, `StartGameRequest`, `RequestRename` | Reliable Ordered | Sự kiện quan trọng, không được mất, giữ đúng thứ tự |
-| `MoveInput`, `AimInput` | Unreliable Sequenced | Gửi liên tục khi giữ phím, mất vài gói không ảnh hưởng |
-| `WormState` (snapshot vị trí) | Unreliable Sequenced | Server gửi ~20 lần/giây khi worm đang di chuyển hoặc rơi; gói cuối khi dừng gửi reliable |
+| Hướng | Packet | Trường chính |
+| ----- | ------ | ------------ |
+| C→S | `C2SJoinRoomPacket` | `Player` |
+| C→S | `C2SChangeMapPacket` | `Delta` (chỉ host) |
+| C→S | `C2SUpdateItemPacket` | `Items` (danh sách id item) |
+| C→S | `C2SStartGamePacket` | – (chỉ host) |
+| S→C | `S2CJoinAcceptedPacket` | `Players`, `SelectedMapId`, `HostPlayerName`, `IsHost` |
+| S→C | `S2CPlayerJoinedPacket` | `PlayerSlotIdx`, `Player` |
+| S→C | `S2CPlayerLeftPacket` | `PlayerName` |
+| S→C | `S2CMapChangedPacket` | `NewMapId` |
+| S→C | `S2CGameStartingPacket` | `SecondsToStart` |
+| S→C | `S2CGameCountdownAbortedPacket` | – |
+| S→C | `S2CGameStartedPacket` | – |
 
-- Server mô phỏng với bước thời gian cố định (fixed timestep) **50 Hz**.
-- Client nội suy (`Interpolation`) vị trí worm/đạn giữa các snapshot để hiển thị mượt.
-- Gói tin có `protocolVersion`; client/server khác phiên bản sẽ bị từ chối ở bước handshake.
+### 5.3 Packet Gameplay (mới)
 
-### 5.4 Nội dung message chính
+Gameplay chỉ gồm các sự kiện sau.
 
-| Message | Trường dữ liệu |
-| - | - |
-| `MoveInput` | `direction` (-1/0/+1) |
-| `AimInput` | `angleDelta` hoặc `angle` |
-| `FireRequest` | `angle`, `power` (0–1) |
-| `LobbyUpdate` | danh sách `{ playerId, name, isHost }` |
-| `MatchStart` | `mapId`, `seed`, danh sách `{ playerId, spawnPos, hp }`, thứ tự lượt |
-| `TurnStart` | `playerId`, `turnTime`, `moveBudget`, `wind` |
-| `WormState` | `playerId`, `pos`, `facing`, `aimAngle`, `hp` |
-| `ProjectileSpawned` | `projectileId`, `startPos`, `velocity` |
-| `Explosion` | `center`, `radius`, danh sách `{ playerId, damage }` |
-| `WormDied` | `playerId`, `reason` (HP về 0, rơi vực, mất kết nối) |
-| `TurnEnd` | `nextPlayerId` |
-| `MatchEnd` | `winnerPlayerId` (hoặc `-1` nếu hòa) |
+| # | Sự kiện | Chiều | Packet | Trường dữ liệu |
+| - | ------- | ----- | ------ | -------------- |
+| 1 | Đến lượt người chơi (+ cập nhật gió) | S→C | `S2CTurnStartPacket` | `PlayerSlotIdx`, `TurnTimeMs`, `MoveBudget`, `Wind` |
+| 2a | Yêu cầu di chuyển / dừng | C→S | `C2SMoveInputPacket` | `Direction` (-1 / 0 / +1; 0 = dừng) |
+| 2b | Người chơi di chuyển / dừng | S→C | `S2CPlayerMoveStatePacket` | `PlayerSlotIdx`, `Direction`, `Position` |
+| 3a | Yêu cầu chỉnh góc bắn | C→S | `C2SAimPacket` | `Angle` |
+| 3b | Người chơi chỉnh góc bắn | S→C | `S2CPlayerAimPacket` | `PlayerSlotIdx`, `Angle` |
+| 4a | Yêu cầu bắn | C→S | `C2SFirePacket` | `Angle`, `Power` (0–1) |
+| 4b | Người chơi bắn | S→C | `S2CPlayerFirePacket` | `PlayerSlotIdx`, `Angle`, `Power`, `Origin`, `Wind` |
+| 5 | Cập nhật vị trí | S→C | `S2CPlayerPositionPacket` | `PlayerSlotIdx`, `Position`, `Facing`, `Hp` |
+| 6 | Người chơi thua | S→C | `S2CPlayerLostPacket` | `PlayerSlotIdx`, `Reason` (`HpZero`, `FellOff`, `Quit`, `Disconnected`) |
+| 7 | Thoát | C→S | đóng kết nối (`Disconnect`) | Server xử lý như thua với `Reason = Quit/Disconnected`, rồi gửi `S2CPlayerLeftPacket` |
+
+Ghi chú:
+
+- Không có packet `TurnEnd`: `S2CTurnStartPacket` của người kế tiếp ngầm kết thúc lượt trước.
+- Không có packet `MatchEnd`: client đếm số người còn sống từ các `S2CPlayerLostPacket`; còn $\le 1$ → hiện Game Over (0 người = hòa).
+- `Hp` được đồng bộ kèm `S2CPlayerPositionPacket` (gửi sau khi vụ nổ xử lý xong và khi người chơi bị đẩy/rơi).
+- Kết quả vụ nổ (đạn trúng đâu, HP trừ bao nhiêu) không có packet riêng: client tái hiện đạn bay và vụ nổ một cách tất định từ `S2CPlayerFirePacket`, còn kết quả quyết định bởi server được gửi qua `S2CPlayerPositionPacket` và `S2CPlayerLostPacket`.
+
+### 5.4 Kênh truyền & tần suất
+
+| Packet | Kênh | Ghi chú |
+| ------ | ---- | ------- |
+| Packet Lobby, `S2CTurnStartPacket`, `C2SFirePacket`, `S2CPlayerFirePacket`, `S2CPlayerLostPacket` | Reliable Ordered | Không được mất, đúng thứ tự |
+| `S2CPlayerMoveStatePacket` | Reliable Ordered | Chỉ gửi khi bắt đầu/dừng di chuyển nên số lượng ít |
+| `C2SMoveInputPacket` | Reliable Ordered | Chỉ gửi khi đổi hướng (nhấn / thả phím), không gửi mỗi frame |
+| `C2SAimPacket`, `S2CPlayerAimPacket` | Unreliable Sequenced | Gửi tối đa ~20 lần/giây khi đang giữ Lên/Xuống; gói cuối khi thả gửi Reliable |
+| `S2CPlayerPositionPacket` | Unreliable Sequenced | ~20 lần/giây khi có người đang di chuyển/rơi; gói cuối khi dừng gửi Reliable |
+
+`NetEndpoint.Send/SendToAll` cần hỗ trợ tham số kiểu gửi (delivery method); nếu chưa có thì thêm khi làm gameplay.
+
+- Server mô phỏng với bước thời gian cố định **50 Hz** (tích lũy `deltaTime` trong `GameServer.Update`).
+- Client nội suy (`Interpolation`) vị trí giữa các snapshot để hiển thị mượt.
 
 ### 5.5 Mất kết nối & timeout
-- LiteNetLib `DisconnectTimeout` đặt khoảng 5 giây.
-- Server nhận sự kiện ngắt kết nối → xử lý theo mục 6.3.
-- Client mất kết nối tới host → hiển thị thông báo và quay về Main Menu.
+
+- Đặt `DisconnectTimeout` khoảng 5 giây.
+- Trong Lobby: người rời bị xóa khỏi phòng, server gửi `S2CPlayerLeftPacket`; hủy đếm ngược nếu đang chạy.
+- Trong trận: xử lý theo mục 6.3.
+- Client mất kết nối tới host (`Disconnected(reason)`) → hiện thông báo và quay về Main Menu.
 
 ---
 
 ## 6. Gameplay chi tiết
 
 ### 6.1 Luật chơi cốt lõi
-- **Số người chơi**: Tối đa 4 người/phòng.
-- **Worm**: Mỗi người chơi có đúng 1 worm.
-- **HP**: Mặc định 100 HP.
-- **Thời gian lượt**: 30 giây cho mỗi lượt đi.
-- **Di chuyển**: Chỉ đi trái/phải trong giới hạn `moveBudget` mỗi lượt. **Không có tính năng nhảy**. Rơi xuống vực hoặc đáy map = chết ngay lập tức.
-- **Gió**: Có yếu tố gió tác động nhẹ lên đường đạn ở mỗi lượt ngẫu nhiên hoặc cố định.
-- **Thứ tự lượt**: Luân phiên theo thứ tự cố định, bỏ qua worm đã chết.
-- **Điều kiện thắng**: Còn đúng 1 worm sống → người đó thắng. Nếu không còn worm nào → hòa.
 
-### 6.2 Ngắm và Bắn
-- **Căn góc**: Sử dụng phím **Lên / Xuống** để thay đổi góc nòng súng của worm.
-- **Nạp lực**: Giữ phím **Space** để tích lũy lực bắn từ $0\%$ đến $100\%$, thả tay để bắn.
-- **Vũ khí**: MVP chỉ tích hợp **1 loại vũ khí duy nhất** (Bazooka - đạn nổ khi va chạm với địa hình hoặc worm). Sau khi bắn, lượt kết thúc ngay lập tức (sau khi đạn nổ xong và worm ổn định vị trí).
-- Nếu hết 30 giây mà chưa bắn, lượt tự kết thúc. Nếu người chơi đang giữ Space khi hết giờ, không tự bắn.
+- **Số người chơi**: 2–4. Mỗi người điều khiển đúng 1 nhân vật.
+- **HP**: 100.
+- **Thời gian lượt**: 30 giây.
+- **Di chuyển**: chỉ đi trái/phải trong `MoveBudget` của lượt, không nhảy. Rơi xuống vực/đáy map = thua ngay.
+- **Gió**: mỗi lượt server random `Wind` trong `[-WindRange, WindRange]` và gửi trong `S2CTurnStartPacket`.
+- **Thứ tự lượt**: theo `PlayerSlotIdx` tăng dần, bỏ qua người đã thua.
+- **Điều kiện thắng**: chỉ còn 1 người sống → người đó thắng; không còn ai → hòa.
 
-### 6.3 Xử lý mất kết nối
-- Nếu một người chơi mất kết nối giữa trận, worm của họ sẽ bị xử lý là **chết / loại khỏi vòng đấu** ngay lập tức để trận đấu tiếp tục bình thường cho các người chơi còn lại.
-- Nếu người mất kết nối đang là người có lượt, lượt kết thúc ngay và chuyển cho người kế tiếp.
-- Nếu host mất kết nối, trận kết thúc và các client quay về Main Menu.
+### 6.2 Vòng đời một lượt
 
-### 6.4 Thông số mặc định (đặt trong `GameConfig`, có thể tinh chỉnh)
+```
+Server: chọn người kế tiếp còn sống, random gió ──► S2CTurnStartPacket (broadcast)
+Người có lượt (trong 30s):
+    giữ A/D        ─► C2SMoveInputPacket(±1)  ─► server mô phỏng ─► S2CPlayerMoveStatePacket
+                                                                      + S2CPlayerPositionPacket (~20Hz)
+    thả A/D        ─► C2SMoveInputPacket(0)   ─► S2CPlayerMoveStatePacket (dừng, vị trí cuối)
+    Lên/Xuống      ─► C2SAimPacket            ─► S2CPlayerAimPacket
+    giữ Space      ─► (cục bộ) nạp lực 0→100% trong ChargeTimeSeconds
+    thả Space      ─► C2SFirePacket(angle, power) ─► S2CPlayerFirePacket
+Server mô phỏng đạn (ProjectileSim): bay → nổ → CarveCircle → DamageSystem → knockback
+    ├─ cập nhật vị trí/HP    ─► S2CPlayerPositionPacket
+    └─ ai hết HP / rơi vực   ─► S2CPlayerLostPacket
+Mọi thứ đã ổn định (đạn nổ xong, không ai đang rơi) ──► S2CTurnStartPacket kế tiếp
+Hết 30s mà chưa bắn → bỏ lượt (không tự bắn kể cả đang giữ Space)
+```
+
+Server từ chối (bỏ qua) input khi: không phải lượt, đã bắn trong lượt, hết `MoveBudget`, góc ngoài `AimAngleRange`, `Power` ngoài [0, 1].
+
+### 6.3 Thua, thoát, mất kết nối
+
+- Thua do HP về 0 hoặc rơi vực: server gửi `S2CPlayerLostPacket`; người đó chuyển sang chế độ quan sát (vẫn ở trong phòng, không còn lượt).
+- Người chơi thoát (Esc → rời trận) hoặc rớt mạng: server xử lý như thua (`Reason = Quit` hoặc `Disconnected`) rồi gửi `S2CPlayerLeftPacket`.
+- Nếu người đó đang có lượt: lượt kết thúc ngay và chuyển cho người kế tiếp.
+- Nếu **host** thoát/mất kết nối: trận kết thúc, các client quay về Main Menu.
+- Sau mỗi `S2CPlayerLostPacket`, nếu còn $\le 1$ người sống thì kết thúc trận (xem 5.3).
+
+### 6.4 Thông số mặc định (`GameConfig`, có thể tinh chỉnh)
 
 | Thông số | Giá trị khởi điểm | Ghi chú |
-| - | - | - |
-| `MaxPlayers` | 4 | |
+| -------- | ----------------- | ------- |
+| `MaxPlayers` (`Constants.MaxConnection`) | 4 | |
 | `MinPlayersToStart` | 2 | |
-| `WormHp` | 100 | |
+| `PlayerHp` | 100 | |
 | `TurnTimeSeconds` | 30 | |
-| `MoveBudget` | ~6 đơn vị thế giới mỗi lượt | Quãng đường tối đa mỗi lượt |
+| `MoveBudget` | ~6 đơn vị/lượt | |
 | `MoveSpeed` | ~2 đơn vị/giây | |
-| `Gravity` | ~ -20 đơn vị/s² | Dùng cho đạn và worm rơi |
+| `Gravity` | ~ -20 đơn vị/s² | Đạn và người chơi rơi |
 | `MaxProjectileSpeed` | ~25 đơn vị/s | Ứng với lực 100% |
-| `AimAngleRange` | -90° đến +90° (theo hướng nhìn) | Lên/Xuống thay đổi ~60°/giây |
-| `ChargeTimeSeconds` | 1.5 | Thời gian nạp từ 0% đến 100% |
-| `WindRange` | -5 đến +5 | Gia tốc ngang tác động lên đạn |
-| `ExplosionRadius` | ~2.5 đơn vị | Bán kính lỗ đục và vùng sát thương |
-| `MaxDamage` | 50 | Sát thương khi trúng tâm vụ nổ |
-| `KnockbackForce` | ~8 đơn vị/s | Đẩy worm ra xa tâm nổ |
-
-*(Các giá trị trên là điểm khởi đầu, sẽ cân bằng lại trong giai đoạn playtest.)*
+| `AimAngleRange` | -90° đến +90° (theo hướng nhìn) | Lên/Xuống ~60°/giây |
+| `ChargeTimeSeconds` | 1.5 | 0% → 100% |
+| `WindRange` | -5 đến +5 | Gia tốc ngang lên đạn |
+| `ExplosionRadius` | ~2.5 đơn vị | Lỗ đục và vùng sát thương |
+| `MaxDamage` | 50 | Tại tâm nổ |
+| `KnockbackForce` | ~8 đơn vị/s | |
+| `PositionSendRate` | 20 Hz | |
+| `ServerTickRate` | 50 Hz | |
 
 ### 6.5 Sát thương
-- Sát thương giảm **tuyến tính** theo khoảng cách từ tâm vụ nổ: tại tâm = `MaxDamage`, tại biên bán kính = 0.
-- Worm trong bán kính nổ bị đẩy lùi (knockback) theo hướng từ tâm vụ nổ.
-- Worm bị đẩy ra khỏi bản đồ hoặc rơi xuống đáy sẽ chết ngay.
 
-### 6.6 Mô phỏng worm (`WormSim`)
-- Worm bám mặt đất dựa trên `TerrainMask.IsSolid`; leo dốc nhỏ, không leo được vách quá dốc.
-- Khi bên dưới không còn đất (do bị nổ đục), worm rơi tự do dưới tác dụng trọng lực.
-- Không cho phép di chuyển khi không phải lượt của mình hoặc khi `moveBudget` đã hết.
+- Giảm tuyến tính theo khoảng cách tới tâm nổ: tại tâm = `MaxDamage`, tại biên bán kính = 0.
+- Người chơi trong bán kính bị đẩy lùi theo hướng từ tâm nổ ra.
+- Bị đẩy ra ngoài bản đồ hoặc rơi xuống đáy → thua ngay (`FellOff`).
+
+### 6.6 Mô phỏng người chơi (`PlayerSim`, server)
+
+- Bám mặt đất dựa trên `TerrainMask.IsSolid`; leo dốc nhỏ, không leo được vách quá dốc.
+- Khi bên dưới không còn đất (do nổ đục) → rơi tự do dưới trọng lực.
+- Không di chuyển khi không phải lượt hoặc hết `MoveBudget`.
+- Trạng thái trong trận lưu ở `PlayerIngameData`: `PlayerSlotIdx`, `Position`, `Velocity`, `Facing`, `AimAngle`, `Hp`, `IsAlive`, `MoveBudgetLeft`, `MoveDirection`.
 
 ---
 
-## 7. Địa hình phá huỷ (Destructible Terrain)
+## 7. Địa hình phá huỷ
 
-### 7.1 Dữ liệu & Render
-- **Bản đồ**: Sử dụng ảnh **PNG vẽ sẵn** (alpha $> 0.5$ là đất vững chắc, alpha $\le 0.5$ là không gian trống).
-- **Pixel mask (`TerrainMask`)**: Mảng dữ liệu pure C# (`bool[]` hoặc `byte[]`) lưu trạng thái địa hình trên cả server và client.
-- **Phá hủy**: Khi đạn chạm, server gọi `CarveCircle(center, radius)`, đục lỗ trên mask, sau đó phát thông điệp `Explosion` đến client.
-- **Client Render**: Client cập nhật `Texture2D` tương ứng tại vùng bị ảnh hưởng (dirty rect) và gọi `texture.Apply()` để đồng bộ hiển thị hình ảnh phá hủy.
-- **Đồ họa**: Giai đoạn MVP sử dụng **placeholder shapes** (hình khối đơn giản, màu sắc phân biệt) trước khi áp dụng sprite art chi tiết.
+- Bản đồ là ảnh **PNG vẽ sẵn** lấy theo `MapData` (alpha $> 0.5$ = đất, ngược lại = trống); `TerrainLoader` nạp PNG thành `TerrainMask`.
+- `TerrainMask` (pure C#, `Shared/Terrain`) tồn tại ở cả server và client, cùng `MapId` nên mask khởi tạo giống nhau.
+- Khi đạn nổ, server gọi `CarveCircle(center, radius)`; client tự gọi cùng hàm với cùng tham số khi tái hiện vụ nổ từ `S2CPlayerFirePacket`. `CarveCircle` phải **tất định** (chỉ dùng phép toán số nguyên / cùng công thức ở hai phía).
+- Client cập nhật `Texture2D` vùng bị ảnh hưởng (dirty rect) rồi `Apply()`.
+- PNG bật Read/Write Enabled, RGBA32, Filter Mode = Point. Quy đổi thế giới ↔ pixel qua `pixelsPerUnit` trong `Constants`.
+- Phòng khóa sau khi bắt đầu nên không cần đồng bộ mask cho người vào muộn.
 
-### 7.2 Yêu cầu kỹ thuật
-- Texture PNG bản đồ bật **Read/Write Enabled**, không nén (Format RGBA32), Filter Mode = Point để pixel sắc nét.
-- Server và client cùng nạp một PNG (cùng `mapId`) nên mask khởi tạo giống nhau; sau đó chỉ đồng bộ qua sự kiện `Explosion` (center + radius), client tự gọi `CarveCircle` với cùng tham số để mask luôn khớp.
-- `CarveCircle` phải **tất định (deterministic)** và chỉ dùng số nguyên/phép toán giống nhau trên cả hai phía.
-- Quy đổi tọa độ thế giới ↔ pixel qua `pixelsPerUnit` thống nhất trong `Constants`.
-- Client mới vào giữa trận không được phép (phòng khóa sau khi bắt đầu) nên không cần đồng bộ mask đầy đủ.
+> Vì đạn được mô phỏng độc lập ở server và client, `ProjectileSim` phải dùng cùng bước thời gian cố định và cùng công thức ở hai phía (cùng `Origin`, `Angle`, `Power`, `Wind`).
 
 ---
 
 ## 8. Âm thanh & Hiệu ứng
 
-- Tích hợp nhạc nền (BGM) cho menu và màn chơi.
-- Hiệu ứng âm thanh (SFX) cơ bản: tiếng bấm nút UI, tiếng bước chân, tiếng bắn súng, tiếng nổ, tiếng va chạm.
-- `AudioManager` là singleton, có điều chỉnh âm lượng BGM/SFX (lưu `PlayerPrefs`).
-- Hiệu ứng hình ảnh cơ bản: particle vụ nổ, vệt khói đạn, hiệu ứng sát thương (số/nhấp nháy HP).
+- BGM cho menu/lobby và màn chơi; SFX: bấm nút, bước chân, bắn, nổ.
+- `AudioManager` singleton, chỉnh âm lượng BGM/SFX (lưu `PlayerPrefs`).
+- VFX: particle vụ nổ, vệt khói đạn, nháy HP / số sát thương.
 
 ---
 
 ## 9. Điều khiển
 
 | Phím | Hành động |
-| - | - |
-| Trái / Phải (hoặc A / D) | Di chuyển worm (chỉ trong lượt của mình, trong `moveBudget`) |
-| Lên / Xuống | Tăng / giảm góc nòng súng |
+| ---- | --------- |
+| Trái / Phải (A / D) | Di chuyển (chỉ khi có lượt, trong `MoveBudget`); thả phím = dừng |
+| Lên / Xuống | Tăng / giảm góc bắn |
 | Giữ Space | Nạp lực (0% → 100%) |
 | Thả Space | Bắn |
-| Esc | Mở menu tạm dừng cục bộ (không dừng trận của người khác) / rời trận |
+| Esc | Menu tạm dừng cục bộ / thoát trận (không dừng trận của người khác) |
 
 ---
 
 ## 10. HUD & Giao diện trong trận
 
-- Thanh lực nạp (power bar) hiển thị khi giữ Space.
+- Thanh lực nạp khi giữ Space.
 - Đồng hồ đếm ngược lượt (30 giây).
-- Thanh HP và tên phía trên mỗi worm.
-- Chỉ báo hướng và độ mạnh của gió.
-- Đường ngắm góc bắn (`AimIndicatorView`).
-- Thông báo lượt: "Đến lượt <tên>" và làm nổi bật worm đang có lượt.
-- Camera theo dõi worm đang có lượt, sau đó theo đạn bay và về vị trí vụ nổ.
+- Thanh HP và tên phía trên mỗi người chơi.
+- Chỉ báo hướng và độ mạnh của gió (cập nhật mỗi `S2CTurnStartPacket`).
+- Đường ngắm (`AimIndicatorView`).
+- Thông báo "Đến lượt <tên>", làm nổi bật người có lượt.
+- Camera theo người có lượt, sau đó theo đạn và vụ nổ (`CameraFollow`).
+- Người đã thua hiển thị trạng thái "đã thua" trong danh sách.
 
 ---
 
 ## 11. Kiểm thử
 
-- **Unit test (EditMode)**: `TerrainMask` (đọc PNG, `IsSolid`, `CarveCircle`), `WormSim` (di chuyển, rơi, giới hạn `moveBudget`), `ProjectileSim` (quỹ đạo, gió, va chạm), `DamageSystem` (sát thương theo khoảng cách).
-- **Kiểm thử mạng cục bộ**: chạy 2 bản build trên cùng một máy (khác cổng client) rồi trên 2–4 máy thật trong LAN.
-- **Kịch bản cần kiểm tra thủ công**:
-  - Tạo phòng, dò phòng, vào phòng bằng discovery và bằng IP thủ công.
-  - Phòng đầy (người thứ 5 bị từ chối), vào phòng đang trong trận bị từ chối.
-  - Rời phòng, host rời phòng, client rớt mạng (rút cáp / tắt Wi-Fi) giữa trận.
-  - Hết giờ lượt, bắn trượt, worm rơi vực, hai worm chết cùng lúc (hòa).
-  - Firewall Windows: lần đầu chạy cần cho phép UDP cổng `47777` và `47778`.
+- **EditMode**: `TerrainMask` (đọc PNG, `IsSolid`, `CarveCircle`, tính tất định), `PlayerSim` (di chuyển, rơi, `MoveBudget`), `ProjectileSim` (quỹ đạo, gió, va chạm), `DamageSystem` (sát thương theo khoảng cách), `TurnManager` (thứ tự lượt, bỏ qua người đã thua).
+- **Mạng cục bộ**: 2 bản build trên cùng máy, sau đó 2–4 máy trong LAN.
+- **Kịch bản thủ công**:
+  - Tạo phòng, vào phòng bằng IP:Port; tên trùng, phòng đầy, vào phòng đang chơi bị từ chối.
+  - Host đổi map, chọn item, đếm ngược bị hủy khi có người rời.
+  - Hết giờ lượt, bắn trượt, rơi vực, hai người thua cùng lúc (hòa).
+  - Người có lượt thoát giữa chừng; người không có lượt thoát; host thoát.
+  - Windows Firewall: cho phép UDP cho cổng game (cổng do server cấp, hiển thị ở Lobby).
 
 ---
 
 ## 12. Build & Triển khai
 
-- Build target: **Windows x86_64 (Standalone)**, scripting backend Mono (hoặc IL2CPP nếu cần).
-- Thứ tự scene trong Build Settings: `MainMenu` → `Lobby` → `Game` → `GameOver`.
-- Bản build gửi cho các máy khác trong LAN dưới dạng thư mục nén (.zip); không cần cài đặt.
-- Hướng dẫn chơi nhanh: mở game → nhập tên → một người **Tạo phòng**, những người còn lại **Dò host** hoặc nhập IP của host → host bấm **Bắt đầu**.
+- Windows x86_64 (Standalone), Mono (hoặc IL2CPP nếu cần).
+- Thứ tự scene: `MainMenu` → `Lobby` → `Customize` → `Game`.
+- Phát hành dạng thư mục .zip, không cần cài đặt.
+- Chơi nhanh: mở game → nhập tên → một người **Tạo phòng** và đọc IP + port, những người còn lại nhập IP:port → host chọn map, bấm **Bắt đầu**.
 
 ---
 
 ## 13. Rủi ro & Lưu ý
 
 | Rủi ro | Giảm thiểu |
-| - | - |
-| Broadcast bị chặn trên một số router/Wi-Fi (client isolation) | Luôn có ô nhập IP thủ công |
-| Windows Firewall chặn UDP | Hướng dẫn cho phép khi mở game lần đầu; ghi rõ cổng trong tài liệu |
-| Mask địa hình lệch giữa client và server | Dùng `CarveCircle` tất định; chỉ đồng bộ qua `Explosion`; thêm log/kiểm tra checksum khi debug |
-| Lệch vị trí worm giữa client và server | Server authoritative + snapshot ~20 Hz + nội suy ở client |
-| Nhiều người sửa chung một Scene gây xung đột Git | Chia scene/prefab theo người phụ trách; tách prefab nhỏ |
-| Trễ tiến độ do học LiteNetLib | Ưu tiên hoàn thành mạng cơ bản ở Ngày 1–4 |
+| ------ | ---------- |
+| Windows Firewall chặn UDP | Hướng dẫn cho phép khi mở game lần đầu |
+| Mask địa hình / quỹ đạo đạn lệch giữa server và client | `CarveCircle` và `ProjectileSim` tất định, bước thời gian cố định, thêm checksum khi debug |
+| Lệch vị trí giữa client và server | Server authoritative, snapshot ~20 Hz, nội suy ở client |
+| Xử lý mạng trên thread pool (`UniTask.RunOnThreadPool` trong đếm ngược) | `NetEndpoint` chỉ nên được gọi từ main thread; chuyển sang `UniTask` trên main thread hoặc đếm bằng `Update` |
+| `GameServer` đang phụ thuộc `GameManager.Instance` để lấy `MapDatas` | Truyền dữ liệu map vào `GameServer` khi khởi tạo |
+| Namespace chưa thống nhất (`GunGi.Network.Packets` vs `GunGunAZ.Network.Packets`) | Đổi hết về `GunGunAZ.*` |
+| Nhiều người sửa chung một Scene | Chia scene/prefab theo người phụ trách |
 
 ---
 
-## 14. Lộ trình triển khai (2 tuần - 3 người)
+## 14. Lộ trình
 
-Xem chi tiết phân chia công việc cụ thể trong file `TASKS.md`.
+Menu, Lobby và Customize đã ổn. Tập trung vào gameplay theo thứ tự:
 
-Tóm tắt:
-- **Tuần 1**: Khởi tạo dự án, mạng cơ bản, Discovery, Lobby, `TerrainMask`, mô phỏng di chuyển, `TerrainView`.
-- **Tuần 2**: Lượt chơi, ngắm/bắn, đạn nổ, sát thương, xử lý mất kết nối, màn hình Game Over, âm thanh, playtest và build MVP.
+1. Packet gameplay + đăng ký handler ở `GameServer`/`GameClient`, phase `MainGame`.
+2. `MatchState`, `TurnManager`, `PlayerSim` (di chuyển + rơi) và scene Game hiển thị địa hình/người chơi.
+3. `S2CTurnStartPacket` + gió + đồng hồ lượt; ngắm và nạp lực.
+4. `ProjectileSim`, nổ phá địa hình, `DamageSystem`, knockback.
+5. Thua/thoát/mất kết nối, Game Over.
+6. Âm thanh, VFX, playtest, build.
+
+Chi tiết phân công xem `TASKS.md`.
