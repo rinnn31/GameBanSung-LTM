@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.MapData
   Id: map1
   Name: Map 1
-  LandTexture: {fileID: 0}
-  BackgroundTexture: {fileID: 0}
-  Overview: {fileID: 0}
-  Destroyable: 0
+  LandTexture: {fileID: 2800000, guid: 47de0faa76af136449fc93cc28c602fd, type: 3}
+  BackgroundTexture: {fileID: -7443756053782179069, guid: 71576559b58178446b85329224ee0b8e, type: 3}
+  Overview: {fileID: 21300000, guid: f40e6a66a2fd08e44b6738dfc658a383, type: 3}
+  Destroyable: 1

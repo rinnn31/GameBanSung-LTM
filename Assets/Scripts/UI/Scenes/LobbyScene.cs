@@ -133,6 +133,8 @@ namespace GunGunAZ.UI.Scenes {
                 txtMapName.text = "???";
             } else {
                 imgMap.sprite = map.Overview;
+                imgMap.preserveAspect = true;
+
                 txtMapName.text = map.Name;
             }
         }

@@ -14,5 +14,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.MapDataList
   List:
   - {fileID: 11400000, guid: 34107280fa2d87f409cc7752c4c1afd4, type: 2}
-  - {fileID: 11400000, guid: 3c20c4d93c1651a49a14dcda7dd2def1, type: 2}
-  - {fileID: 11400000, guid: ee3948d6661581741b50387d81d8177b, type: 2}
