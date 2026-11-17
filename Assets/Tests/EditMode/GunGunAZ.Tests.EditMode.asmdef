@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "GunGunAZ.Shared.Terrain"
+        "GunGunAZ.Shared.Terrain",
+        "GunGunAZ.Shared.Simulation"
     ],
     "includePlatforms": [
         "Editor"

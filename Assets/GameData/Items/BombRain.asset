@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dca08b9b8871be4d8d3524ccf98c30c, type: 3}
+  m_Name: BombRain
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.Data.ItemData
+  Id: bombrain
+  Name: "M\u01B0a bom"
+  Description: 
+  Icon: {fileID: 0}
+  Type: 3
+  Cooldown: 5
+  HealAmount: 0
+  SwapSearchRadius: 0
+  ChildCount: 5
+  ChildSpread: 1
+  ChildDropHeight: 8
+  ChildExplosionRadius: 1.5
+  ChildMaxDamage: 25
+  ChildSpawnInterval: 0.3

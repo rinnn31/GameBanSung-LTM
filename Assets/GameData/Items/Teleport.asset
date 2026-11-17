@@ -16,4 +16,13 @@ MonoBehaviour:
   Name: "D\u1ECBch chuy\u1EC3n"
   Description: 
   Icon: {fileID: -8753283788699527778, guid: e6b58946f2ff16449a5fb75c6cd9c953, type: 3}
-  Cooldown: 0
+  Type: 1
+  Cooldown: 4
+  HealAmount: 0
+  SwapSearchRadius: 0
+  ChildCount: 0
+  ChildSpread: 0
+  ChildDropHeight: 0
+  ChildExplosionRadius: 0
+  ChildMaxDamage: 0
+  ChildSpawnInterval: 0

@@ -16,4 +16,13 @@ MonoBehaviour:
   Name: "H\u1ED3i m\xE1u"
   Description: 
   Icon: {fileID: -1049461823314036041, guid: dd696b78f1f0c9f458e5dab4be51441e, type: 3}
-  Cooldown: 0
+  Type: 0
+  Cooldown: 3
+  HealAmount: 30
+  SwapSearchRadius: 0
+  ChildCount: 0
+  ChildSpread: 0
+  ChildDropHeight: 0
+  ChildExplosionRadius: 0
+  ChildMaxDamage: 0
+  ChildSpawnInterval: 0
