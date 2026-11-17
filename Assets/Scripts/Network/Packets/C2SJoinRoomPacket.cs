@@ -1,14 +1,18 @@
-using GunGunAZ.Shared.Player;
+﻿using GunGunAZ.Shared.Player;
 using LiteNetLib.Utils;
 
 namespace GunGunAZ.Network.Packets {
+
+    /// <summary>
+    /// Gói tin yêu cầu tham gia phòng khi client kết nối được chủ phòng
+    /// </summary>
     public class C2SJoinRoomPacket : INetMessage {
         public MessageType Type => MessageType.JoinRoom;
 
-        public PlayerData Player { get; set; }
+        public PlayerInfo Player { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Player = PlayerData.Deserialize(reader);
+            Player = PlayerInfo.Deserialize(reader);
         }
 
         public void Serialize(NetDataWriter writer) {

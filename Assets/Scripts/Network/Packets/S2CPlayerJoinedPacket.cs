@@ -5,13 +5,13 @@ namespace GunGunAZ.Network.Packets {
     public class S2CPlayerJoinedPacket : INetMessage {
         public MessageType Type => MessageType.PlayerJoined;
 
-        public PlayerData Player {  get; set; }
+        public PlayerInfo Player {  get; set; }
 
-        public int PlayerSlotIdx { get; set; }
+        public byte PlayerSlotIdx { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Player = PlayerData.Deserialize(reader);
-            PlayerSlotIdx = reader.GetInt();
+            Player = PlayerInfo.Deserialize(reader);
+            PlayerSlotIdx = reader.GetByte();
         }
 
         public void Serialize(NetDataWriter writer) {

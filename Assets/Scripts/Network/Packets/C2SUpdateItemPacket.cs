@@ -2,27 +2,21 @@
 using System.Collections.Generic;
 
 namespace GunGunAZ.Network.Packets {
+
+    /// <summary>
+    /// Gói tin người chơi muốn cập nhật danh sách vật phẩm dùng trong trận (chỉ lobby)
+    /// </summary>
     public class C2SUpdateItemPacket : INetMessage {
         public MessageType Type => MessageType.UpdateItems;
 
-        public List<string> Items { get; set; }
+        public string[] Items { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Items = new List<string>();
-            int length = reader.GetInt();
-            while (length-- > 0) {
-                string item = reader.GetString();
-                Items.Add(item);
-            }
+            Items = reader.GetStringArray();
         }
 
         public void Serialize(NetDataWriter writer) {
-            if (Items == null) return;
-
-            writer.Put(Items.Count);
-            foreach (string item in Items) {
-                writer.Put(item);
-            }
+            writer.PutArray(Items, Items.Length);
         }
     }
 }
