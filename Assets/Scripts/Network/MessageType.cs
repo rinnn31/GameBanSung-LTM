@@ -6,6 +6,11 @@ namespace GunGunAZ.Network {
         ChangeMap,
         StartGame,
         UpdateItems,
+        SceneReady,
+        MoveInput,
+        Aim,
+        Fire,
+        UseItem,
         // S2c message type
         JoinAccepted,
         JoinRejected,
@@ -14,6 +19,10 @@ namespace GunGunAZ.Network {
         MapChanged,
         GameStarting,
         GameCountdownAborted,
-        GameStarted
+        TurnStarted,
+        GameStarted,
+        PlayerMovementUpdate,
+        PlayerFired,
+        ItemUsed,
     }
 }

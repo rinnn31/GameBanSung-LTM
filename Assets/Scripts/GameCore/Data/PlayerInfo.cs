@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 
 namespace GunGunAZ.Shared.Player {
-    public class PlayerData {
+    public class PlayerInfo {
         public string PlayerName { get; set; }
         public string Hair {  get; set; }
         public string HairColor { get; set; }
@@ -22,8 +22,8 @@ namespace GunGunAZ.Shared.Player {
             writer.Put(Armor); writer.Put(ArmorColor);
         }
 
-        public static PlayerData Deserialize(NetDataReader reader) {
-            return new PlayerData() {
+        public static PlayerInfo Deserialize(NetDataReader reader) {
+            return new PlayerInfo() {
                 PlayerName = reader.GetString(),
                 Hair = reader.GetString(),
                 HairColor = reader.GetString(),
@@ -36,8 +36,8 @@ namespace GunGunAZ.Shared.Player {
             };
         }
 
-        public static PlayerData FromPrefs() {
-            PlayerData playerData = new PlayerData();
+        public static PlayerInfo FromPrefs() {
+            PlayerInfo playerData = new PlayerInfo();
 
             playerData.PlayerName = PlayerPrefs.GetString("PlayerName", "Player#123");
 
@@ -126,7 +126,7 @@ namespace GunGunAZ.Shared.Player {
             return Tuple.Create(Armor, hue, saturation, value);
         }
 
-        public bool IsSamePlayer(PlayerData other) {
+        public bool IsSamePlayer(PlayerInfo other) {
             return other.PlayerName.ToLower() == PlayerName.ToLower();
         }
     }

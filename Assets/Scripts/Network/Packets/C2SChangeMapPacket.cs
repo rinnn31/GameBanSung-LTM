@@ -1,6 +1,10 @@
 ﻿using LiteNetLib.Utils;
 
 namespace GunGunAZ.Network.Packets {
+
+    /// <summary>
+    /// Gói tin khi chủ phòng muốn thay đổi bản đồ (chỉ lobby)
+    /// </summary>
     public class C2SChangeMapPacket : INetMessage {
         public MessageType Type => MessageType.ChangeMap;
 
