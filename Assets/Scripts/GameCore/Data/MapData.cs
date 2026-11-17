@@ -9,5 +9,6 @@ namespace GunGunAZ.GameCore.Data {
         public Sprite BackgroundTexture;
         public Sprite Overview;
         public bool Destroyable;
+        public Vector2[] SpawnPoints;
     }
 }

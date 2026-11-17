@@ -489,3 +489,8 @@ Toàn bộ code của B là C# thuần, kiểm thử bằng EditMode test với 
 ## 8. Ngoài phạm vi (không làm tuần này)
 
 Âm thanh, VFX đẹp, art thật, nhảy, thêm item ngoài 4 item, nhiều loại vũ khí, chat, discovery, tạm dừng trận, replay, bot, team, đổi trang phục khi đang trong phòng.
+
+
+## Cập nhật bàn giao A (17/11/2026)
+
+- A1–A8 đã có implementation luồng server và test: khởi tạo, countdown/loading/ready, input theo lượt, tick/sync/lost/match end, disconnect và quay về Lobby.

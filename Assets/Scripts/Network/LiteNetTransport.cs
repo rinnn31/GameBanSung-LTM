@@ -8,7 +8,7 @@ namespace GunGunAZ.Network {
     public class LiteNetTransport {
         public event Action<int> PeerConnected;
         public event Action<int, string> PeerDisconnected;
-        public event Action<int, NetDataReader> DataReceived;
+        public event Action<int, NetDataReader, DeliveryMethod> DataReceived;
 
         private readonly EventBasedNetListener _listener;
         private readonly NetManager _manager;
@@ -96,8 +96,11 @@ namespace GunGunAZ.Network {
 
         private void OnReceive(NetPeer peer, NetPacketReader reader,
                                byte channel, DeliveryMethod method) {
-            DataReceived?.Invoke(peer.Id, reader);
-            reader.Recycle(); // bắt buộc, trả reader về pool
+            try {
+                DataReceived?.Invoke(peer.Id, reader, method);
+            } finally {
+                reader.Recycle(); // bắt buộc, trả reader về pool
+            }
         }
     }
 }

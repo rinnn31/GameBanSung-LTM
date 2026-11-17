@@ -1,17 +1,17 @@
 ﻿using LiteNetLib.Utils;
 
 namespace GunGunAZ.Network.Packets {
-    internal class S2CPlayerLeftPacket : INetMessage {
+    public class S2CPlayerLeftPacket : INetMessage {
         public MessageType Type => MessageType.PlayerLeft;
 
-        public string PlayerName { get; set; }
+        public byte PlayerSlotIdx { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            PlayerName = reader.GetString();
+            PlayerSlotIdx = reader.GetByte();
         }
 
         public void Serialize(NetDataWriter writer) {
-            writer.Put(PlayerName);
+            writer.Put(PlayerSlotIdx);
         }
     }
 }

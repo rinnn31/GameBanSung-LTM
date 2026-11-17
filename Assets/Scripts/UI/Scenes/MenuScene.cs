@@ -66,7 +66,7 @@ namespace GunGunAZ.UI.Scenes {
 
             gameObject.SetActive(false);
             stateReportWidget.SetStatus("Đang tạo phòng...", StateType.Cancellable, () => { gameObject.SetActive(true); });
-            if (server.Start() && server.GetServerPort() > 0 ) {
+            if (server.Start(GameManager.Instance.MapDatas, GameManager.Instance.Items) && server.GetServerPort() > 0 ) {
                 Debug.Log("Tạo phòng thành công: " + server.GetServerPort());
                 JoinRoom("127.0.0.1", server.GetServerPort());
             } else {

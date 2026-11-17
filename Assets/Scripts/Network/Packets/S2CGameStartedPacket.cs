@@ -6,11 +6,9 @@ namespace GunGunAZ.Network.Packets {
         public MessageType Type => MessageType.GameStarted;
 
         public void Deserialize(NetDataReader reader) {
-            throw new NotImplementedException();
         }
 
         public void Serialize(NetDataWriter writer) {
-            throw new NotImplementedException();
         }
     }
 }

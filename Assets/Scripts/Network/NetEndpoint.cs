@@ -12,8 +12,8 @@ namespace GunGunAZ.Network {
         public LiteNetTransport Transport { get; private set; }
 
         private readonly NetDataWriter _writer = new NetDataWriter();
-        private readonly Dictionary<MessageType, Action<int, NetDataReader>> _handlers
-            = new Dictionary<MessageType, Action<int, NetDataReader>>();
+        private readonly Dictionary<MessageType, Action<int, NetDataReader, DeliveryMethod>> _handlers
+            = new Dictionary<MessageType, Action<int, NetDataReader, DeliveryMethod>>();
 
         public NetEndpoint(LiteNetTransport transport) {
             Transport = transport;
@@ -23,12 +23,16 @@ namespace GunGunAZ.Network {
         }
 
         public void Subscribe<T>(Action<int, T> handler) where T : INetMessage, new() {
+            Subscribe<T>((peerId, message, method) => handler(peerId, message));
+        }
+
+        public void Subscribe<T>(Action<int, T, DeliveryMethod> handler) where T : INetMessage, new() {
             MessageType type = new T().Type;
 
-            Action<int, NetDataReader> wrapper = (peerId, reader) => {
+            Action<int, NetDataReader, DeliveryMethod> wrapper = (peerId, reader, method) => {
                 T msg = new T();
                 msg.Deserialize(reader);
-                handler(peerId, msg);
+                handler(peerId, msg, method);
             };
 
             if (_handlers.TryGetValue(type, out var existing))
@@ -86,13 +90,13 @@ namespace GunGunAZ.Network {
             PeerDisconnected?.Invoke(peerId, reason);
         }
 
-        private void OnDataReceived(int peerId, NetDataReader reader) {
+        private void OnDataReceived(int peerId, NetDataReader reader, DeliveryMethod method) {
             if (reader.AvailableBytes < 1) return;
 
             MessageType type = (MessageType)reader.GetByte();
             if (_handlers.TryGetValue(type, out var handler)) {
                 try {
-                    handler(peerId, reader);
+                    handler(peerId, reader, method);
                 }
                 catch (Exception e) {
                     Debug.LogError($"Lỗi xử lý message {type}: {e}");

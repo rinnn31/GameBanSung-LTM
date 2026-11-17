@@ -14,6 +14,7 @@ namespace GunGunAZ.Network.Packets {
         public string HostPlayerName { get; set; }
 
         public bool IsHost { get; set; }
+        public byte MySlotIdx { get; set; }
 
         public void Deserialize(NetDataReader reader) {
             Players = new PlayerData[Constants.MaxConnection];
@@ -28,6 +29,7 @@ namespace GunGunAZ.Network.Packets {
             SelectedMapId = reader.GetString();
             HostPlayerName = reader.GetString();
             IsHost = reader.GetBool();
+            MySlotIdx = reader.GetByte();
         }
 
         public void Serialize(NetDataWriter writer) {
@@ -41,6 +43,7 @@ namespace GunGunAZ.Network.Packets {
             writer.Put(SelectedMapId);
             writer.Put(HostPlayerName);
             writer.Put(IsHost);
+            writer.Put(MySlotIdx);
         }
     }
 }

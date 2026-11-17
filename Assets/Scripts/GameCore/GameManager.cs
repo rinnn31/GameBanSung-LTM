@@ -27,7 +27,7 @@ namespace GunGunAZ.GameCore {
         }
 
         private void Update() {
-            Server.Update();
+            Server.Update(Time.deltaTime);
             Client.Update();
         }
     }

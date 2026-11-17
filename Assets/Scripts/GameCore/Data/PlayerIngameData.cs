@@ -1,15 +1,21 @@
-﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace GunGunAZ.GameCore.Data {
-    public class Item {
-        public string Id { get; set; }
-        public int Cooldown { get; set; }
-        public int CurrentCooldown { get; set; }
-    }
-    public class PlayerIngameData {
-        public string PlayerName { get; set; }
-        public List<Item> Items { get; set; }
-        public int Health { get; set; }
-        public int MaxHealth { get; set; }
+    public sealed class PlayerIngameData {
+        public int PlayerSlotIdx;
+        public Vector2 Position, Velocity;
+        public int Facing = 1;
+        public float AimAngle;
+        public int Hp;
+        public bool IsAlive;
+        public bool IsGrounded; // Updated by PlayerSim each fixed step.
+        public float MoveBudgetLeft;
+        public int MoveDirection;
+        public bool HasFired;
+        public bool ItemUsedThisTurn;
+        public short[] ItemIds;
+        public byte[] ItemCooldownLeft;
+        public bool NeedsReliableSync;
+        public bool SyncIsSnap;
     }
 }

@@ -15,6 +15,7 @@ namespace GunGunAZ.GameCore {
         public PlayerData[] Players { get; private set; }
         public string SelectedMapId { get; private set; }
         public bool IsHost { get; private set; }
+        public byte MySlotIdx { get; private set; }
         public string HostPlayerName { get; private set; }
         public PlayerData ClientPlayer { get; private set; }
         public List<ItemData> PlayerItems { get; private set; } = new List<ItemData>(6);
@@ -84,6 +85,7 @@ namespace GunGunAZ.GameCore {
             ClientPlayer = player;
             HostPlayerName = packet.HostPlayerName;
             IsHost = packet.IsHost;
+            MySlotIdx = packet.MySlotIdx;
 
             JoinAccepted?.Invoke();
         }
@@ -95,12 +97,10 @@ namespace GunGunAZ.GameCore {
         }
 
         private void HandlePlayerLeft(int peerId, S2CPlayerLeftPacket packet) {
-            for (int i = 0; i < Players.Length; i++) {
-                if (Players[i].PlayerName.ToLower() == packet.PlayerName.ToLower()) {
-                    Players[i] = null;
-                    PlayerLeft?.Invoke(i);
-                }
-            }
+            int slot = packet.PlayerSlotIdx;
+            if (Players == null || slot >= Players.Length) return;
+            Players[slot] = null;
+            PlayerLeft?.Invoke(slot);
         }
 
         private void HandleMapChanged(int peeId, S2CMapChangedPacket packet) {
@@ -129,7 +129,7 @@ namespace GunGunAZ.GameCore {
             }
         }
 
-        public void RequestUpdateItems(List<string> items) {
+        public void RequestUpdateItems(short[] items) {
             _endpoint.SendToAll(new C2SUpdateItemPacket() { Items = items });
         }
 
