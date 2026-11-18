@@ -58,7 +58,7 @@ namespace GunGunAZ.UI.Scenes {
         }
 
         private void LoadPrefs() {
-            PlayerData player = PlayerData.FromPrefs();
+            PlayerInfo player = PlayerInfo.FromPrefs();
 
             string playerName = player.PlayerName ?? "Player#123";
 
@@ -102,7 +102,7 @@ namespace GunGunAZ.UI.Scenes {
             var maskStyle = maskEditor.Get();
             var armorStyle = armorEditor.Get();
 
-            PlayerData player = new PlayerData();
+            PlayerInfo player = new PlayerInfo();
             player.PlayerName = playerName;
             player.Hair = hairStyle.Item1;
             player.HairColor = $"{hairStyle.Item2}:{hairStyle.Item3}:{hairStyle.Item4}";

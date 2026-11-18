@@ -5,7 +5,6 @@ using GunGunAZ.GameCore.Data;
 using GunGunAZ.Shared.Player;
 using GunGunAZ.UI.Widgets;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -101,9 +100,9 @@ namespace GunGunAZ.UI.Scenes {
                 txtPort.gameObject.SetActive(false);
             }
 
-                PlayerData[] players = client.Players;
+                PlayerInfo[] players = client.Players;
             for (int i = 0; i < players.Length; i++) {
-                PlayerData player = players[i];
+                PlayerInfo player = players[i];
 
                 if (player == null) {
                     this.players[i].SetActive(false);
@@ -139,7 +138,7 @@ namespace GunGunAZ.UI.Scenes {
             }
         }
 
-        private void LoadPlayer(int playerIdx, PlayerData player, bool isClientPlayer, bool isHost) {
+        private void LoadPlayer(int playerIdx, PlayerInfo player, bool isClientPlayer, bool isHost) {
             players[playerIdx].SetActive(true);
 
             players[playerIdx].GetComponentInChildren<TMP_Text>().text = player.PlayerName + (isHost ? " [H]" : "");
@@ -172,7 +171,7 @@ namespace GunGunAZ.UI.Scenes {
         }
 
         private void HandlePlayerLeft(int playerIdx) {
-            players[playerIdx].gameObject.SetActive(false);
+            players[playerIdx].gameObject.SetActive(false); 
         } 
     }
 }

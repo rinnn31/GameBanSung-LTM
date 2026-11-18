@@ -27,6 +27,7 @@ namespace GunGunAZ.UI.Widgets {
             });
             BtnCancel.onClick.AddListener(() => {
                 gameObject.SetActive(false);
+                WidgetClosed?.Invoke();
             });
         }
     }

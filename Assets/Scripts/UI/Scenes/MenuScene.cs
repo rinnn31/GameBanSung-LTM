@@ -43,7 +43,7 @@ namespace GunGunAZ.UI.Scenes {
         }
 
         private void LoadPlayerData() {
-            PlayerData playerData = PlayerData.FromPrefs();
+            PlayerInfo playerData = PlayerInfo.FromPrefs();
             txtPlayerName.text = playerData.PlayerName;
 
             var hairStyle = playerData.GetHairStyle();
@@ -104,7 +104,7 @@ namespace GunGunAZ.UI.Scenes {
             client.Disconnected += tempDisconnectedHandler;
             client.JoinAccepted += tempJoinAccepted;
 
-            client.Connect(host, port, PlayerData.FromPrefs());
+            client.Connect(host, port, PlayerInfo.FromPrefs());
         }
     }
 }
