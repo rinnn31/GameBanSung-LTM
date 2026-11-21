@@ -727,6 +727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Scenes.MainGameScene
   terrainView: {fileID: 569524936}
   backgroundLayer: {fileID: 1134078740}
+  playerPrefab: {fileID: 4118424175664983895, guid: 1d7ddd014db27e3408b4184c8bf04c7e, type: 3}
 --- !u!4 &1668070248
 Transform:
   m_ObjectHideFlags: 0

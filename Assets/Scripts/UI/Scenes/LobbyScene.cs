@@ -2,7 +2,6 @@
 using Cysharp.Threading.Tasks;
 using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
-using GunGunAZ.Shared.Player;
 using GunGunAZ.UI.Widgets;
 using System.Collections.Generic;
 using TMPro;

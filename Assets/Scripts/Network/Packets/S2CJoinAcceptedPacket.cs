@@ -1,5 +1,5 @@
 using GunGunAZ.Shared;
-using GunGunAZ.Shared.Player;
+using GunGunAZ.GameCore.Data;
 using LiteNetLib.Utils;
 
 namespace GunGunAZ.Network.Packets {

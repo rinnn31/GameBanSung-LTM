@@ -3,7 +3,7 @@ using GunGunAZ.GameCore.Data;
 using GunGunAZ.Network;
 using GunGunAZ.Network.Packets;
 using GunGunAZ.Shared;
-using GunGunAZ.Shared.Player;
+using GunGunAZ.GameCore.Data;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,25 +12,25 @@ namespace GunGunAZ.GameCore {
     public class GameClient {
         private NetEndpoint _endpoint;
 
-        public PlayerData[] Players { get; private set; }
+        public PlayerInfo[] Players { get; private set; }
         public string SelectedMapId { get; private set; }
         public bool IsHost { get; private set; }
         public string HostPlayerName { get; private set; }
-        public PlayerData ClientPlayer { get; private set; }
+        public PlayerInfo ClientPlayer { get; private set; }
         public List<ItemData> PlayerItems { get; private set; } = new List<ItemData>(6);
 
         public event Action Connected;
         public event Action<string> Disconnected;
 
         public event Action JoinAccepted;
-        public event Action<int, PlayerData> PlayerJoined;
+        public event Action<int, PlayerInfo> PlayerJoined;
         public event Action<int> PlayerLeft;
         public event Action<string> MapChanged;
         public event Action<int> GameStarting;
         public event Action GameStarted;
         public event Action GameCountdownAborted;
 
-        public void Connect(string host, int port, PlayerData player) {
+        public void Connect(string host, int port, PlayerInfo player) {
             if (IsRunning()) {
                 Debug.LogError("Client đã kết nối đến 1 server rồi, không thể kết nối thêm");
                 return;
@@ -52,6 +52,8 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<S2CMapChangedPacket>(HandleMapChanged);
             _endpoint.Subscribe<S2CGameStartingPacket>((id, packet) => GameStarting?.Invoke(packet.SecondsToStart));
             _endpoint.Subscribe<S2CGameCountdownAbortedPacket>((id, packet) => GameCountdownAborted?.Invoke());
+            _endpoint.Subscribe<S2CGameStartedPacket>((id, packet) => GameStarted?.Invoke());
+
             transport.StartClient();
             transport.Connect(host, port);
         }
@@ -77,7 +79,7 @@ namespace GunGunAZ.GameCore {
         }
 
         #region Server To Client
-        private void HandleJoinAccepted(int peerId, S2CJoinAcceptedPacket packet, PlayerData player) {
+        private void HandleJoinAccepted(int peerId, S2CJoinAcceptedPacket packet, PlayerInfo player) {
             Players = packet.Players;
             SelectedMapId = packet.SelectedMapId;
 
@@ -103,7 +105,7 @@ namespace GunGunAZ.GameCore {
             }
         }
 
-        private void HandleMapChanged(int peeId, S2CMapChangedPacket packet) {
+        private void HandleMapChanged(int peerId, S2CMapChangedPacket packet) {
             SelectedMapId = packet.NewMapId;
 
             MapChanged?.Invoke(SelectedMapId);
@@ -130,7 +132,7 @@ namespace GunGunAZ.GameCore {
         }
 
         public void RequestUpdateItems(List<string> items) {
-            _endpoint.SendToAll(new C2SUpdateItemPacket() { Items = items });
+            _endpoint.SendToAll(new C2SUpdateItemPacket() { Items = items.ToArray() });
         }
 
         #endregion

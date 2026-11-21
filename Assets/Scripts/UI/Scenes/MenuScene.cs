@@ -1,6 +1,6 @@
 ﻿using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
 using GunGunAZ.GameCore;
-using GunGunAZ.Shared.Player;
+using GunGunAZ.GameCore.Data;
 using GunGunAZ.UI.Widgets;
 using System;
 using TMPro;

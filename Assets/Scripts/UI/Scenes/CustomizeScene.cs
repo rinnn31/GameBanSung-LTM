@@ -1,6 +1,6 @@
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CollectionScripts;
-using GunGunAZ.Shared.Player;
+using GunGunAZ.GameCore.Data;
 using GunGunAZ.UI.Widgets;
 using System.Collections.Generic;
 using System.Linq;

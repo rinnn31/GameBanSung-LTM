@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-namespace GunGunAZ.Shared.Player {
+namespace GunGunAZ.GameCore.Data {
     public class PlayerInfo {
         public string PlayerName { get; set; }
         public string Hair {  get; set; }
