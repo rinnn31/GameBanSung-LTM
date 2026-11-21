@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace GunGunAZ.GameCore.Data {
     [CreateAssetMenu(fileName = "MapDataList", menuName = "Game/MapDataList")]
-    public class MapDataList : ScriptableObject {
-        public List<MapData> List;
+    public class MapList : ScriptableObject {
+        public List<MapData> Elements;
 
-        public MapData Get(string id) => List.Find(x => x.Id == id);
+        public MapData Get(string id) => Elements.Find(x => x.Id == id);
     }
 }

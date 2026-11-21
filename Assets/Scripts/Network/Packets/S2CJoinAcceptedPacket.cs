@@ -15,7 +15,7 @@ namespace GunGunAZ.Network.Packets {
         public bool IsHost { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Players = new PlayerInfo[Constants.MaxConnection];
+            Players = new PlayerInfo[GameConfig.MaxPlayer];
             for (int i = 0; i < Players.Length; i++) {
                 if (reader.GetBool()) {
                     Players[i] = PlayerInfo.Deserialize(reader);

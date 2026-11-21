@@ -17,9 +17,6 @@ namespace GunGunAZ.UI.Scenes {
         public StateReportWidget stateReportWidget;
         public JoinRoomWidget joinRoomWidget;
 
-        public CharacterBuilder characterBuilder;
-        public TMP_Text txtPlayerName;
-
         private void Start() {
             gameObject.SetActive(true);
             joinRoomWidget.gameObject.SetActive(false);
@@ -39,23 +36,6 @@ namespace GunGunAZ.UI.Scenes {
 
             joinRoomWidget.JoinRoomPressed += (host, port) => JoinRoom(host, port);
             joinRoomWidget.WidgetClosed += () => gameObject.SetActive(true);
-            LoadPlayerData();
-        }
-
-        private void LoadPlayerData() {
-            PlayerInfo playerData = PlayerInfo.FromPrefs();
-            txtPlayerName.text = playerData.PlayerName;
-
-            var hairStyle = playerData.GetHairStyle();
-            characterBuilder.Hair = $"{hairStyle.Item1}/{hairStyle.Item2}:{hairStyle.Item3}:{hairStyle.Item4}";
-            var helmetStyle = playerData.GetHelmetStyle();
-            characterBuilder.Helmet = $"{helmetStyle.Item1}/{helmetStyle.Item2}:{helmetStyle.Item3}:{helmetStyle.Item4}";
-            var maskStyle = playerData.GetMaskStyle();
-            characterBuilder.Mask = $"{maskStyle.Item1}/{maskStyle.Item2}:{maskStyle.Item3}:{maskStyle.Item4}";
-            var armorStyle = playerData.GetArmorStyle();
-            characterBuilder.Armor = $"{armorStyle.Item1}/{armorStyle.Item2}:{armorStyle.Item3}:{armorStyle.Item4}";
-
-            characterBuilder.Rebuild();
         }
 
         private void CreateRoom() {

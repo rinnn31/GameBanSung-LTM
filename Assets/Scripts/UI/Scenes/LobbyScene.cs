@@ -18,9 +18,6 @@ namespace GunGunAZ.UI.Scenes {
         public Button btnQuit;
         public Button btnStart;
 
-        public Button btnItems;
-        public ItemSelectWidget itemSelectWidget;
-
         public Button btnPrevMap;
         public Button btnNextMap;
         public TMP_Text txtMapName;
@@ -42,15 +39,6 @@ namespace GunGunAZ.UI.Scenes {
 
             btnNextMap.onClick.AddListener(() => client.RequestChangeMap(1));
             btnPrevMap.onClick.AddListener(() => client.RequestChangeMap(-1));
-            
-            itemSelectWidget.SelectedItemChanged += (items) => {
-                client.RequestChangeItems(items);
-                LoadItem(items);
-            };
-            btnItems.onClick.AddListener(() => {
-                itemSelectWidget.gameObject.SetActive(true);
-                itemSelectWidget.Show(client.PlayerItems);
-            });
 
             btnStart.onClick.AddListener(() => client.RequestStartGame());
             btnQuit.onClick.AddListener(() => {
@@ -122,7 +110,6 @@ namespace GunGunAZ.UI.Scenes {
             }
 
             LoadMap(client.SelectedMapId);
-            LoadItem(client.PlayerItems);
         }
 
         private void LoadMap(string mapId) {
@@ -155,18 +142,6 @@ namespace GunGunAZ.UI.Scenes {
             characterBuilder.Armor = $"{armorStyle.Item1}/{armorStyle.Item2}:{armorStyle.Item3}:{armorStyle.Item4}";
 
             characterBuilder.Rebuild();
-        }
-    
-        private void LoadItem(List<ItemData> items) {
-            var imgs = btnItems.GetComponentsInChildren<Image>();
-            for(int i = 0; i< imgs.Length-1; i++) {
-                if (i < items.Count) {
-                    imgs[i+1].sprite = items[i].Icon;
-                    imgs[i + 1].color = new Color(1f, 1f, 1f, 1f);
-                } else {
-                    imgs[i+1].color = new Color(1f, 1f, 1f, 0f);
-                }
-            }
         }
 
         private void HandlePlayerLeft(int playerIdx) {

@@ -8,8 +8,8 @@ namespace GunGunAZ.GameCore {
         public readonly GameServer Server = new GameServer();
         public readonly GameClient Client = new GameClient();
 
-        public ItemDataList Items;
-        public MapDataList MapDatas;
+        public MapList MapDatas;
+        public WeaponList WeaponDatas;
 
         private void Awake() {
             if (Instance != null && Instance != this) {

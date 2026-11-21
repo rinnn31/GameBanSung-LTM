@@ -19,14 +19,12 @@ namespace GunGunAZ.GameCore {
         private volatile GamePhase _phase = GamePhase.Lobby;
         private volatile bool _isCountdown = false;
 
-        private PlayerInfo[] _players = new PlayerInfo[Constants.MaxConnection];
+        private PlayerInfo[] _players = new PlayerInfo[GameConfig.MaxPlayer];
         private Dictionary<int, PlayerInfo> _connectionMappings = new Dictionary<int, PlayerInfo>();
         private int _hostId;
 
         // Các biến phục vụ quá trình chơi
         private int _selectedMapIndex;
-        private Dictionary<string, PlayerIngameData> _playerDatas = new Dictionary<string, PlayerIngameData>();
-
 
         public bool Start() {
             if (IsRunning()) {
@@ -34,7 +32,7 @@ namespace GunGunAZ.GameCore {
                 return false;
             }
 
-            LiteNetTransport transport = new LiteNetTransport(Constants.ConnectionKey, Constants.MaxConnection);
+            LiteNetTransport transport = new LiteNetTransport(GameConfig.ConnectionKey, GameConfig.MaxPlayer);
             _endpoint = new NetEndpoint(transport);
 
             _endpoint.PeerDisconnected += HandleClientDisconnected;
@@ -42,7 +40,6 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SJoinRoomPacket>(HandleJoinRoomPacket);
             _endpoint.Subscribe<C2SChangeMapPacket>(HandleChangeMap);
             _endpoint.Subscribe<C2SStartGamePacket>(HandleHostStartGame);
-            _endpoint.Subscribe<C2SUpdateItemPacket>(HandleUpdateItems);
 
             _phase = GamePhase.Lobby;
             _connectionMappings.Clear();
@@ -115,7 +112,7 @@ namespace GunGunAZ.GameCore {
 
             _endpoint.Send(id, new S2CJoinAcceptedPacket() { 
                 Players = _players, 
-                SelectedMapId = GameManager.Instance.MapDatas.List[_selectedMapIndex].Id, 
+                SelectedMapId = GameManager.Instance.MapDatas.Elements[_selectedMapIndex].Id, 
                 HostPlayerName = _connectionMappings[_hostId].PlayerName,
                 IsHost = isHost
 
@@ -130,7 +127,7 @@ namespace GunGunAZ.GameCore {
         private void HandleChangeMap(int id, C2SChangeMapPacket packet) {
             if (id != _hostId || !_connectionMappings.ContainsKey(id) || _phase != GamePhase.Lobby || _isCountdown) return;
 
-            List<MapData> maps = GameManager.Instance.MapDatas.List;
+            List<MapData> maps = GameManager.Instance.MapDatas.Elements;
             _selectedMapIndex = (_selectedMapIndex + packet.Delta + maps.Count) % maps.Count;
 
             _endpoint.SendToAll(new S2CMapChangedPacket() { NewMapId = maps[_selectedMapIndex].Id });
@@ -142,10 +139,10 @@ namespace GunGunAZ.GameCore {
             _phase = GamePhase.Lobby;
             _isCountdown = true;
 
-            _endpoint.SendToAll(new S2CGameStartingPacket() { SecondsToStart = Constants.SecondsToStart });
+            _endpoint.SendToAll(new S2CGameStartingPacket() { SecondsToStart = GameConfig.SecondsToStart });
             UniTask.RunOnThreadPool(async () => {
                 try {
-                    int totalTime = Constants.SecondsToStart * 1000;
+                    int totalTime = GameConfig.SecondsToStart * 1000;
                     while (totalTime > 0) {
                         if (!_isCountdown) return;
 
@@ -159,15 +156,5 @@ namespace GunGunAZ.GameCore {
                 }
             });
         }
-
-        private void HandleUpdateItems(int id, C2SUpdateItemPacket packet) {
-            if (_phase != GamePhase.Lobby || _isCountdown || !_connectionMappings.ContainsKey(id)) return;
-            if (packet.Items == null && packet.Items.Length > Constants.MaxItemSlots) {
-                return;
-            }
-
-            PlayerInfo player = _connectionMappings[id];
-        }
-
     }
 }

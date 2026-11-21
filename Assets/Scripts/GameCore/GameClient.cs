@@ -3,7 +3,6 @@ using GunGunAZ.GameCore.Data;
 using GunGunAZ.Network;
 using GunGunAZ.Network.Packets;
 using GunGunAZ.Shared;
-using GunGunAZ.GameCore.Data;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +16,6 @@ namespace GunGunAZ.GameCore {
         public bool IsHost { get; private set; }
         public string HostPlayerName { get; private set; }
         public PlayerInfo ClientPlayer { get; private set; }
-        public List<ItemData> PlayerItems { get; private set; } = new List<ItemData>(6);
 
         public event Action Connected;
         public event Action<string> Disconnected;
@@ -36,7 +34,7 @@ namespace GunGunAZ.GameCore {
                 return;
             }
 
-            LiteNetTransport transport = new LiteNetTransport(Constants.ConnectionKey, Constants.MaxConnection);
+            LiteNetTransport transport = new LiteNetTransport(GameConfig.ConnectionKey, GameConfig.MaxPlayer);
             _endpoint = new NetEndpoint(transport);
 
             _endpoint.PeerConnected += (id) => {
@@ -67,7 +65,6 @@ namespace GunGunAZ.GameCore {
             IsHost = false;
             HostPlayerName = null;
             ClientPlayer = null;
-            PlayerItems.Clear();
         }
 
         public int Port => _endpoint.Transport.GetLocalPort();
@@ -120,19 +117,10 @@ namespace GunGunAZ.GameCore {
             }
         }
 
-        public void RequestChangeItems(List<ItemData> items) {
-            PlayerItems.Clear();
-            PlayerItems.AddRange(items);
-        }
-
         public void RequestStartGame() {
             if (IsHost) {
                 _endpoint.SendToAll(new C2SStartGamePacket());
             }
-        }
-
-        public void RequestUpdateItems(List<string> items) {
-            _endpoint.SendToAll(new C2SUpdateItemPacket() { Items = items.ToArray() });
         }
 
         #endregion

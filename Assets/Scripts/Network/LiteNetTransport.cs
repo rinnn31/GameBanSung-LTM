@@ -23,7 +23,7 @@ namespace GunGunAZ.Network {
 
             _listener = new EventBasedNetListener();
             _manager = new NetManager(_listener) {
-                DisconnectTimeout = Constants.DisconnectTimeout
+                DisconnectTimeout = GameConfig.DisconnectTimeout
             };
 
             _listener.ConnectionRequestEvent += OnConnectionRequest;
