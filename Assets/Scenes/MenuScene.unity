@@ -3974,7 +3974,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.Network.NetworkManager
   MapDatas: {fileID: 11400000, guid: c6a5ece748e9f9f42ae887d7eae43a53, type: 2}
-  WeaponDatas: {fileID: 0}
+  WeaponDatas: {fileID: 11400000, guid: d9df6a580e7fb1d49a3bfb58fba59e8c, type: 2}
 --- !u!4 &1413986467
 Transform:
   m_ObjectHideFlags: 0
@@ -4294,8 +4294,6 @@ MonoBehaviour:
   btnQuit: {fileID: 72556469}
   stateReportWidget: {fileID: 844644521}
   joinRoomWidget: {fileID: 1520129774}
-  characterBuilder: {fileID: 0}
-  txtPlayerName: {fileID: 0}
 --- !u!1 &1751457676
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,12 +10,13 @@ namespace GunGunAZ.Network.Packets {
         public byte PlayerSlotIdx { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Player = PlayerInfo.Deserialize(reader);
+            Player = new PlayerInfo();
+            Player.Deserialize(reader);
             PlayerSlotIdx = reader.GetByte();
         }
 
         public void Serialize(NetDataWriter writer) {
-            Player.Serialize(writer);
+            writer.Put(Player);
             writer.Put(PlayerSlotIdx);
         }
     }

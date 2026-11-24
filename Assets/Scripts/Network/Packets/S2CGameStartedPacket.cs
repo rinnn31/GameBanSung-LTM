@@ -1,26 +1,25 @@
-﻿using LiteNetLib.Utils;
-using UnityEngine;
+﻿using GunGunAZ.GameCore.Data;
+using LiteNetLib.Utils;
 
 namespace GunGunAZ.Network.Packets {
     public class S2CGameStartedPacket : INetMessage {
         public MessageType Type => MessageType.GameStarted;
 
-        public Vector2[] PlayerStartPos { get; set; }
+        public PlayerInfo[] Players { get; set; }
+        public MatchStarterInfo StarterInfo { get; set; }
+        public string MapId { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            //PlayerStartPos = new Vector2[reader.GetInt()];
-            //for (int i = 0; i < PlayerStartPos.Length; i++) {
-            //    PlayerStartPos[i].x = reader.GetInt();
-            //    PlayerStartPos[i].y = reader.GetInt();
-            //}
+            Players = reader.GetArray<PlayerInfo>();
+            StarterInfo = new MatchStarterInfo();
+            StarterInfo.Deserialize(reader);
+            MapId = reader.GetString();
         }
 
         public void Serialize(NetDataWriter writer) {
-            //writer.Put(PlayerStartPos.Length);
-            //for (int i = 0; i < PlayerStartPos.Length; i++) {
-            //    writer.Put(PlayerStartPos[i].x);
-            //    writer.Put(PlayerStartPos[i].y);
-            //}
+            writer.PutArray(Players);
+            writer.Put(StarterInfo);
+            writer.Put(MapId);
         }
     }
 }

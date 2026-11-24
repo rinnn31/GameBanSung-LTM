@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Continuous: 0
-  Active: 0
+  Active: 1
 --- !u!1101 &-9156723603357544471
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -941,7 +941,7 @@ AnimatorController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Controller
-  serializedVersion: 5
+  serializedVersion: 6
   m_AnimatorParameters:
   - m_Name: Action
     m_Type: 4
@@ -1100,6 +1100,7 @@ AnimatorController:
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
+  m_EvaluateTransitionsOnStart: 0
 --- !u!114 &7198972896554234
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1272,7 +1273,7 @@ MonoBehaviour:
   Active: 0
 --- !u!1107 &3007215386161293610
 AnimatorStateMachine:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1359,7 +1360,7 @@ AnimatorState:
   m_TimeParameter: 
 --- !u!1107 &3586348641808003577
 AnimatorStateMachine:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}

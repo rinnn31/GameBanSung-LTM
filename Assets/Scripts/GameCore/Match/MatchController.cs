@@ -1,0 +1,102 @@
+﻿using GunGunAZ.GameCore.Data;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GunGunAZ.GameCore.Match {
+    public class MatchController {
+        public Dictionary<string, ServerPlayer> Players { get; private set; }
+
+        public MapData Map {  get; private set; }
+
+        public event Action<string, string, int, Vector2> PlayerRespawned;
+        public event Action<string, string, int> PlayerDied;
+
+        private MovementManager _movementManager;
+        private AttackManager _attackManager;
+        private LifeManager _lifeManager;
+
+        public MatchController(List<string> players, MapData map) {
+            Players = new Dictionary<string, ServerPlayer>();
+            for (int i = 0; i < players.Count; i++) {
+                Players.Add(players[i], new ServerPlayer() {
+                    Name = players[i],
+                    IsAlive = false,
+                    RemainingLives = GameConfig.StarterLives
+                });
+            }
+
+            Map = map;
+            WalkMask mapMask = WalkMask.FromTexture(Map.WalkableMask);
+            
+            _movementManager = new MovementManager(mapMask);
+            _attackManager = new AttackManager();
+            _lifeManager = new LifeManager(Map.Terrain.bounds);
+            _lifeManager.PlayerRespawned += (player, pos) => {
+                player.InputState = new InputState(); // Xoá trạng thái phim từ lần chơi trước khi hồi sinh
+                _movementManager.PlaceAt(player, pos);
+                PlayerRespawned?.Invoke(player.Name, "", -1, pos);
+            };
+            _lifeManager.PlayerDied += (player) => {
+                PlayerDied?.Invoke(player.Name, player.LastDamagedSource, player.RemainingLives);
+            };
+        }
+
+        public MatchStarterInfo GetStarterInfo() {
+            WeaponData weapon = _attackManager.GetStarterOrDefaultWeapon();
+            return new MatchStarterInfo() {
+                Lives = GameConfig.StarterLives,
+                StarterWeaponId = weapon.Id,
+                StarterWeaponAmmo = weapon.Ammo,
+            };
+        }
+
+        public void Update(float dt) {
+            foreach (ServerPlayer p in Players.Values) {
+                _movementManager.Step(p, dt);
+                _lifeManager.Step(p, dt);
+            }
+        }
+
+        public void RemovePlayer(string playerName) {
+            Players.Remove(playerName);
+        }
+
+        public void HandlePlayerInput(string playerName, InputState newState) {
+            if (!Players[playerName].IsAlive) return;
+
+            if (newState.JumpKeyPressed && !Players[playerName].InputState.JumpKeyPressed) {
+                Players[playerName].JumpLatch = true;
+            }
+            Players[playerName].InputState = newState;
+        }
+
+        public List<PlayerSnapshot> GetAllPlayerSnapshots() {
+            List<PlayerSnapshot> playerSnaps = new List<PlayerSnapshot>();
+
+            foreach (var p in Players) {
+                ServerPlayer player = p.Value;
+                if (!player.IsAlive) continue;
+
+                byte flags = 0;
+                if (player.IsAlive) flags |= (byte)Flags.Alive;
+                if (player.IsGrounded) flags |= (byte)Flags.OnGround;
+                if (player.JumpEvent) {
+                    flags |= (byte)Flags.JumpEvent;
+                    player.JumpEvent = false;
+                }
+
+                PlayerSnapshot snap = new PlayerSnapshot() {
+                    Name = p.Key,
+                    Position = player.Position,
+                    Velocity = player.Velocity + new Vector2(player.KnockVelX, 0f),
+                    FacingRight = player.FacingRight,
+                    Flags = flags
+                };
+                playerSnaps.Add(snap);
+            }
+
+            return playerSnaps;
+        }
+    }
+}

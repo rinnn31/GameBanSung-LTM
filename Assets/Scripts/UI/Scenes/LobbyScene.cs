@@ -37,10 +37,10 @@ namespace GunGunAZ.UI.Scenes {
             client.GameCountdownAborted += HandleGameCountdownAborted;
             client.GameStarted += () => SceneManager.LoadScene("MainGameScene");
 
-            btnNextMap.onClick.AddListener(() => client.RequestChangeMap(1));
-            btnPrevMap.onClick.AddListener(() => client.RequestChangeMap(-1));
+            btnNextMap.onClick.AddListener(() => client.SendChangeMap(1));
+            btnPrevMap.onClick.AddListener(() => client.SendChangeMap(-1));
 
-            btnStart.onClick.AddListener(() => client.RequestStartGame());
+            btnStart.onClick.AddListener(() => client.SendStartGame());
             btnQuit.onClick.AddListener(() => {
                 client.Close();
                 SceneManager.LoadScene("MenuScene");
@@ -87,7 +87,7 @@ namespace GunGunAZ.UI.Scenes {
                 txtPort.gameObject.SetActive(false);
             }
 
-                PlayerInfo[] players = client.Players;
+                PlayerInfo[] players = client.LobbyPlayers;
             for (int i = 0; i < players.Length; i++) {
                 PlayerInfo player = players[i];
 

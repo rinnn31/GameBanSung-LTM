@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2541b2c7f0b82904aa5e85503829a153, type: 3}
   m_Name: Maps
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.MapDataList
-  List:
+  Elements:
   - {fileID: 11400000, guid: 34107280fa2d87f409cc7752c4c1afd4, type: 2}

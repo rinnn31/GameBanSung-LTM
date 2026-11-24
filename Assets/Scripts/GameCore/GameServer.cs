@@ -1,10 +1,10 @@
 ﻿using Cysharp.Threading.Tasks;
 using GunGi.Network.Packets;
 using GunGunAZ.GameCore.Data;
+using GunGunAZ.GameCore.Match;
+using GunGunAZ.Utils;
 using GunGunAZ.Network;
 using GunGunAZ.Network.Packets;
-using GunGunAZ.Shared;
-using GunGunAZ.GameCore.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,16 +15,20 @@ namespace GunGunAZ.GameCore {
         private enum GamePhase : byte { Lobby, MainGame }
 
         private NetEndpoint _endpoint;
-
-        private volatile GamePhase _phase = GamePhase.Lobby;
-        private volatile bool _isCountdown = false;
-
-        private PlayerInfo[] _players = new PlayerInfo[GameConfig.MaxPlayer];
         private Dictionary<int, PlayerInfo> _connectionMappings = new Dictionary<int, PlayerInfo>();
         private int _hostId;
 
-        // Các biến phục vụ quá trình chơi
-        private int _selectedMapIndex;
+
+        private volatile GamePhase _phase = GamePhase.Lobby;
+        private volatile bool _isCountdown = false;
+        private ReadyCounter _readyCounter;
+
+        private PlayerInfo[] _lobbyPlayers = new PlayerInfo[GameConfig.MaxPlayer];
+        private List<PlayerInfo> _ingamePlayer = new List<PlayerInfo>();
+
+        private int _selectedMapIndex = 0;
+        private MatchController _matchController;
+        private uint _tick = 0;
 
         public bool Start() {
             if (IsRunning()) {
@@ -40,10 +44,16 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SJoinRoomPacket>(HandleJoinRoomPacket);
             _endpoint.Subscribe<C2SChangeMapPacket>(HandleChangeMap);
             _endpoint.Subscribe<C2SStartGamePacket>(HandleHostStartGame);
+            _endpoint.Subscribe<C2SInputPacket>(HandleInputPacket);
+            _endpoint.Subscribe<C2SSceneReadyPacket>(HandleReadyPacket);
 
             _phase = GamePhase.Lobby;
             _connectionMappings.Clear();
             _selectedMapIndex = 0;
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                _lobbyPlayers[i] = null;
+            }
+            _ingamePlayer.Clear();
 
             return transport.StartServer(0);
         }
@@ -61,10 +71,19 @@ namespace GunGunAZ.GameCore {
             } else return -1;
         }
 
-        public void Update() {
+        public void Update(float dt) {
             _endpoint?.Poll();
+
+            if (_phase == GamePhase.MainGame && _matchController != null) {
+                _matchController.Update(dt);
+                _tick++;
+
+                List<PlayerSnapshot> playerSnapshots = _matchController.GetAllPlayerSnapshots();
+                _endpoint.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
+            }
         }
 
+        #region Client Packet Handler
         private void HandleClientDisconnected(int peerId, string reason) {
             if (!_connectionMappings.ContainsKey(peerId)) {
                 return;
@@ -87,23 +106,23 @@ namespace GunGunAZ.GameCore {
                 _endpoint.Disconnect(id, "Phòng đang chơi rồi");
                 return;
             }
-            if (_players.Any(p => p != null && p.IsSamePlayer(player))) {
+            if (_lobbyPlayers.Any(p => p != null && p.IsSamePlayer(player))) {
                 _endpoint.Disconnect(id, "Tên đã có người trong phòng sử dụng");
                 return;
             }
-            if (_players.All(p => p != null)) {
+            if (_lobbyPlayers.All(p => p != null)) {
                 _endpoint.Disconnect(id, "Phòng đầy người");
                 return;
             }
 
             bool isHost = false;
             int slotId = 0;
-            for (int i = 0; i< _players.Length; i++) {
-                if (_players[i] == null) {
+            for (int i = 0; i< _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] == null) {
                     if (i == 0) {
                         isHost = true;
                     }
-                    _players[i] = player;
+                    _lobbyPlayers[i] = player;
                     slotId = i;
                     break;
                 }
@@ -111,7 +130,7 @@ namespace GunGunAZ.GameCore {
             _connectionMappings[id] = player;
 
             _endpoint.Send(id, new S2CJoinAcceptedPacket() { 
-                Players = _players, 
+                Players = _lobbyPlayers, 
                 SelectedMapId = GameManager.Instance.MapDatas.Elements[_selectedMapIndex].Id, 
                 HostPlayerName = _connectionMappings[_hostId].PlayerName,
                 IsHost = isHost
@@ -151,9 +170,75 @@ namespace GunGunAZ.GameCore {
                         totalTime -= delta;
                     }
 
-                    _endpoint.SendToAll(new S2CGameStartedPacket());
-                } catch {
+                    await StartGame();
+
+                } catch (Exception e) {
+                    Debug.Log(e);
                 }
+            });
+        }
+
+        private void HandleInputPacket(int peerId, C2SInputPacket packet) {
+            if (_phase != GamePhase.MainGame || _matchController == null) return;
+
+            PlayerInfo playerInfo = _connectionMappings[peerId];
+            if (playerInfo == null) return;
+
+            for (int i = 0; i < _ingamePlayer.Count; i++) {
+                if (_ingamePlayer[i] == playerInfo) {
+                    _matchController.HandlePlayerInput(playerInfo.PlayerName, packet.State);
+                }
+            }
+        }
+
+        private void HandleReadyPacket(int peerId, C2SSceneReadyPacket packet) {
+            if (_readyCounter != null) {
+                _readyCounter.MarkReady(_connectionMappings[peerId].PlayerName);
+            }
+        }
+        #endregion
+
+        private async UniTask StartGame() {
+            foreach (PlayerInfo p in _lobbyPlayers) {
+                if (p != null) {
+                    _ingamePlayer.Add(p);
+                }
+            }
+            _readyCounter = new ReadyCounter(_ingamePlayer.Select(p => p.PlayerName).ToList());
+
+            MapData map = GameManager.Instance.MapDatas.Elements[_selectedMapIndex];
+
+            _matchController = new MatchController(_ingamePlayer.Select(p => p.PlayerName).ToList(), map);
+            _matchController.PlayerRespawned += _matchController_PlayerRespawned;
+            _matchController.PlayerDied += _matchController_PlayerDied;
+
+            _endpoint.SendToAll(new S2CGameStartedPacket() {
+                Players = _ingamePlayer.ToArray(),
+                StarterInfo = _matchController.GetStarterInfo(),
+                MapId = map.Id
+            });
+
+            // Chờ tất cả client sẵn sàng hoặc timeout và có ít nhất 1 client sẵn sàng
+            await _readyCounter.WaitForAllReady(TimeSpan.FromSeconds(5));
+            _readyCounter = null;
+
+            _phase = GamePhase.MainGame;
+        }
+
+        private void _matchController_PlayerDied(string arg1, string arg2, int arg3) {
+            _endpoint.SendToAll(new S2CPlayerDiedPacket() {
+                PlayerName = arg1,
+                DamagedSource = arg2,
+                RemainingLiveCount = arg3
+            });
+        }
+
+        private void _matchController_PlayerRespawned(string arg1, string arg2, int arg3, Vector2 arg4) {
+            _endpoint.SendToAll(new S2CPlayerRespawnedPacket() {
+                PlayerName = arg1,
+                WeaponId = arg2,
+                Ammo = arg3,
+                SpawnPos = arg4,
             });
         }
     }

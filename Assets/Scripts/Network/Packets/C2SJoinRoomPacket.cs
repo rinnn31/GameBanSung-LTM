@@ -12,7 +12,8 @@ namespace GunGunAZ.Network.Packets {
         public PlayerInfo Player { get; set; }
 
         public void Deserialize(NetDataReader reader) {
-            Player = PlayerInfo.Deserialize(reader);
+            Player = new PlayerInfo();
+            Player.Deserialize(reader);
         }
 
         public void Serialize(NetDataWriter writer) {

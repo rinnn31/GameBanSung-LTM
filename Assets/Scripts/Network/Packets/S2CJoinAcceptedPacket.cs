@@ -1,4 +1,4 @@
-using GunGunAZ.Shared;
+using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
 using LiteNetLib.Utils;
 
@@ -18,7 +18,8 @@ namespace GunGunAZ.Network.Packets {
             Players = new PlayerInfo[GameConfig.MaxPlayer];
             for (int i = 0; i < Players.Length; i++) {
                 if (reader.GetBool()) {
-                    Players[i] = PlayerInfo.Deserialize(reader);
+                    Players[i] = new PlayerInfo();
+                    Players[i].Deserialize(reader);
                 } else {
                     Players[i] = null;
                 }

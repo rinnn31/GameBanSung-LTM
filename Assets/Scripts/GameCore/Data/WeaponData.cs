@@ -12,7 +12,9 @@ namespace GunGunAZ.GameCore.Data {
         public bool IsHeavy;
         public float BulletSpeed;
         public float Power;
+        public int Ammo;
         public int ProjectileCount;
         public float SpreadAngle;
+        public bool StarterWeapon;
     }
 }

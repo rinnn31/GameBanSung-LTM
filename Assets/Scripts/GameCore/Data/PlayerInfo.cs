@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 
 namespace GunGunAZ.GameCore.Data {
-    public class PlayerInfo {
+    public class PlayerInfo : INetSerializable {
         public string PlayerName { get; set; }
         public string Hair {  get; set; }
         public string HairColor { get; set; }
@@ -22,18 +22,16 @@ namespace GunGunAZ.GameCore.Data {
             writer.Put(Armor); writer.Put(ArmorColor);
         }
 
-        public static PlayerInfo Deserialize(NetDataReader reader) {
-            return new PlayerInfo() {
-                PlayerName = reader.GetString(),
-                Hair = reader.GetString(),
-                HairColor = reader.GetString(),
-                Mask = reader.GetString(),
-                MaskColor = reader.GetString(),
-                Helmet = reader.GetString(),
-                HelmetColor = reader.GetString(),
-                Armor = reader.GetString(),
-                ArmorColor = reader.GetString(),
-            };
+        public void Deserialize(NetDataReader reader) {
+            PlayerName = reader.GetString();
+            Hair = reader.GetString();
+            HairColor = reader.GetString();
+            Mask = reader.GetString();
+            MaskColor = reader.GetString();
+            Helmet = reader.GetString();
+            HelmetColor = reader.GetString();
+            Armor = reader.GetString();
+            ArmorColor = reader.GetString();
         }
 
         public static PlayerInfo FromPrefs() {

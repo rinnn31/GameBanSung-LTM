@@ -1,7 +1,7 @@
 ﻿namespace GunGunAZ.GameCore.Data {
     public enum Effects {
-        Shield,
-        Invisibility,
-        Tiny
+        Shield = 1,
+        Invisibility = 2,
+        Tiny = 4,
     }
 }

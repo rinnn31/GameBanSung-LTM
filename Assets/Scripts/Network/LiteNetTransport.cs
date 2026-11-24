@@ -1,8 +1,7 @@
-﻿using GunGunAZ.Shared;
+﻿using GunGunAZ.GameCore;
 using LiteNetLib;
 using LiteNetLib.Utils;
 using System;
-using System.Text;
 
 namespace GunGunAZ.Network {
     public class LiteNetTransport {

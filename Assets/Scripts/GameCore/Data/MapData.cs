@@ -7,7 +7,7 @@ namespace GunGunAZ.GameCore.Data {
         public string Name;
         public Sprite Overview;
         public Sprite Background;
-        public Sprite LandTexture;
+        public Sprite Terrain;
         public Texture2D WalkableMask;
     }
 }

@@ -14,10 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.MapData
   Id: map1
   Name: Map 1
-  TerrainTexture: {fileID: 2800000, guid: 47de0faa76af136449fc93cc28c602fd, type: 3}
-  BackgroundTexture: {fileID: -7443756053782179069, guid: 71576559b58178446b85329224ee0b8e, type: 3}
-  Overview: {fileID: 21300000, guid: f40e6a66a2fd08e44b6738dfc658a383, type: 3}
-  Destroyable: 1
-  SpawnPositions: []
-  Size: {x: 1800, y: 1000}
-  TerrainPosition: {x: 50, y: 0}
+  Overview: {fileID: -7730486409907412771, guid: f40e6a66a2fd08e44b6738dfc658a383, type: 3}
+  Background: {fileID: -7443756053782179069, guid: 71576559b58178446b85329224ee0b8e, type: 3}
+  Terrain: {fileID: -2083201322625240679, guid: 9e544b98ee7fce14fb9757f4fbc51a84, type: 3}
+  WalkableMask: {fileID: 2800000, guid: ecaed3520b6a04b43a98bce0d06f309f, type: 3}
