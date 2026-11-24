@@ -22,6 +22,8 @@ namespace GunGunAZ.UI.Game {
         public void SetAmmo(int ammo) {
             if (ammo == -1) {
                 txtAmmo.text = "\u221E";
+            } else if (ammo == 0) {
+                txtAmmo.text = "-";
             } else {
                 txtAmmo.text = ammo.ToString();
             }

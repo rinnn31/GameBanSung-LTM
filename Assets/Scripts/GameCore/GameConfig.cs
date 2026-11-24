@@ -11,6 +11,10 @@ namespace GunGunAZ.GameCore {
         public static readonly int SecondsToStart = 5;
 
         /* Các hằng số dùng trong trận */
+        public static readonly Vector2 PlayerSize = new Vector2(0.4f, 0.8f);
+
+        public static readonly Vector2 Grip = new Vector2(0.17f, 0.13f);
+
         public static readonly float WalkMoveSpeed = 1f;
 
         public static readonly float AirMoveSpeed = 0.9f;
@@ -30,5 +34,7 @@ namespace GunGunAZ.GameCore {
         public static readonly float RespawnTime = 2f;
 
         public static readonly int StarterLives = 5;
+
+        public const float WeaponSwapDelay = 0.5f;
     }
 }

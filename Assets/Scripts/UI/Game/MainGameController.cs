@@ -13,6 +13,7 @@ namespace GunGunAZ.UI.Scenes {
         public SpriteRenderer backgroundRenderer;
         public SpriteRenderer terrainRenderer;
         public Camera camera;
+        public ProjectileManager projectileManager;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
         private GameClient _client;
@@ -22,6 +23,8 @@ namespace GunGunAZ.UI.Scenes {
             _client.GotSnapshot += HandlePlayerSnapshots;
             _client.PlayerRespawned += HandlePlayerRespawned;
             _client.PlayerDied += HandlePlayerDied;
+            _client.PlayerFired += HandlePlayerFired;
+            _client.PlayerHit += HandlePlayerHit;
 
             MapData map = GameManager.Instance.MapDatas.Get(_client.SelectedMapId);
             backgroundRenderer.sprite = map.Background;
@@ -32,21 +35,34 @@ namespace GunGunAZ.UI.Scenes {
 
                 string playerName = player.PlayerName;
                 Color playerColor = GameConfig.PlayerColors[i];
-                string weaponName = GameManager.Instance.WeaponDatas.Get(_client.StarterInfo.StarterWeaponId).Name;
-                int weaponAmmo = _client.StarterInfo.StarterWeaponAmmo;
+                WeaponData weapon = GameManager.Instance.WeaponDatas.Get(_client.StarterInfo.StarterWeaponId);
 
                 GameObject playerObject = Instantiate(playerPrefab);
                 PlayerController controller = playerObject.GetComponent<PlayerController>();
                 controller.Initialize(player, GameConfig.PlayerColors[i]);
+                controller.SetGun(weapon.Sprite, weapon.SFX);
+
                 _playerControllers.Add(playerName, controller);
                 playerObject.SetActive(false);
 
                 Sprite avatar = controller.character.Body.sprite;
-                playerPlateManager.Add(playerName, avatar, playerColor, weaponName, _client.StarterInfo.Lives, weaponAmmo);
+                playerPlateManager.Add(playerName, avatar, playerColor, weapon.Name, _client.StarterInfo.Lives, weapon.Ammo);
             }
 
-            camera.transform.localPosition = Vector3.zero;
+            camera.transform.localPosition = new Vector3(0f, 0f, -10f);
             _client.SendReady();
+        }
+
+        private void HandlePlayerHit(string arg1, uint arg2) {
+            throw new System.NotImplementedException();
+        }
+
+        private void HandlePlayerFired(string playerName, Projectile[] projectiles, int remainingCount) {
+            _playerControllers[playerName].PlayFiringAnimation();
+            foreach (var projectile in projectiles) {
+                projectileManager.Spawn(projectile.Id, projectile.Position, projectile.Velocity, projectile.MaxDistance);
+            }
+            playerPlateManager.SetAmmo(playerName, remainingCount);
         }
 
         private void HandlePlayerDied(string playerName, string damagedSource, int remainingLiveCount) {

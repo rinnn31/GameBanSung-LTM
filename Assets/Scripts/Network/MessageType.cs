@@ -19,6 +19,9 @@ namespace GunGunAZ.Network {
         GameStarted,
         Snapshot,
         PlayerRespawned,
-        PlayerDied
+        PlayerDied,
+        PlayerFired,
+        PlayerHit,
+        PlayerLoadout
     }
 }

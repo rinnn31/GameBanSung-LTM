@@ -2,13 +2,15 @@
 using GunGi.Network.Packets;
 using GunGunAZ.GameCore.Data;
 using GunGunAZ.GameCore.Match;
-using GunGunAZ.Utils;
 using GunGunAZ.Network;
 using GunGunAZ.Network.Packets;
+using GunGunAZ.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static Unity.U2D.Physics.PhysicsLayers;
+using static UnityEditor.PlayerSettings;
 
 namespace GunGunAZ.GameCore {
     public  class GameServer {
@@ -209,8 +211,11 @@ namespace GunGunAZ.GameCore {
             MapData map = GameManager.Instance.MapDatas.Elements[_selectedMapIndex];
 
             _matchController = new MatchController(_ingamePlayer.Select(p => p.PlayerName).ToList(), map);
-            _matchController.PlayerRespawned += _matchController_PlayerRespawned;
-            _matchController.PlayerDied += _matchController_PlayerDied;
+            _matchController.PlayerRespawned += HandlePlayerRespawned;
+            _matchController.PlayerDied += HandlePlayerDied;
+            _matchController.PlayerFired += HandlePlayerFired;
+            _matchController.PlayerHit += HandlePlayerHit;
+            _matchController.PlayerLoadout += HandlePlayerLoadout;
 
             _endpoint.SendToAll(new S2CGameStartedPacket() {
                 Players = _ingamePlayer.ToArray(),
@@ -225,21 +230,50 @@ namespace GunGunAZ.GameCore {
             _phase = GamePhase.MainGame;
         }
 
-        private void _matchController_PlayerDied(string arg1, string arg2, int arg3) {
-            _endpoint.SendToAll(new S2CPlayerDiedPacket() {
-                PlayerName = arg1,
-                DamagedSource = arg2,
-                RemainingLiveCount = arg3
+        private void HandlePlayerLoadout(string playerName, string weaponId, int ammo) {
+            foreach (var conn in _connectionMappings) {
+                _endpoint.Send(conn.Key, new S2CPlayerLoadoutPacket() {
+                    PlayerName = playerName,
+                    WeaponId = weaponId,
+                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                });
+            }
+        }
+
+        private void HandlePlayerHit(string playerName, uint projectileId) {
+            _endpoint.SendToAll(new S2CPlayerHitPacket() {
+                PlayerName = playerName,
+                ProjectileId = projectileId
             });
         }
 
-        private void _matchController_PlayerRespawned(string arg1, string arg2, int arg3, Vector2 arg4) {
-            _endpoint.SendToAll(new S2CPlayerRespawnedPacket() {
-                PlayerName = arg1,
-                WeaponId = arg2,
-                Ammo = arg3,
-                SpawnPos = arg4,
+        private void HandlePlayerFired(string playerName, List<Projectile> projectiles, int remainingBullets) {
+            foreach (var conn in _connectionMappings) {
+                _endpoint.Send(conn.Key, new S2CPlayerFiredPacket() {
+                    PlayerName = playerName,
+                    Projectiles = projectiles.ToArray(),
+                    RemainingBullets = playerName == conn.Value.PlayerName ? remainingBullets : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                });
+            }
+        }
+
+        private void HandlePlayerDied(string playerName, string source, int remainingLives) {
+            _endpoint.SendToAll(new S2CPlayerDiedPacket() {
+                PlayerName = playerName,
+                DamagedSource = source,
+                RemainingLives = remainingLives
             });
+        }
+
+        private void HandlePlayerRespawned(string playerName, string weaponId, int ammo, Vector2 pos) {
+            foreach (var conn in _connectionMappings) {
+                _endpoint.Send(conn.Key, new S2CPlayerRespawnedPacket() {
+                    PlayerName = playerName,
+                    WeaponId = weaponId,
+                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                    SpawnPos = pos,
+                });
+            }
         }
     }
 }

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb4c1756e91134478e2eb606f31e297, type: 3}
+  m_Name: Shotgun1
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.WeaponData
+  Id: shotgun1
+  Name: Shotgun 1
+  Sprite: {fileID: -8521412172138966992, guid: 23f8b547f7c465743b421e272cbdf0a8, type: 3}
+  MuzzleOffset: {x: 0.3, y: 0.06}
+  Recoil: 0.25
+  FireCooldown: 1
+  IsHeavy: 0
+  BulletSpeed: 8
+  Power: 2.3
+  Ammo: 9
+  ProjectileCount: 3
+  SpreadAngle: 15
+  StarterWeapon: 0
+  MaxDistance: 3
+  SFX: {fileID: 8300000, guid: 1709d7d97fd51264197350fefd7b2e83, type: 3}

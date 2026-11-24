@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.WeaponList
   Elements:
   - {fileID: 11400000, guid: 4334b0b09dd6b40428c6e1b64b770b78, type: 2}
+  - {fileID: 11400000, guid: b9608b86cccc8f2498eba0ed769f053f, type: 2}
+  - {fileID: 11400000, guid: aad66a9fc0d1aca4fbbfc684ba3a440e, type: 2}
+  - {fileID: 11400000, guid: 6c199a092bc03464281927224ddca9e3, type: 2}
+  - {fileID: 11400000, guid: bd4aa7445e0ab344b934819f40323fae, type: 2}

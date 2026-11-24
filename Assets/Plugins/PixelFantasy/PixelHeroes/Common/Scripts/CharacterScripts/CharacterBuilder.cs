@@ -52,8 +52,7 @@ namespace Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts
             {
                 layers.Add("Body", dict["Body"].GetPixels(Body, null, changed));
 
-                if (Firearm == "")
-                {
+                if (Firearm == "") {
                     var arms = dict["Arms"].GetPixels(Body, null, changed == "Body" ? "Arms" : changed).ToArray();
 
                     layers.Add("Arms", arms);

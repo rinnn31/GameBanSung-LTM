@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dd696b78f1f0c9f458e5dab4be51441e
+guid: a461cc72a643c9544abe8f60434abe2c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1049461823314036041
-    second: heal_0
+      213: -7536521510450147445
+    second: DesertEagle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -141,23 +141,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: heal_0
+      name: DesertEagle_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 562
-        height: 569
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 9
+        width: 587
+        height: 409
+      alignment: 9
+      pivot: {x: 0.19012335, y: 0.32967514}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ba780038009f61f0800000000000000
-      internalID: -1049461823314036041
+      spriteID: b8f478fcd95e86790800000000000000
+      internalID: -7536521510450147445
       vertices: []
       indices: 
       edges: []
@@ -166,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fb827adbab88cfa469e407113dbd6e2a
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      heal_0: -1049461823314036041
+      DesertEagle_0: -7536521510450147445
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

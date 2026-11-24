@@ -7,8 +7,9 @@ namespace GunGunAZ.GameCore.Data {
         public string Id;
         public string Name;
         public Sprite Sprite;
+        public Vector2 MuzzleOffset;
         public float Recoil;
-        public int FireCooldown;
+        public float FireCooldown;
         public bool IsHeavy;
         public float BulletSpeed;
         public float Power;
@@ -16,5 +17,7 @@ namespace GunGunAZ.GameCore.Data {
         public int ProjectileCount;
         public float SpreadAngle;
         public bool StarterWeapon;
+        public float MaxDistance;
+        public AudioClip SFX;
     }
 }

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7fec0521a1382174ea26088571d94186
+guid: e1eb9977d2ac5084f97655904a1ab594
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1750069289469681851
-    second: Icon29_12_0
+      213: -4344636229780441081
+    second: SMG1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -141,23 +141,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Icon29_12_0
+      name: SMG1_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 65
         y: 0
-        width: 32
-        height: 32
+        width: 910
+        height: 470
       alignment: 9
-      pivot: {x: 0.375, y: 0.375}
+      pivot: {x: 0.527685, y: 0.64740866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bb0292b1fbe794810800000000000000
-      internalID: 1750069289469681851
+      spriteID: 708f4ad2e50c4b3c0800000000000000
+      internalID: -4344636229780441081
       vertices: []
       indices: 
       edges: []
@@ -166,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 5cadf41e6dba0114ca3997c9c3ab5fc4
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Icon29_12_0: 1750069289469681851
+      SMG1_0: -4344636229780441081
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -17,6 +17,7 @@ namespace GunGunAZ.GameCore.Data {
         public WeaponData CurrentWeapon = null;
         public int RemainingBullets = 0;
         public float FireCooldown = 0;
+        public float WeaponSwapTimer;
 
         /* Các trường liên quan đến trạng thái */
         public InputState InputState = new InputState();

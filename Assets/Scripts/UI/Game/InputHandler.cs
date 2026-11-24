@@ -37,7 +37,7 @@ namespace GunGunAZ.UI.Game {
 
             bool leftKey = Input.GetKey(KeyCode.A);
             bool rightKey = Input.GetKey(KeyCode.D);
-            bool jumpKey = Input.GetKey(KeyCode.Space);
+            bool jumpKey = Input.GetKey(KeyCode.W);
             bool downKey = Input.GetKey(KeyCode.S);
             bool fireKey = Input.GetKey(KeyCode.F);
 

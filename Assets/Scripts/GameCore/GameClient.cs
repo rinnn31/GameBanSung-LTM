@@ -27,11 +27,15 @@ namespace GunGunAZ.GameCore {
         public event Action<int> PlayerLeft;
         public event Action<string> MapChanged;
         public event Action<int> GameStarting;
-        public event Action GameStarted;
         public event Action GameCountdownAborted;
+
+        public event Action GameStarted;
         public event Action<PlayerSnapshot[]> GotSnapshot;
         public event Action<string, string, int, Vector2> PlayerRespawned;
         public event Action<string, string, int> PlayerDied;
+        public event Action<string, Projectile[], int> PlayerFired;
+        public event Action<string, uint> PlayerHit;
+        public event Action<string, string, int> PlayerLoadout;
 
         private uint _lastServerTick = 0;
 
@@ -60,7 +64,9 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<S2CGameStartedPacket>(HandleGameStarted);
             _endpoint.Subscribe<S2CSnapshotPacket>(HandleSnapshot);
             _endpoint.Subscribe<S2CPlayerRespawnedPacket>((id, packet) => PlayerRespawned?.Invoke(packet.PlayerName, packet.WeaponId, packet.Ammo, packet.SpawnPos));
-            _endpoint.Subscribe<S2CPlayerDiedPacket>((id, packet) => PlayerDied?.Invoke(packet.PlayerName, packet.DamagedSource, packet.RemainingLiveCount));
+            _endpoint.Subscribe<S2CPlayerDiedPacket>((id, packet) => PlayerDied?.Invoke(packet.PlayerName, packet.DamagedSource, packet.RemainingLives));
+            _endpoint.Subscribe<S2CPlayerFiredPacket>((id, packet) => PlayerFired?.Invoke(packet.PlayerName, packet.Projectiles, packet.RemainingBullets));
+            _endpoint.Subscribe<S2CPlayerHitPacket>((id, packet) => PlayerHit?.Invoke(packet.PlayerName, packet.ProjectileId));
 
             transport.StartClient();
             transport.Connect(host, port);

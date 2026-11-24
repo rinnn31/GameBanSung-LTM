@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb4c1756e91134478e2eb606f31e297, type: 3}
+  m_Name: SMG1
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.WeaponData
+  Id: smg1
+  Name: SMG1
+  Sprite: {fileID: -4344636229780441081, guid: e1eb9977d2ac5084f97655904a1ab594, type: 3}
+  MuzzleOffset: {x: 0.2, y: 0.02}
+  Recoil: 0.05
+  FireCooldown: 0.1
+  IsHeavy: 0
+  BulletSpeed: 8
+  Power: 1
+  Ammo: 40
+  ProjectileCount: 1
+  SpreadAngle: 0
+  StarterWeapon: 0
+  MaxDistance: -1
+  SFX: {fileID: 8300000, guid: 58bb18018c9dfd448a9ff54f0d3ee0e1, type: 3}

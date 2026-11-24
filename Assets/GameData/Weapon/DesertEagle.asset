@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb4c1756e91134478e2eb606f31e297, type: 3}
+  m_Name: DesertEagle
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.Data.WeaponData
+  Id: deserteagle
+  Name: DesertEagle
+  Sprite: {fileID: -7536521510450147445, guid: a461cc72a643c9544abe8f60434abe2c, type: 3}
+  MuzzleOffset: {x: 0.2, y: 0.1}
+  Recoil: 0.07
+  FireCooldown: 0.5
+  IsHeavy: 0
+  BulletSpeed: 8
+  Power: 1
+  Ammo: 15
+  ProjectileCount: 1
+  SpreadAngle: 0
+  StarterWeapon: 1
+  MaxDistance: -1
+  SFX: {fileID: 8300000, guid: c6718feabfee5ff4cad8341e395d2a60, type: 3}

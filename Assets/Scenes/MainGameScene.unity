@@ -150,6 +150,7 @@ Transform:
   m_Children:
   - {fileID: 569524934}
   - {fileID: 1573086216}
+  - {fileID: 960499902}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &569524933
@@ -347,6 +348,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &960499901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 960499902}
+  m_Layer: 0
+  m_Name: Projectiles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &960499902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960499901}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 233451639}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1087657657
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +713,7 @@ GameObject:
   - component: {fileID: 1668070248}
   - component: {fileID: 1668070250}
   - component: {fileID: 1668070252}
+  - component: {fileID: 1668070253}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -732,6 +765,21 @@ MonoBehaviour:
   backgroundRenderer: {fileID: 1573086217}
   terrainRenderer: {fileID: 569524935}
   camera: {fileID: 1657739364}
+  projectileManager: {fileID: 1668070253}
+--- !u!114 &1668070253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668070246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22058b2ce23345b46976ca44476cc274, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.ProjectileManager
+  prefab: {fileID: 9186621161768565626, guid: d9a81841c82ef614194037f56f796fce, type: 3}
+  root: {fileID: 960499902}
 --- !u!1 &2014187509
 GameObject:
   m_ObjectHideFlags: 0

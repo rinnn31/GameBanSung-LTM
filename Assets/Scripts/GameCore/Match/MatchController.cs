@@ -1,6 +1,7 @@
 ﻿using GunGunAZ.GameCore.Data;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace GunGunAZ.GameCore.Match {
@@ -11,26 +12,25 @@ namespace GunGunAZ.GameCore.Match {
 
         public event Action<string, string, int, Vector2> PlayerRespawned;
         public event Action<string, string, int> PlayerDied;
+        public event Action<string, List<Projectile>, int> PlayerFired;
+        public event Action<string, uint> PlayerHit;
+        public event Action<string, string, int> PlayerLoadout;
 
         private MovementManager _movementManager;
         private AttackManager _attackManager;
         private LifeManager _lifeManager;
 
         public MatchController(List<string> players, MapData map) {
-            Players = new Dictionary<string, ServerPlayer>();
-            for (int i = 0; i < players.Count; i++) {
-                Players.Add(players[i], new ServerPlayer() {
-                    Name = players[i],
-                    IsAlive = false,
-                    RemainingLives = GameConfig.StarterLives
-                });
-            }
-
             Map = map;
             WalkMask mapMask = WalkMask.FromTexture(Map.WalkableMask);
             
             _movementManager = new MovementManager(mapMask);
+
             _attackManager = new AttackManager();
+            _attackManager.OnFired += (player, projectiles) => PlayerFired?.Invoke(player.Name, projectiles, player.RemainingBullets);
+            _attackManager.OnHit += (player, projectile) => PlayerHit?.Invoke(player.Name, projectile.Id);
+            _attackManager.OnWeaponChanged += (player, weapon) => PlayerLoadout?.Invoke(player.Name, weapon.Id, weapon.Ammo);
+
             _lifeManager = new LifeManager(Map.Terrain.bounds);
             _lifeManager.PlayerRespawned += (player, pos) => {
                 player.InputState = new InputState(); // Xoá trạng thái phim từ lần chơi trước khi hồi sinh
@@ -40,7 +40,19 @@ namespace GunGunAZ.GameCore.Match {
             _lifeManager.PlayerDied += (player) => {
                 PlayerDied?.Invoke(player.Name, player.LastDamagedSource, player.RemainingLives);
             };
+
+            Players = new Dictionary<string, ServerPlayer>();
+            for (int i = 0; i < players.Count; i++) {
+                Players.Add(players[i], new ServerPlayer() {
+                    Name = players[i],
+                    IsAlive = false,
+                    RemainingLives = GameConfig.StarterLives,
+                    CurrentWeapon = _attackManager.GetStarterOrDefaultWeapon(),
+                    RemainingBullets = _attackManager.GetStarterOrDefaultWeapon().Ammo
+                });
+            }
         }
+
 
         public MatchStarterInfo GetStarterInfo() {
             WeaponData weapon = _attackManager.GetStarterOrDefaultWeapon();
@@ -56,6 +68,7 @@ namespace GunGunAZ.GameCore.Match {
                 _movementManager.Step(p, dt);
                 _lifeManager.Step(p, dt);
             }
+            _attackManager.Step(dt, Players.Values.ToList());
         }
 
         public void RemovePlayer(string playerName) {
