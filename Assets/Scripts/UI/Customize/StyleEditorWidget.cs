@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Widgets {
+namespace GunGunAZ.UI.Customize {
     public class StyleEditorWidget : MonoBehaviour {
         public Button btnPrev;
         public Button btnNext;

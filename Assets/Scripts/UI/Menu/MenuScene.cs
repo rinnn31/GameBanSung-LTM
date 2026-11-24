@@ -1,14 +1,11 @@
-﻿using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
-using GunGunAZ.GameCore;
+﻿using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
-using GunGunAZ.UI.Widgets;
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Scenes {
+namespace GunGunAZ.UI.Menu {
     public class MenuScene : MonoBehaviour {
         public Button btnCreateRoom;
         public Button btnJoinRoom;

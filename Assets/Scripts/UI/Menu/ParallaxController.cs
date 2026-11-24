@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GunGunAZ.UI.Helpers {
+namespace GunGunAZ.UI.Menu {
     public class ParallaxController : MonoBehaviour {
         [System.Serializable]
         public class Layer {

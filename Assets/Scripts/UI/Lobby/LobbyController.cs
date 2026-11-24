@@ -2,15 +2,14 @@
 using Cysharp.Threading.Tasks;
 using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
-using GunGunAZ.UI.Widgets;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Scenes {
-    public class LobbyScene : MonoBehaviour {
+namespace GunGunAZ.UI.Lobby {
+    public class LobbyController : MonoBehaviour {
         public TMP_Text txtPort;
 
         public List<GameObject> players;

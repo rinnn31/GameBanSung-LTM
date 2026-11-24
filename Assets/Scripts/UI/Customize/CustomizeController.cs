@@ -1,7 +1,6 @@
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CollectionScripts;
 using GunGunAZ.GameCore.Data;
-using GunGunAZ.UI.Widgets;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -9,8 +8,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Scenes {
-    public class CustomizeScene : MonoBehaviour {
+namespace GunGunAZ.UI.Customize {
+    public class CustomizeController : MonoBehaviour {
         public SpriteCollection spriteCollection;
 
         public StyleEditorWidget hairEditor;

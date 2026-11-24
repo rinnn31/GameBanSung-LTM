@@ -962,7 +962,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 284607295}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6d9a102e094cb04eadae9d4ba79a4c4, type: 3}
   m_Name: 
@@ -2554,7 +2554,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 844644519}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 874b2c120b07ae74797d583a35b236d7, type: 3}
+  m_Script: {fileID: 11500000, guid: f313d79c8b5241d468940213eb7d7e5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Widgets.StateReportWidget
   btnAction: {fileID: 1347427314}
@@ -4082,7 +4082,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1520129770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0696765cd533ba443a55bb5d08a14455, type: 3}
+  m_Script: {fileID: 11500000, guid: eca7c9461fe0f9c44b61451c78716a8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Widgets.JoinRoomWidget
   InpHost: {fileID: 159595439}
@@ -4285,7 +4285,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1651046627}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 820ba5e0836c74e42b8c92c74e6df3fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 8796a35eda4dd93489e3c1f3e2aea80c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Widgets.MenuWidget
   btnCreateRoom: {fileID: 803494138}

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Widgets {
+namespace GunGunAZ.UI.Menu {
     public class JoinRoomWidget : MonoBehaviour {
         public TMP_InputField InpHost;
         public TMP_InputField InpPort;

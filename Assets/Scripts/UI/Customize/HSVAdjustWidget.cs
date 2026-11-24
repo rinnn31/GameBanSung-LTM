@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Widgets {
+namespace GunGunAZ.UI.Customize {
     public class HSVAdjustWidget : MonoBehaviour {
         public Button btnBackground;
         public Slider sliderH;

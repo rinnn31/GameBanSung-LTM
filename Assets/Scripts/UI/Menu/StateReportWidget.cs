@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Widgets {
+namespace GunGunAZ.UI.Menu {
     public enum StateType {
         Result,
         Cancellable,
