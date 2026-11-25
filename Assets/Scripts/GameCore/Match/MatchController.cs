@@ -41,7 +41,11 @@ namespace GunGunAZ.GameCore.Match {
             _lifeManager.PlayerRespawned += (player, pos) => {
                 player.InputState = new InputState(); // Xoá trạng thái phim từ lần chơi trước khi hồi sinh
                 _movementManager.PlaceAt(player, pos);
-                PlayerRespawned?.Invoke(player.Name, "", -1, pos);
+
+                player.CurrentWeapon = _attackManager.GetStarterOrDefaultWeapon();
+                player.RemainingBullets = -1;
+
+                PlayerRespawned?.Invoke(player.Name, player.CurrentWeapon.Id, player.RemainingBullets, pos);
             };
             _lifeManager.PlayerDied += (player) => {
                 PlayerDied?.Invoke(player.Name, player.LastDamagedSource, player.RemainingLives);

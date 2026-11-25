@@ -13,6 +13,8 @@ namespace GunGunAZ.UI.Views {
         public float aimingAngle;
         public float characterSpriteWidthRatio = 0.2f;
 
+        public System.Action<Sprite, Vector3, Quaternion, Vector3, bool, int, int> OnGunDiscarded;
+
         public string PlayerName { get; private set; }
         public Color PlayerColor { get; private set; }
 
@@ -49,8 +51,24 @@ namespace GunGunAZ.UI.Views {
             character.Firearm.Renderer.enabled = true;
         }
 
-        public void SetGun(Sprite gunSpirte, AudioClip sfx) {
-            character.Firearm.Renderer.sprite = gunSpirte;
+        public void SetGun(Sprite gunSprite, AudioClip sfx, bool tossOldGun = true) {
+            SpriteRenderer firearmRenderer = character.Firearm.Renderer;
+
+            // Nếu đang cầm súng cũ và nhân vật đang hiện trên sân thì ném khẩu cũ đi
+            if (tossOldGun && gameObject.activeInHierarchy && firearmRenderer.sprite != null && firearmRenderer.sprite != gunSprite) {
+                bool facingRight = character.Body.transform.localScale.x >= 0f;
+                OnGunDiscarded?.Invoke(
+                    firearmRenderer.sprite,
+                    firearmRenderer.transform.position,
+                    firearmRenderer.transform.rotation,
+                    firearmRenderer.transform.lossyScale,
+                    facingRight,
+                    firearmRenderer.sortingLayerID,
+                    firearmRenderer.sortingOrder
+                );
+            }
+
+            character.Firearm.Renderer.sprite = gunSprite;
             character.AudioSource.clip = sfx;
         }
 

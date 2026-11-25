@@ -19,6 +19,7 @@ namespace GunGunAZ.UI.Game {
         public FollowCamera followCamera;
         public ParallaxBackgroundView parallaxBackground;
         public CrateViewManager crateViewManager;
+        public DroppedWeaponVFX droppedWeaponVFX;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
         private Dictionary<string, Color> _playerColors = new Dictionary<string, Color>();
@@ -50,7 +51,10 @@ namespace GunGunAZ.UI.Game {
                 GameObject playerObject = Instantiate(playerPrefab);
                 PlayerController controller = playerObject.GetComponent<PlayerController>();
                 controller.Initialize(player, GameConfig.PlayerColors[i]);
-                controller.SetGun(weapon.Sprite, weapon.SFX);
+                controller.SetGun(weapon.Sprite, weapon.SFX, false);
+                controller.OnGunDiscarded += (sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder) => {
+                    droppedWeaponVFX.TossGun(sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder);
+                };
 
                 _playerControllers.Add(playerName, controller);
                 playerObject.SetActive(false);
@@ -86,7 +90,7 @@ namespace GunGunAZ.UI.Game {
 
         private void HanldePlayerLoadout(string playerName, string weaponId, int ammo) {
             WeaponData weapon = GameManager.Instance.WeaponDatas.Get(weaponId);
-            _playerControllers[playerName].SetGun(weapon.Sprite, weapon.SFX);
+            _playerControllers[playerName].SetGun(weapon.Sprite, weapon.SFX, true);
         }
 
         private void HandlePlayerLeft(string playerName) {
@@ -123,8 +127,10 @@ namespace GunGunAZ.UI.Game {
 
         private void HandlePlayerRespawned(string playerName, string weaponId, int ammo, Vector2 pos) {
             PlayerController controller = _playerControllers[playerName];
+
             controller.gameObject.SetActive(true);
             controller.transform.localPosition = new Vector3(pos.x, pos.y, 0f);
+            controller.SetGun(GameManager.Instance.WeaponDatas.Get(weaponId).Sprite, GameManager.Instance.WeaponDatas.Get(weaponId).SFX, false);
         }
 
         private void HandlePlayerSnapshots(PlayerSnapshot[] snapshots) {

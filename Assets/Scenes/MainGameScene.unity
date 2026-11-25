@@ -1766,6 +1766,7 @@ GameObject:
   - component: {fileID: 1668070254}
   - component: {fileID: 1668070255}
   - component: {fileID: 1668070256}
+  - component: {fileID: 1668070257}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -1824,6 +1825,7 @@ MonoBehaviour:
   followCamera: {fileID: 1657739367}
   parallaxBackground: {fileID: 1573086218}
   crateViewManager: {fileID: 1668070256}
+  droppedWeaponVFX: {fileID: 1668070257}
 --- !u!114 &1668070253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1900,6 +1902,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.CrateViewManager
   prefab: {fileID: 9176517665037248758, guid: e45bd84a66a72de488cff6b2f7314dd6, type: 3}
   root: {fileID: 383626092}
+--- !u!114 &1668070257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668070246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a7d1c02382f154599cbf8e607694b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.DroppedWeaponVFX
+  throwSpeedX: 1.4
+  throwSpeedY: 3.2
+  spinSpeed: 540
+  lifeTime: 1.2
+  fadeStartRatio: 0.6
 --- !u!1 &1685454907
 GameObject:
   m_ObjectHideFlags: 0
