@@ -11,24 +11,6 @@ TextureImporter:
   - first:
       213: 2963411684039260603
     second: terrain_2
-  - first:
-      213: -4725923292034538642
-    second: terrain_3
-  - first:
-      213: 8517107447714677574
-    second: terrain_4
-  - first:
-      213: -7381383704308568027
-    second: terrain_5
-  - first:
-      213: 1017412213553842495
-    second: terrain_6
-  - first:
-      213: -602857838496182610
-    second: terrain_7
-  - first:
-      213: 6875082008355445951
-    second: terrain_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -169,9 +151,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 404
-        width: 7
-        height: 17
+        y: 8
+        width: 900
+        height: 416
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -190,10 +172,10 @@ TextureImporter:
       name: terrain_1
       rect:
         serializedVersion: 2
-        x: 10
-        y: 15
-        width: 1764
-        height: 832
+        x: 301
+        y: 7
+        width: 8
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,10 +194,10 @@ TextureImporter:
       name: terrain_2
       rect:
         serializedVersion: 2
-        x: 911
-        y: 56
-        width: 7
-        height: 17
+        x: 478
+        y: 18
+        width: 6
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -226,138 +208,6 @@ TextureImporter:
       bones: []
       spriteID: bb9f66ec937202920800000000000000
       internalID: 2963411684039260603
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_3
-      rect:
-        serializedVersion: 2
-        x: 933
-        y: 23
-        width: 20
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e63698e0ec52a6eb0800000000000000
-      internalID: -4725923292034538642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_4
-      rect:
-        serializedVersion: 2
-        x: 696
-        y: 45
-        width: 9
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6430ede1918d23670800000000000000
-      internalID: 8517107447714677574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_5
-      rect:
-        serializedVersion: 2
-        x: 830
-        y: 31
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 520b4d111ae009990800000000000000
-      internalID: -7381383704308568027
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_6
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 29
-        width: 8
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f39450b84039e1e00800000000000000
-      internalID: 1017412213553842495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_7
-      rect:
-        serializedVersion: 2
-        x: 919
-        y: 25
-        width: 7
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eae006e6df732a7f0800000000000000
-      internalID: -602857838496182610
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: terrain_8
-      rect:
-        serializedVersion: 2
-        x: 925
-        y: 23
-        width: 9
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fbc94bd29a2396f50800000000000000
-      internalID: 6875082008355445951
       vertices: []
       indices: 
       edges: []
@@ -379,12 +229,6 @@ TextureImporter:
       terrain_0: 8765297898444631108
       terrain_1: -5519051278557835307
       terrain_2: 2963411684039260603
-      terrain_3: -4725923292034538642
-      terrain_4: 8517107447714677574
-      terrain_5: -7381383704308568027
-      terrain_6: 1017412213553842495
-      terrain_7: -602857838496182610
-      terrain_8: 6875082008355445951
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

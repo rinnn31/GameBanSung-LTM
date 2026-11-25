@@ -17,7 +17,7 @@ MonoBehaviour:
   Sprite: {fileID: -7536521510450147445, guid: a461cc72a643c9544abe8f60434abe2c, type: 3}
   MuzzleOffset: {x: 0.2, y: 0.1}
   Recoil: 0.07
-  FireCooldown: 0.5
+  FireCooldown: 0.2
   IsHeavy: 0
   BulletSpeed: 8
   Power: 1
