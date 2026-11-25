@@ -25,23 +25,24 @@ namespace GunGunAZ.UI.Lobby {
         public TMP_Text txtCountdown;
 
         private volatile bool _countdown = false;
+        private GameClient _client;
 
         private void Start() {
-            GameClient client = GameManager.Instance.Client;
+            _client = GameManager.Instance.Client;
 
-            client.PlayerJoined += (slotId, player) => LoadPlayer(slotId, player, false, false);
-            client.MapChanged += LoadMap;
-            client.PlayerLeft += HandlePlayerLeft;
-            client.GameStarting += HandleGameStarting;
-            client.GameCountdownAborted += HandleGameCountdownAborted;
-            client.GameStarted += () => SceneManager.LoadScene("MainGameScene");
+            _client.PlayerJoined += (slotId, player) => LoadPlayer(slotId, player, false, false);
+            _client.MapChanged += LoadMap;
+            _client.PlayerLeft += HandlePlayerLeft;
+            _client.GameStarting += HandleGameStarting;
+            _client.GameCountdownAborted += HandleGameCountdownAborted;
+            _client.GameStarted += () => SceneManager.LoadScene("MainGameScene");
 
-            btnNextMap.onClick.AddListener(() => client.SendChangeMap(1));
-            btnPrevMap.onClick.AddListener(() => client.SendChangeMap(-1));
+            btnNextMap.onClick.AddListener(() => _client.SendChangeMap(1));
+            btnPrevMap.onClick.AddListener(() => _client.SendChangeMap(-1));
 
-            btnStart.onClick.AddListener(() => client.SendStartGame());
+            btnStart.onClick.AddListener(() => _client.SendStartGame());
             btnQuit.onClick.AddListener(() => {
-                client.Close();
+                _client.Close();
                 SceneManager.LoadScene("MenuScene");
             });
         }
@@ -86,7 +87,7 @@ namespace GunGunAZ.UI.Lobby {
                 txtPort.gameObject.SetActive(false);
             }
 
-                PlayerInfo[] players = client.LobbyPlayers;
+            PlayerInfo[] players = client.LobbyPlayers;
             for (int i = 0; i < players.Length; i++) {
                 PlayerInfo player = players[i];
 
@@ -143,8 +144,10 @@ namespace GunGunAZ.UI.Lobby {
             characterBuilder.Rebuild();
         }
 
-        private void HandlePlayerLeft(int playerIdx) {
-            players[playerIdx].gameObject.SetActive(false); 
+        private void HandlePlayerLeft(string playerName) {
+            for (int i = 0; i < _client.LobbyPlayers.Length; i++) {
+                players[i].gameObject.SetActive(_client.LobbyPlayers[i] != null);
+            }
         } 
     }
 }

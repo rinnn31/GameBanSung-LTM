@@ -16,9 +16,8 @@ namespace GunGunAZ.UI.Game {
             _active[id] = view;
         }
 
-        public void Hit(uint id, Vector2 position) {
+        public void Hit(uint id) {
             if (_active.Remove(id, out ProjectileView view)) {
-                view.transform.position = position;
                 Release(view);
             }
         }

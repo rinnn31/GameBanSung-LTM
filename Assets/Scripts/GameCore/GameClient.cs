@@ -24,7 +24,7 @@ namespace GunGunAZ.GameCore {
 
         public event Action JoinAccepted;
         public event Action<int, PlayerInfo> PlayerJoined;
-        public event Action<int> PlayerLeft;
+        public event Action<string> PlayerLeft;
         public event Action<string> MapChanged;
         public event Action<int> GameStarting;
         public event Action GameCountdownAborted;
@@ -34,7 +34,7 @@ namespace GunGunAZ.GameCore {
         public event Action<string, string, int, Vector2> PlayerRespawned;
         public event Action<string, string, int> PlayerDied;
         public event Action<string, Projectile[], int> PlayerFired;
-        public event Action<string, uint> PlayerHit;
+        public event Action<string, uint, int> PlayerHit;
         public event Action<string, string, int> PlayerLoadout;
 
         private uint _lastServerTick = 0;
@@ -66,7 +66,7 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<S2CPlayerRespawnedPacket>((id, packet) => PlayerRespawned?.Invoke(packet.PlayerName, packet.WeaponId, packet.Ammo, packet.SpawnPos));
             _endpoint.Subscribe<S2CPlayerDiedPacket>((id, packet) => PlayerDied?.Invoke(packet.PlayerName, packet.DamagedSource, packet.RemainingLives));
             _endpoint.Subscribe<S2CPlayerFiredPacket>((id, packet) => PlayerFired?.Invoke(packet.PlayerName, packet.Projectiles, packet.RemainingBullets));
-            _endpoint.Subscribe<S2CPlayerHitPacket>((id, packet) => PlayerHit?.Invoke(packet.PlayerName, packet.ProjectileId));
+            _endpoint.Subscribe<S2CPlayerHitPacket>((id, packet) => PlayerHit?.Invoke(packet.PlayerName, packet.ProjectileId, packet.HitStreak));
 
             transport.StartClient();
             transport.Connect(host, port);
@@ -113,7 +113,7 @@ namespace GunGunAZ.GameCore {
             for (int i = 0; i < LobbyPlayers.Length; i++) {
                 if (LobbyPlayers[i].PlayerName.ToLower() == packet.PlayerName.ToLower()) {
                     LobbyPlayers[i] = null;
-                    PlayerLeft?.Invoke(i);
+                    PlayerLeft?.Invoke(packet.PlayerName);
                 }
             }
         }

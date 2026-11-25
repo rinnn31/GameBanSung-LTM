@@ -9,14 +9,15 @@ namespace GunGunAZ.UI.Game {
         public TMP_Text txtWeaponName;
         public TMP_Text txtAmmo;
         public Image imgAvatar;
+        public TMP_Text txtGameOver;
 
         public void Initialize(string playerName, Color color, Sprite avatar, int lives, string weaponName, int ammo) {
             txtPlayerName.text = playerName;
             txtPlayerName.color = color;
-            txtLiveCount.text = lives.ToString();
             txtWeaponName.text = weaponName;
-            txtAmmo.text = ammo.ToString();
             imgAvatar.sprite = avatar;
+            SetAmmo(ammo);
+            SetLives(lives);
         }
 
         public void SetAmmo(int ammo) {
@@ -35,6 +36,8 @@ namespace GunGunAZ.UI.Game {
             } else {
                 txtLiveCount.text = lives.ToString();
             }
+
+            txtGameOver.gameObject.SetActive(lives == 0);
         }
 
         public void SetWeapon(string weaponName) {

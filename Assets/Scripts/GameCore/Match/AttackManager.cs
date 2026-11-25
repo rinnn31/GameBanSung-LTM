@@ -6,11 +6,20 @@ using UnityEngine;
 
 namespace GunGunAZ.GameCore.Match {
     public class AttackManager {
+        private class HitStreak {
+            public int Count;
+            public float Timer;
+        }
+
+        private const float HitComboWindow = 1.5f;
+
         private Dictionary<uint, ServerProjectile> _projectiles = new Dictionary<uint, ServerProjectile>();
+        private readonly Dictionary<string, HitStreak> _hitStreaks = new Dictionary<string, HitStreak>();
         private uint _projectileCounter = 0;
         private readonly List<uint> _removeIds = new List<uint>();
+        private readonly List<string> _expiredStreaks = new List<string>();
 
-        public event Action<ServerPlayer, Projectile> OnHit;
+        public event Action<ServerPlayer, Projectile, int> OnHit;
         public event Action<ServerPlayer, List<Projectile>> OnFired;
         public event Action<ServerPlayer, WeaponData> OnWeaponChanged;
 
@@ -33,11 +42,56 @@ namespace GunGunAZ.GameCore.Match {
             return weapon;
         }
 
+        private int RegisterHit(string attackerSource) {
+            if (string.IsNullOrEmpty(attackerSource)) {
+                return 1;
+            }
+
+            if (_hitStreaks.TryGetValue(attackerSource, out HitStreak streak) && streak.Timer > 0f) {
+                streak.Count++;
+                streak.Timer = HitComboWindow;
+            } else {
+                streak = new HitStreak {
+                    Count = 1,
+                    Timer = HitComboWindow
+                };
+                _hitStreaks[attackerSource] = streak;
+            }
+
+            return streak.Count;
+        }
+
+        private void StepHitStreaks(float dt) {
+            if (_hitStreaks.Count == 0) return;
+
+            _expiredStreaks.Clear();
+            foreach (var kvp in _hitStreaks) {
+                kvp.Value.Timer -= dt;
+                if (kvp.Value.Timer <= 0f) {
+                    _expiredStreaks.Add(kvp.Key);
+                }
+            }
+
+            foreach (string key in _expiredStreaks) {
+                _hitStreaks.Remove(key);
+            }
+        }
+
         private void StepPlayer(ServerPlayer player, float dt) {
             InputState state = player.InputState;
             WeaponData currentWeapon = player.CurrentWeapon;
             player.FireCooldown = Mathf.Max(0f, player.FireCooldown - dt);
             player.WeaponSwapTimer = Mathf.Max(0f, player.WeaponSwapTimer - dt);
+
+            if (state.FireKeyPressed) {
+                player.Aiming = true;
+                player.AimingTimer = 2f;
+            } else {
+                player.AimingTimer = Mathf.Max(0f, player.AimingTimer - dt);
+                if (player.AimingTimer <= 0f) {
+                    player.Aiming = false;
+                }
+            }
 
             if (state.FireKeyPressed && player.FireCooldown <= 0f && player.WeaponSwapTimer <= 0f) {
                 List<Projectile> playerProjectiles = new List<Projectile>();
@@ -61,7 +115,7 @@ namespace GunGunAZ.GameCore.Match {
                         Source = player.Name,
                         Power = currentWeapon.Power,
                         MaxDistance = currentWeapon.MaxDistance,
-                        Traveled = 0f
+                        Traveled = 0f,
                     };
 
                     playerProjectiles.Add(projectile);
@@ -82,6 +136,7 @@ namespace GunGunAZ.GameCore.Match {
         }
 
         public void Step(float dt, List<ServerPlayer> players) {
+            StepHitStreaks(dt);
             _removeIds.Clear();
 
             foreach (ServerProjectile projectile in _projectiles.Values) {
@@ -118,7 +173,12 @@ namespace GunGunAZ.GameCore.Match {
                         hitPlayer.IsGrounded = false;
                     }
 
-                    OnHit?.Invoke(hitPlayer, projectile);
+                    hitPlayer.LastDamagedSource = projectile.Source;
+
+                    // Tính hit count và truyền vào OnHit
+                    int hitCount = RegisterHit(projectile.Source);
+                    OnHit?.Invoke(hitPlayer, projectile, hitCount);
+
                     _removeIds.Add(projectile.Id);
                 } else if (Mathf.Abs(projectile.Position.x) >= 100f || (projectile.MaxDistance > 0 && projectile.Traveled >= projectile.MaxDistance)) {
                     _removeIds.Add(projectile.Id);
@@ -132,7 +192,6 @@ namespace GunGunAZ.GameCore.Match {
             foreach (var player in players) {
                 StepPlayer(player, dt);
             }
-
         }
 
         private static bool SegmentHitsBox(Vector2 from, Vector2 seg, Vector2 min, Vector2 max, out float t) {
@@ -169,6 +228,5 @@ namespace GunGunAZ.GameCore.Match {
             t = tMin;
             return true;
         }
-
     }
 }

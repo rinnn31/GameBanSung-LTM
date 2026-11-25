@@ -1,12 +1,11 @@
 ﻿using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
-using GunGunAZ.UI.Game;
 using GunGunAZ.UI.Views;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace GunGunAZ.UI.Scenes {
+namespace GunGunAZ.UI.Game {
     public class MainGameController : MonoBehaviour {
         public GameObject playerPrefab;
         public PlayerPlateManager playerPlateManager;
@@ -14,8 +13,14 @@ namespace GunGunAZ.UI.Scenes {
         public SpriteRenderer terrainRenderer;
         public Camera camera;
         public ProjectileManager projectileManager;
+        public MessageBoxManager messageBoxManager;
+        public OffscreenIndicatorManager offscreenIndicatorManager;
+        public PopupManager popupManager;
+        public FollowCamera followCamera;
+        public ParallaxBackgroundView parallaxBackground;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
+        private Dictionary<string, Color> _playerColors = new Dictionary<string, Color>();
         private GameClient _client;
 
         private void OnEnable() {
@@ -25,12 +30,13 @@ namespace GunGunAZ.UI.Scenes {
             _client.PlayerDied += HandlePlayerDied;
             _client.PlayerFired += HandlePlayerFired;
             _client.PlayerHit += HandlePlayerHit;
+            _client.PlayerLeft += HandlePlayerLeft;
 
             MapData map = GameManager.Instance.MapDatas.Get(_client.SelectedMapId);
             backgroundRenderer.sprite = map.Background;
             terrainRenderer.sprite = map.Terrain;
 
-            for(int i = 0; i< _client.IngamePlayers.Count; i++) {
+            for (int i = 0; i< _client.IngamePlayers.Count; i++) {
                 PlayerInfo player = _client.IngamePlayers[i];
 
                 string playerName = player.PlayerName;
@@ -47,14 +53,39 @@ namespace GunGunAZ.UI.Scenes {
 
                 Sprite avatar = controller.character.Body.sprite;
                 playerPlateManager.Add(playerName, avatar, playerColor, weapon.Name, _client.StarterInfo.Lives, weapon.Ammo);
+
+                _playerColors.Add(playerName, playerColor);
             }
+
+            PlayerController localController = _playerControllers[_client.ClientPlayer.PlayerName];
+
+            if (followCamera != null) {
+                followCamera.Initialize(localController, terrainRenderer);
+            }
+            if (parallaxBackground != null) {
+                parallaxBackground.Initialize();
+            }
+
+            offscreenIndicatorManager.Inititalize(_playerControllers.Values.ToList());
 
             camera.transform.localPosition = new Vector3(0f, 0f, -10f);
             _client.SendReady();
         }
 
-        private void HandlePlayerHit(string arg1, uint arg2) {
-            throw new System.NotImplementedException();
+        private void HandlePlayerLeft(string playerName) {
+            Destroy(_playerControllers[playerName].gameObject);
+            _playerControllers.Remove(playerName);
+
+            playerPlateManager.SetLives(playerName, 0);
+        }
+
+        private void HandlePlayerHit(string playerName, uint projectileId, int hitStreak) {
+            projectileManager.Hit(projectileId);
+
+            PlayerController player = _playerControllers[playerName];
+            Vector3 center = player.transform.position + new Vector3(0f, GameConfig.PlayerSize.y * 0.5f, 0f);
+
+            popupManager.ShowAround(center, GameConfig.PlayerSize, hitStreak == 1 ? "HIT" : "HIT x"+hitStreak.ToString(), player.PlayerColor);
         }
 
         private void HandlePlayerFired(string playerName, Projectile[] projectiles, int remainingCount) {
@@ -69,6 +100,8 @@ namespace GunGunAZ.UI.Scenes {
             PlayerController controller = _playerControllers[playerName];
             controller.gameObject.SetActive(false);
             playerPlateManager.SetLives(playerName, remainingLiveCount);
+
+            messageBoxManager.AddPlayerDiedMessage(playerName, _playerColors[playerName], damagedSource, _playerColors.GetValueOrDefault(damagedSource, Color.white));
         }
 
         private void HandlePlayerRespawned(string playerName, string weaponId, int ammo, Vector2 pos) {

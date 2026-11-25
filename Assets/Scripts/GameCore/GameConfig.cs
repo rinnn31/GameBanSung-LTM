@@ -27,7 +27,7 @@ namespace GunGunAZ.GameCore {
 
         public static readonly float Gravity = 10f;
 
-        public static readonly float PixelSize = 100;
+        public static readonly float PixelsPerUnit = 100;
 
         public static readonly Color[] PlayerColors = { Color.red, Color.green, Color.blue, Color.purple };
 

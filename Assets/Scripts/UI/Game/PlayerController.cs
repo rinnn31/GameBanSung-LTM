@@ -4,6 +4,7 @@ using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
 using TMPro;
 using UnityEngine;
+
 namespace GunGunAZ.UI.Views {
     public class PlayerController : MonoBehaviour {
         public Character character;
@@ -12,17 +13,22 @@ namespace GunGunAZ.UI.Views {
         public float aimingAngle;
         public float characterSpriteWidthRatio = 0.2f;
 
+        public string PlayerName { get; private set; }
+        public Color PlayerColor { get; private set; }
+
         private static readonly int RUN_ANIMATOR = Animator.StringToHash("Run");
         private static readonly int FIRE_ANIMATOR = Animator.StringToHash("PowerFire");
         private static readonly int READY_ANIMATOR = Animator.StringToHash("Ready");
         private static readonly int IDLE_ANIMATOR = Animator.StringToHash("Idle");
 
         private bool _isRunning = false;
-        private float _lastAiming = 0;
 
         public void Initialize(PlayerInfo playerInfo, Color nameColor) {
             txtPlayerName.text = playerInfo.PlayerName;
             txtPlayerName.color = nameColor;
+
+            PlayerName = playerInfo.PlayerName;
+            PlayerColor = nameColor;
 
             CharacterBuilder characterBuilder = character.GetComponent<CharacterBuilder>();
 
@@ -57,11 +63,13 @@ namespace GunGunAZ.UI.Views {
             character.Body.transform.localScale = new Vector3(snapshot.FacingRight ? 1f : -1f, 1f, 1f);
 
             float gunAngle = 0;
-            if (Input.GetKey(KeyCode.F)) {
+            if ((snapshot.Flags & (byte)Flags.Aiming) == (byte)Flags.Aiming) {
                 gunAngle = aimingAngle;
             } else {
-                gunAngle = aimingAngle - 20;
+                gunAngle = gunAngle - 20;
             }
+
+            character.Firearm.Transform.localRotation = Quaternion.Euler(0f, 0f, gunAngle);
 
             if (snapshot.Velocity.x != 0 && (snapshot.Flags & (byte)Flags.OnGround) == (byte)Flags.OnGround) {
                 if (!_isRunning) {
@@ -82,21 +90,11 @@ namespace GunGunAZ.UI.Views {
 
             if ((snapshot.Flags & (byte)Flags.JumpEvent) == (byte)Flags.JumpEvent) {
                 EffectManager.Instance.CreateSpriteEffect(character, "Jump", 0, character.transform.parent);
-            } else
-
-            gameObject.transform.localPosition = new Vector3(snapshot.Position.x, snapshot.Position.y, 0);
-        }
-
-        private void Update() {
-            float gunAngle = 0;
-            if (Input.GetKey(KeyCode.F)) {
-                gunAngle = aimingAngle;
-                _lastAiming = Time.realtimeSinceStartup;
-            } else if (Time.realtimeSinceStartup - _lastAiming > 2f) {
-                gunAngle = gunAngle - 20;
             }
 
             character.Firearm.Transform.localRotation = Quaternion.Euler(0f, 0f, gunAngle);
+
+            gameObject.transform.localPosition = new Vector3(snapshot.Position.x, snapshot.Position.y, 0);
         }
     }
 }

@@ -5,7 +5,8 @@ namespace GunGunAZ.GameCore.Data {
     public enum Flags : byte {
         Alive = 1,
         JumpEvent = 2,
-        OnGround = 4
+        OnGround = 4,
+        Aiming = 8,
     }
 
     public class PlayerSnapshot : INetSerializable {

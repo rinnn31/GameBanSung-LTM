@@ -26,5 +26,7 @@ namespace GunGunAZ.GameCore.Data {
         public int RemainingLives = 0;
         public float RespawnTimerLeft = 0;
         public string LastDamagedSource = null;
+        public bool Aiming = false;
+        public float AimingTimer = 0f;
     }
 }

@@ -77,7 +77,7 @@ namespace GunGunAZ.GameCore.Match {
 
             p.Position = new Vector2(nx, y);
 
-            float probeY = y - 0.5f / GameConfig.PixelSize;
+            float probeY = y - 0.5f / GameConfig.PixelsPerUnit;
             if (!_mask.IsSolidAt(nx, probeY)) {
                 p.IsGrounded = false;
             }

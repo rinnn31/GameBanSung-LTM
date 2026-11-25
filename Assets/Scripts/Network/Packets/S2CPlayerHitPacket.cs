@@ -8,14 +8,18 @@ namespace GunGunAZ.Network.Packets {
 
         public uint ProjectileId { get; set; }
 
+        public int HitStreak { get; set; }
+
         public void Deserialize(NetDataReader reader) {
             PlayerName = reader.GetString();
             ProjectileId = reader.GetUInt();
+            HitStreak = reader.GetInt();
         }
 
         public void Serialize(NetDataWriter writer) {
             writer.Put(PlayerName);
             writer.Put(ProjectileId);
+            writer.Put(HitStreak);
         }
     }
 }

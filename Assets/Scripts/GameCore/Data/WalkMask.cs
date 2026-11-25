@@ -26,12 +26,12 @@ namespace GunGunAZ.GameCore.Data {
 
         // Tọa độ thế giới -> chỉ số cột pixel (gốc (0,0) ở giữa ảnh)
         private int ToCol(float x) {
-            return Mathf.FloorToInt(x * GameConfig.PixelSize) + Width / 2;
+            return Mathf.FloorToInt(x * GameConfig.PixelsPerUnit) + Width / 2;
         }
 
         // Tọa độ thế giới -> chỉ số hàng pixel
         private int ToRow(float y) {
-            return Mathf.FloorToInt(y * GameConfig.PixelSize) + Height / 2;
+            return Mathf.FloorToInt(y * GameConfig.PixelsPerUnit) + Height / 2;
         }
 
         public bool IsSolidAt(float x, float y) {
@@ -63,7 +63,7 @@ namespace GunGunAZ.GameCore.Data {
 
             for (int y = rowHigh; y >= rowLow; y--) {
                 if (_masks[y * Width + px]) {
-                    surfaceY = (y + 1 - Height / 2) / GameConfig.PixelSize;
+                    surfaceY = (y + 1 - Height / 2) / GameConfig.PixelsPerUnit;
                     return true;
                 }
             }

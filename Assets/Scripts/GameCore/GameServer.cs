@@ -9,8 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static Unity.U2D.Physics.PhysicsLayers;
-using static UnityEditor.PlayerSettings;
 
 namespace GunGunAZ.GameCore {
     public  class GameServer {
@@ -81,7 +79,9 @@ namespace GunGunAZ.GameCore {
                 _tick++;
 
                 List<PlayerSnapshot> playerSnapshots = _matchController.GetAllPlayerSnapshots();
-                _endpoint.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
+                if (playerSnapshots != null && playerSnapshots.Count > 0) {
+                    _endpoint.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
+                }
             }
         }
 
@@ -98,6 +98,9 @@ namespace GunGunAZ.GameCore {
                 _isCountdown = false;
 
                 _endpoint.SendToAll(new S2CGameCountdownAbortedPacket());
+            }
+            if (_matchController != null) {
+                _matchController.RemovePlayer(_connectionMappings[peerId].PlayerName);
             }
         }
 
@@ -240,10 +243,11 @@ namespace GunGunAZ.GameCore {
             }
         }
 
-        private void HandlePlayerHit(string playerName, uint projectileId) {
+        private void HandlePlayerHit(string playerName, uint projectileId, int hitStreak) {
             _endpoint.SendToAll(new S2CPlayerHitPacket() {
                 PlayerName = playerName,
-                ProjectileId = projectileId
+                ProjectileId = projectileId,
+                HitStreak = hitStreak
             });
         }
 
