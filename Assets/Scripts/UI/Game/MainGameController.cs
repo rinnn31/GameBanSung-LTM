@@ -18,6 +18,7 @@ namespace GunGunAZ.UI.Game {
         public PopupManager popupManager;
         public FollowCamera followCamera;
         public ParallaxBackgroundView parallaxBackground;
+        public CrateViewManager crateViewManager;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
         private Dictionary<string, Color> _playerColors = new Dictionary<string, Color>();
@@ -31,6 +32,9 @@ namespace GunGunAZ.UI.Game {
             _client.PlayerFired += HandlePlayerFired;
             _client.PlayerHit += HandlePlayerHit;
             _client.PlayerLeft += HandlePlayerLeft;
+            _client.PlayerLoadout += HanldePlayerLoadout;
+            _client.CrateSpawned += HandleCrateSpawned; ;
+            _client.CrateCollected += HandleCrateCollected;
 
             MapData map = GameManager.Instance.MapDatas.Get(_client.SelectedMapId);
             backgroundRenderer.sprite = map.Background;
@@ -70,6 +74,19 @@ namespace GunGunAZ.UI.Game {
 
             camera.transform.localPosition = new Vector3(0f, 0f, -10f);
             _client.SendReady();
+        }
+
+        private void HandleCrateCollected(uint crateId) {
+            crateViewManager.Collect(crateId);
+        }
+
+        private void HandleCrateSpawned(Crate crate) {
+            crateViewManager.Spawn(crate.Id, crate.Position, crate.LandY);
+        }
+
+        private void HanldePlayerLoadout(string playerName, string weaponId, int ammo) {
+            WeaponData weapon = GameManager.Instance.WeaponDatas.Get(weaponId);
+            _playerControllers[playerName].SetGun(weapon.Sprite, weapon.SFX);
         }
 
         private void HandlePlayerLeft(string playerName) {

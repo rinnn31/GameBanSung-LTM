@@ -8,7 +8,7 @@ namespace GunGunAZ.Network {
         UpdateItems,
         SceneReady,
         Input,
-        // S2c message type
+        // S2S message type
         JoinAccepted,
         JoinRejected,
         PlayerJoined,
@@ -22,6 +22,8 @@ namespace GunGunAZ.Network {
         PlayerDied,
         PlayerFired,
         PlayerHit,
-        PlayerLoadout
+        PlayerLoadout,
+        CrateSpawned,
+        CrateCollected,
     }
 }

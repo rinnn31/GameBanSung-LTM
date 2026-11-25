@@ -219,6 +219,8 @@ namespace GunGunAZ.GameCore {
             _matchController.PlayerFired += HandlePlayerFired;
             _matchController.PlayerHit += HandlePlayerHit;
             _matchController.PlayerLoadout += HandlePlayerLoadout;
+            _matchController.CrateSpawned += HandleCrateSpawned;
+            _matchController.CrateCollected += HandleCrateCollected;
 
             _endpoint.SendToAll(new S2CGameStartedPacket() {
                 Players = _ingamePlayer.ToArray(),
@@ -231,6 +233,14 @@ namespace GunGunAZ.GameCore {
             _readyCounter = null;
 
             _phase = GamePhase.MainGame;
+        }
+
+        private void HandleCrateCollected(uint crateId) {
+            _endpoint.SendToAll(new S2CCrateCollectedPacket() { CrateId = crateId });
+        }
+
+        private void HandleCrateSpawned(Crate crate) {
+            _endpoint.SendToAll(new S2CCrateSpawnedPacket() { Crate = crate });
         }
 
         private void HandlePlayerLoadout(string playerName, string weaponId, int ammo) {

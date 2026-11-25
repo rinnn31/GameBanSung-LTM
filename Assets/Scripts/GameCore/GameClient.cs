@@ -36,6 +36,8 @@ namespace GunGunAZ.GameCore {
         public event Action<string, Projectile[], int> PlayerFired;
         public event Action<string, uint, int> PlayerHit;
         public event Action<string, string, int> PlayerLoadout;
+        public event Action<Crate> CrateSpawned;
+        public event Action<uint> CrateCollected;
 
         private uint _lastServerTick = 0;
 
@@ -67,6 +69,9 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<S2CPlayerDiedPacket>((id, packet) => PlayerDied?.Invoke(packet.PlayerName, packet.DamagedSource, packet.RemainingLives));
             _endpoint.Subscribe<S2CPlayerFiredPacket>((id, packet) => PlayerFired?.Invoke(packet.PlayerName, packet.Projectiles, packet.RemainingBullets));
             _endpoint.Subscribe<S2CPlayerHitPacket>((id, packet) => PlayerHit?.Invoke(packet.PlayerName, packet.ProjectileId, packet.HitStreak));
+            _endpoint.Subscribe<S2CPlayerLoadoutPacket>((id, packet) => PlayerLoadout?.Invoke(packet.PlayerName, packet.WeaponId, packet.Ammo));
+            _endpoint.Subscribe<S2CCrateSpawnedPacket>((id, packet) => CrateSpawned?.Invoke(packet.Crate));
+            _endpoint.Subscribe<S2CCrateCollectedPacket>((id, packet) => CrateCollected?.Invoke(packet.CrateId));
 
             transport.StartClient();
             transport.Connect(host, port);

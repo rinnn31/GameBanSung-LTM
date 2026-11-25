@@ -15,9 +15,15 @@ namespace GunGunAZ.GameCore {
 
         public static readonly Vector2 Grip = new Vector2(0.17f, 0.13f);
 
-        public static readonly float WalkMoveSpeed = 1f;
+        public static readonly float WalkMoveSpeed = 1.4f;
 
-        public static readonly float AirMoveSpeed = 0.9f;
+        public static readonly float AirMoveSpeed = 1.2f;
+
+        public static readonly float AirAccel = 4.5f;
+
+        public static readonly float AirDrag = 1.5f;
+
+        public static readonly float CounterKnockBrake = 2.5f;
 
         public static readonly int MaxJump = 2;
 
@@ -35,6 +41,16 @@ namespace GunGunAZ.GameCore {
 
         public static readonly int StarterLives = 5;
 
-        public const float WeaponSwapDelay = 0.5f;
+        public static readonly float WeaponSwapDelay = 2f;
+
+        public static readonly float CrateSpawnInterval = 15f;
+
+        public static readonly float MaxCrates = 2;
+
+        public static readonly float CrateMinSpacing = 1.5f;
+
+        public static readonly Vector2 CrateSize = new Vector2(0.4f, 0.4f);
+
+        public static readonly float CrateFallSpeed = 7f;
     }
 }

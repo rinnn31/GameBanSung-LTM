@@ -1,11 +1,38 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace GunGunAZ.GameCore.Data {
+    public readonly struct Land {
+        public readonly float MinX;
+        public readonly float MaxX;
+        public readonly float Y;
+        public readonly int Row;
+        public readonly int StartCol;
+        public readonly int EndCol;
+
+        public float Width => MaxX - MinX;
+        public float CenterX => (MinX + MaxX) * 0.5f;
+
+        public Land(float minX, float maxX, float y, int row, int startCol, int endCol) {
+            MinX = minX;
+            MaxX = maxX;
+            Y = y;
+            Row = row;
+            StartCol = startCol;
+            EndCol = endCol;
+        }
+    }
+
     public class WalkMask {
         public int Width { get; private set; }
         public int Height { get; private set; }
+        public float HalfWidth => (Width * 0.5f) / GameConfig.PixelsPerUnit;
+        public float HalfHeight => (Height * 0.5f) / GameConfig.PixelsPerUnit;
+
+        public IReadOnlyList<Land> Lands => _lands;
 
         private bool[] _masks;
+        private List<Land> _lands;
 
         public static WalkMask FromTexture(Texture2D texture) {
             WalkMask mask = new WalkMask();
@@ -21,7 +48,39 @@ namespace GunGunAZ.GameCore.Data {
                 mask._masks[i] = pixels[i].Equals(white);
             }
 
+            mask.BuildLands();
             return mask;
+        }
+
+        private void BuildLands() {
+            _lands = new List<Land>();
+            float ppu = GameConfig.PixelsPerUnit;
+            float halfW = Width * 0.5f;
+            float halfH = Height * 0.5f;
+
+            for (int y = 0; y < Height; y++) {
+                int rowOffset = y * Width;
+                int x = 0;
+
+                while (x < Width) {
+                    if (!_masks[rowOffset + x]) {
+                        x++;
+                        continue;
+                    }
+
+                    int startCol = x;
+                    while (x < Width && _masks[rowOffset + x]) {
+                        x++;
+                    }
+                    int endCol = x - 1;
+
+                    float minX = (startCol - halfW) / ppu;
+                    float maxX = (endCol + 1 - halfW) / ppu;
+                    float surfaceY = (y + 1 - halfH) / ppu;
+
+                    _lands.Add(new Land(minX, maxX, surfaceY, y, startCol, endCol));
+                }
+            }
         }
 
         // Tọa độ thế giới -> chỉ số cột pixel (gốc (0,0) ở giữa ảnh)
@@ -71,10 +130,6 @@ namespace GunGunAZ.GameCore.Data {
             return false;
         }
 
-        // Có mặt đứng nào nằm bên dưới vị trí pos (tọa độ thế giới) không,
-        // KHÔNG tính khối đặc đang đứng lên.
-        // - Đang đứng trên platform: bỏ qua platform đó, hỏi xem phía dưới nó còn gì không.
-        // - Đang ở trên không: tìm mặt đứng đầu tiên phía dưới.
         public bool HasSurfaceBelow(Vector2 pos) {
             int px = ToCol(pos.x);
             if (px < 0 || px >= Width) {

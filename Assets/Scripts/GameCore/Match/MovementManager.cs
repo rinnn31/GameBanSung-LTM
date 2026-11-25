@@ -5,8 +5,13 @@ namespace GunGunAZ.GameCore.Match {
     public class MovementManager {
         private readonly WalkMask _mask;
 
-        public MovementManager(WalkMask mask) {
+        private readonly float _groundFriction;
+        private readonly float _groundAccel;
+
+        public MovementManager(WalkMask mask, float groundFriction, float groundAccel) {
             _mask = mask;
+            _groundFriction = groundFriction;
+            _groundAccel = groundAccel;
         }
 
         public void PlaceAt(ServerPlayer p, Vector2 pos) {
@@ -28,7 +33,6 @@ namespace GunGunAZ.GameCore.Match {
 
             InputState input = p.InputState;
 
-            // Mặc định đứng yên; giữ cả Trái và Phải thì triệt tiêu nhau (dir = 0)
             int dir = 0;
             if (input.LeftKeyPressed && !input.RightKeyPressed) {
                 dir = -1;
@@ -38,10 +42,32 @@ namespace GunGunAZ.GameCore.Match {
                 p.FacingRight = true;
             }
 
-            float speed = p.IsGrounded ? GameConfig.WalkMoveSpeed : GameConfig.AirMoveSpeed;
-            float walkVx = dir * speed;
+            // Lấy vận tốc tự di chuyển của frame trước (tách khỏi KnockVelX)
+            float prevOwnVx = p.Velocity.x - p.KnockVelX;
 
-            p.KnockVelX = Mathf.MoveTowards(p.KnockVelX, 0f, GameConfig.KnockDecay * dt);
+            // Tính vận tốc tự di chuyển mới có quán tính (tăng tốc / giảm tốc mượt)
+            float maxSpeed = p.IsGrounded ? GameConfig.WalkMoveSpeed : GameConfig.AirMoveSpeed;
+            float targetVx = dir * maxSpeed;
+
+            float rate;
+            if (dir != 0) {
+                // Nếu đang bấm ngược chiều di chuyển hiện tại thì dùng lực phanh mạnh hơn một chút cho nhạy
+                bool isTurning = prevOwnVx != 0f && Mathf.Sign(dir) != Mathf.Sign(prevOwnVx);
+                float baseAccel = p.IsGrounded ? _groundFriction : GameConfig.AirAccel;
+                rate = isTurning ? baseAccel * 1.5f : baseAccel;
+            } else {
+                // Thả nút: giảm tốc từ từ theo ma sát mặt đất hoặc lực cản không khí
+                rate = p.IsGrounded ? _groundFriction : GameConfig.AirDrag;
+            }
+
+            float ownVx = Mathf.MoveTowards(prevOwnVx, targetVx, rate * dt);
+
+            // Giảm KnockVelX: nếu người chơi bấm phím ngược chiều bị văng, tăng tốc độ triệt tiêu knockback
+            float knockDecay = GameConfig.KnockDecay;
+            if (dir != 0 && p.KnockVelX != 0f && Mathf.Sign(dir) != Mathf.Sign(p.KnockVelX)) {
+                knockDecay += GameConfig.CounterKnockBrake;
+            }
+            p.KnockVelX = Mathf.MoveTowards(p.KnockVelX, 0f, knockDecay * dt);
 
             if (p.IsGrounded) p.JumpsLeft = GameConfig.MaxJump;
 
@@ -64,12 +90,12 @@ namespace GunGunAZ.GameCore.Match {
                 p.Position = new Vector2(p.Position.x, p.Position.y - 0.05f);
             }
 
-            if (p.IsGrounded) StepGround(p, walkVx, dt);
-            else StepAir(p, walkVx, dt);
+            if (p.IsGrounded) StepGround(p, ownVx, dt);
+            else StepAir(p, ownVx, dt);
         }
 
-        private void StepGround(ServerPlayer p, float walkVx, float dt) {
-            float vx = walkVx + p.KnockVelX;
+        private void StepGround(ServerPlayer p, float ownVx, float dt) {
+            float vx = ownVx + p.KnockVelX;
             p.Velocity = new Vector2(vx, 0f);
 
             float nx = p.Position.x + vx * dt;
@@ -83,11 +109,11 @@ namespace GunGunAZ.GameCore.Match {
             }
         }
 
-        void StepAir(ServerPlayer p, float walkVx, float dt) {
+        private void StepAir(ServerPlayer p, float ownVx, float dt) {
             Vector2 prev = p.Position;
 
             float vy = p.Velocity.y - GameConfig.Gravity * dt;
-            float vx = walkVx + p.KnockVelX;
+            float vx = ownVx + p.KnockVelX;
             p.Velocity = new Vector2(vx, vy);
             p.Position = prev + p.Velocity * dt;
 

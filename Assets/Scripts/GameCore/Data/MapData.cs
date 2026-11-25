@@ -9,5 +9,7 @@ namespace GunGunAZ.GameCore.Data {
         public Sprite Background;
         public Sprite Terrain;
         public Texture2D WalkableMask;
+        public float GroundFriction;
+        public float GroundAccel;
     }
 }

@@ -15,25 +15,29 @@ namespace GunGunAZ.GameCore.Match {
         public event Action<string, List<Projectile>, int> PlayerFired;
         public event Action<string, uint, int> PlayerHit;
         public event Action<string, string, int> PlayerLoadout;
+        public event Action<Crate> CrateSpawned;
+        public event Action<uint> CrateCollected;
+
         public event Action<string> GameEnded;
 
         private MovementManager _movementManager;
         private AttackManager _attackManager;
         private LifeManager _lifeManager;
+        private CrateManager _crateManager;
         private bool _gameEnded = false;
 
         public MatchController(List<string> players, MapData map) {
             Map = map;
             WalkMask mapMask = WalkMask.FromTexture(Map.WalkableMask);
 
-            _movementManager = new MovementManager(mapMask);
+            _movementManager = new MovementManager(mapMask, map.GroundFriction, map.GroundAccel);
 
             _attackManager = new AttackManager();
             _attackManager.OnFired += (player, projectiles) => PlayerFired?.Invoke(player.Name, projectiles, player.RemainingBullets);
             _attackManager.OnHit += (player, projectile, hitStreak) => PlayerHit?.Invoke(player.Name, projectile.Id, hitStreak);
             _attackManager.OnWeaponChanged += (player, weapon) => PlayerLoadout?.Invoke(player.Name, weapon.Id, weapon.Ammo);
 
-            _lifeManager = new LifeManager(Map.Terrain.bounds);
+            _lifeManager = new LifeManager(Map.Terrain.bounds, mapMask);
             _lifeManager.PlayerRespawned += (player, pos) => {
                 player.InputState = new InputState(); // Xoá trạng thái phim từ lần chơi trước khi hồi sinh
                 _movementManager.PlaceAt(player, pos);
@@ -42,6 +46,12 @@ namespace GunGunAZ.GameCore.Match {
             _lifeManager.PlayerDied += (player) => {
                 PlayerDied?.Invoke(player.Name, player.LastDamagedSource, player.RemainingLives);
             };
+
+            _crateManager = new CrateManager(mapMask, _attackManager);
+            _crateManager.OnCrateCollected += (crate, player, weapon) => {
+                CrateCollected?.Invoke(crate.Id);
+            };
+            _crateManager.OnCrateSpawned += (crate) => CrateSpawned?.Invoke(crate);
 
             Players = new Dictionary<string, ServerPlayer>();
             for (int i = 0; i < players.Count; i++) {
@@ -71,6 +81,7 @@ namespace GunGunAZ.GameCore.Match {
                     _lifeManager.Step(p, dt);
                 }
                 _attackManager.Step(dt, Players.Values.ToList());
+                _crateManager.Step(dt, Players.Values.ToList());
             }
 
             int remainingPlayers = Players.Count;
