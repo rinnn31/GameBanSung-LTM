@@ -21,6 +21,8 @@ namespace GunGunAZ.GameCore.Data {
         public int RemainingBullets = 0;
         public float FireCooldown = 0;
         public float WeaponSwapTimer;
+        public int RemainingMines = 0;
+        public bool MineLatch = false;
 
         /* Các trường liên quan đến trạng thái */
         public InputState InputState = new InputState();

@@ -7,12 +7,14 @@ namespace GunGunAZ.GameCore.Data {
         private const int JUMP_BIT = 2;
         private const int DOWN_BIT = 3;
         private const int FIRE_BIT = 4;
+        private const int MINE_KEY = 5;
 
         public bool LeftKeyPressed { get; set; } = false;
         public bool RightKeyPressed { get; set; } = false;
         public bool JumpKeyPressed { get; set; } = false;
         public bool DownKeyPressed { get; set; } = false;
         public bool FireKeyPressed { get; set; } = false;
+        public bool MineKeyPressed { get; set; } = false;
 
         public void Serialize(NetDataWriter writer) {
             byte mask = 0;
@@ -22,7 +24,7 @@ namespace GunGunAZ.GameCore.Data {
             SetBit(ref mask, JUMP_BIT, JumpKeyPressed);
             SetBit(ref mask, DOWN_BIT, DownKeyPressed);
             SetBit(ref mask, FIRE_BIT, FireKeyPressed);
-
+            SetBit(ref mask, MINE_KEY, MineKeyPressed);
             writer.Put(mask);
         }
 
@@ -34,6 +36,7 @@ namespace GunGunAZ.GameCore.Data {
             JumpKeyPressed = GetBit(mask, JUMP_BIT);
             DownKeyPressed = GetBit(mask, DOWN_BIT);
             FireKeyPressed = GetBit(mask, FIRE_BIT);
+            MineKeyPressed = GetBit(mask, MINE_KEY);
         }
 
         private static void SetBit(ref byte mask, int bit, bool value) {

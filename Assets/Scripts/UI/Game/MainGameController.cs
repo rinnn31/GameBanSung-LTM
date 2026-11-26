@@ -19,6 +19,7 @@ namespace GunGunAZ.UI.Game {
         public FollowCamera followCamera;
         public ParallaxBackgroundView parallaxBackground;
         public CrateViewManager crateViewManager;
+        public MineViewManager mineViewManager;
         public DroppedWeaponVFX droppedWeaponVFX;
         public EndgameUI endgameUI;
 
@@ -36,6 +37,8 @@ namespace GunGunAZ.UI.Game {
             _client.PlayerLoadout += HanldePlayerLoadout;
             _client.CrateSpawned += HandleCrateSpawned; ;
             _client.CrateCollected += HandleCrateCollected;
+            _client.MineSpawned += HandleMineSpawned;
+            _client.MineExploded += HandleMineExploded;
             _client.GameEnded += HandleGameEnded;
 
             MapData map = GameManager.Instance.MapDatas.Get(_client.SelectedMapId);
@@ -75,8 +78,26 @@ namespace GunGunAZ.UI.Game {
 
             offscreenIndicatorManager.Inititalize(_playerControllers.Values.ToList());
 
+            mineViewManager.Initialize(map.WalkableMask);
+
             camera.transform.localPosition = new Vector3(0f, 0f, -10f);
             _client.SendReady();
+        }
+
+        private void HandleMineExploded(uint mineId) {
+            if (mineViewManager.Explode(mineId, out Vector2 explosionPos)) {
+                Vector3 center = new Vector3(explosionPos.x, explosionPos.y, 0f);
+                popupManager.ShowAround(
+                    center,
+                    new Vector2(GameConfig.MineHeight, GameConfig.MineHeight),
+                    "BOOM!!",
+                    new Color(1f, 0.45f, 0.1f)
+                );
+            }
+        }
+
+        private void HandleMineSpawned(Mine mine) {
+            mineViewManager.Spawn(mine);
         }
 
         private void OnDestroy() {
@@ -90,6 +111,8 @@ namespace GunGunAZ.UI.Game {
             _client.CrateSpawned -= HandleCrateSpawned; ;
             _client.CrateCollected -= HandleCrateCollected;
             _client.GameEnded -= HandleGameEnded;
+            _client.MineSpawned += HandleMineSpawned;
+            _client.MineExploded += HandleMineExploded;
         }
 
         private void HandleGameEnded(string wonPlayer) {

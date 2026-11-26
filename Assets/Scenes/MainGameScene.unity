@@ -523,6 +523,7 @@ Transform:
   - {fileID: 960499902}
   - {fileID: 1609924329}
   - {fileID: 383626092}
+  - {fileID: 939680941}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &383626091
@@ -1920,6 +1921,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &939680940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 939680941}
+  m_Layer: 0
+  m_Name: Mines
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &939680941
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939680940}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 233451639}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &960499901
 GameObject:
   m_ObjectHideFlags: 0
@@ -3356,6 +3388,7 @@ GameObject:
   - component: {fileID: 1668070255}
   - component: {fileID: 1668070256}
   - component: {fileID: 1668070257}
+  - component: {fileID: 1668070258}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -3415,6 +3448,7 @@ MonoBehaviour:
   followCamera: {fileID: 1657739367}
   parallaxBackground: {fileID: 1573086218}
   crateViewManager: {fileID: 1668070256}
+  mineViewManager: {fileID: 1668070258}
   droppedWeaponVFX: {fileID: 1668070257}
   endgameUI: {fileID: 1473588209}
 --- !u!114 &1668070253
@@ -3510,6 +3544,21 @@ MonoBehaviour:
   spinSpeed: 540
   lifeTime: 1.2
   fadeStartRatio: 0.6
+--- !u!114 &1668070258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668070246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19fbcddc08da8794e8e5721890157897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.MineViewManager
+  prefab: {fileID: 3372665529471278109, guid: 0f852f760ccad7f4e907581fae550d2d, type: 3}
+  root: {fileID: 939680941}
+  explosionVfxPrefab: {fileID: 4309303758714386347, guid: b2f55ac0f89656a40ae1f40b53466bf8, type: 3}
 --- !u!1 &1685454907
 GameObject:
   m_ObjectHideFlags: 0

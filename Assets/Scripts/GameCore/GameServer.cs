@@ -292,6 +292,8 @@ namespace GunGunAZ.GameCore {
             _matchController.PlayerLoadout += HandlePlayerLoadout;
             _matchController.CrateSpawned += HandleCrateSpawned;
             _matchController.CrateCollected += HandleCrateCollected;
+            _matchController.MineSpawned += HandleMineSpawned;
+            _matchController.MineExploded += HandleMineExploded;
             _matchController.GameEnded += HandleGameEnded;
 
             _endpoint.SendToAll(new S2CGameStartedPacket() {
@@ -304,6 +306,18 @@ namespace GunGunAZ.GameCore {
             _readyCounter = null;
 
             _phase = GamePhase.MainGame;
+        }
+
+        private void HandleMineExploded(uint mineId) {
+            _endpoint.SendToAll(new S2CMineExplodedPacket() {
+                MineId = mineId
+            });
+        }
+
+        private void HandleMineSpawned(Mine mine) {
+            _endpoint.SendToAll(new S2CMineSpawnedPacket() {
+                Mine = mine
+            });
         }
 
         private void HandleGameEnded(string wonPlayer) {

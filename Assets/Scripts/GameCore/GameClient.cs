@@ -53,6 +53,8 @@ namespace GunGunAZ.GameCore {
         public event Action<string, string, int> PlayerLoadout;
         public event Action<Crate> CrateSpawned;
         public event Action<uint> CrateCollected;
+        public event Action<Mine> MineSpawned;
+        public event Action<uint> MineExploded;
 
         private uint _lastServerTick = 0;
 
@@ -92,6 +94,8 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<S2CPlayerLoadoutPacket>((id, packet) => PlayerLoadout?.Invoke(packet.PlayerName, packet.WeaponId, packet.Ammo));
             _endpoint.Subscribe<S2CCrateSpawnedPacket>((id, packet) => CrateSpawned?.Invoke(packet.Crate));
             _endpoint.Subscribe<S2CCrateCollectedPacket>((id, packet) => CrateCollected?.Invoke(packet.CrateId));
+            _endpoint.Subscribe<S2CMineExplodedPacket>((id, packet) => MineExploded?.Invoke(packet.MineId));
+            _endpoint.Subscribe<S2CMineSpawnedPacket>((id, packet) => MineSpawned?.Invoke(packet.Mine));
 
             transport.StartClient();
             transport.Connect(host, port);

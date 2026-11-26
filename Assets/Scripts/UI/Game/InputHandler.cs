@@ -54,13 +54,15 @@ namespace GunGunAZ.UI.Game {
             bool jumpKey = Input.GetKey(KeyCode.W);
             bool downKey = Input.GetKey(KeyCode.S);
             bool fireKey = Input.GetKey(KeyCode.F);
+            bool throwKey = Input.GetKey(KeyCode.X);
 
             InputState inputState = new InputState() {
                 LeftKeyPressed = leftKey,
                 RightKeyPressed = rightKey,
                 JumpKeyPressed = jumpKey,
                 DownKeyPressed = downKey,
-                FireKeyPressed = fireKey
+                FireKeyPressed = fireKey,
+                MineKeyPressed = throwKey
             };
             _client.SendInput(inputState);
         }

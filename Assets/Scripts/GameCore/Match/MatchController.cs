@@ -16,6 +16,9 @@ namespace GunGunAZ.GameCore.Match {
         public event Action<string, uint, int> PlayerHit;
         public event Action<string, string, int> PlayerLoadout;
         public event Action<Crate> CrateSpawned;
+        public event Action<Mine> MineSpawned;
+        public event Action<uint> MineExploded;
+
         public event Action<uint> CrateCollected;
 
         public event Action<string> GameEnded;
@@ -24,6 +27,8 @@ namespace GunGunAZ.GameCore.Match {
         private AttackManager _attackManager;
         private LifeManager _lifeManager;
         private CrateManager _crateManager;
+        private MineManager _mineManager;
+
         private bool _gameEnded = false;
         private float _firstOnePlayerTick = 0;
 
@@ -44,6 +49,8 @@ namespace GunGunAZ.GameCore.Match {
                 player.InputState = new InputState(); // Xoá trạng thái phim từ lần chơi trước khi hồi sinh
                 _movementManager.PlaceAt(player, pos);
 
+                player.MineLatch = false;
+                player.RemainingMines = GameConfig.StartMines; ;
                 player.CurrentWeapon = _attackManager.GetStarterOrDefaultWeapon();
                 player.RemainingBullets = -1;
 
@@ -59,12 +66,17 @@ namespace GunGunAZ.GameCore.Match {
             };
             _crateManager.OnCrateSpawned += (crate) => CrateSpawned?.Invoke(crate);
 
+            _mineManager = new MineManager(mapMask, map.Terrain.bounds);
+            _mineManager.OnMineSpawned += (mine) => MineSpawned?.Invoke(mine);
+            _mineManager.OnMineExploded += (mineId) => MineExploded?.Invoke(mineId);
+
             Players = new Dictionary<string, ServerPlayer>();
             for (int i = 0; i < players.Count; i++) {
                 Players.Add(players[i], new ServerPlayer() {
                     Name = players[i],
                     IsAlive = false,
                     RemainingLives = GameConfig.StarterLives,
+                    RemainingMines = GameConfig.StartMines,
                     CurrentWeapon = _attackManager.GetStarterOrDefaultWeapon(),
                     RemainingBullets = _attackManager.GetStarterOrDefaultWeapon().Ammo
                 });
@@ -84,6 +96,11 @@ namespace GunGunAZ.GameCore.Match {
             foreach (ServerPlayer p in Players.Values) {
                 _movementManager.Step(p, dt);
                 _attackManager.StepPlayer(p, dt);
+
+                if (p.MineLatch) {
+                    p.MineLatch = false;
+                    _mineManager.TryThrowMine(p);
+                }
             }
             
             if (!_gameEnded) {
@@ -92,6 +109,7 @@ namespace GunGunAZ.GameCore.Match {
                 }
                 _attackManager.StepProjectiles(dt, Players.Values);
                 _crateManager.Step(dt, Players.Values.ToList());
+                _mineManager.Step(dt, Players.Values.ToList());
 
                 int remainingPlayers = Players.Count;
                 string lastPlayerName = null;
@@ -130,6 +148,10 @@ namespace GunGunAZ.GameCore.Match {
             if (newState.JumpKeyPressed && !Players[playerName].InputState.JumpKeyPressed) {
                 Players[playerName].JumpLatch = true;
             }
+            if (newState.MineKeyPressed && !Players[playerName].InputState.MineKeyPressed) {
+                Players[playerName].MineLatch = true;
+            }
+
             Players[playerName].InputState = newState;
         }
 

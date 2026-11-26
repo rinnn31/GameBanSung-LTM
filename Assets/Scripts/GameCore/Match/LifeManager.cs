@@ -62,7 +62,7 @@ namespace GunGunAZ.GameCore.Match {
         }
 
         private Vector2 GetSafeSpawnPosition() {
-            float spawnY = _mapBounds.max.y + 1.5f;
+            float spawnY = _mapBounds.max.y + 5f;
 
             if (_validLands.Count > 0) {
                 Land land = _validLands[UnityEngine.Random.Range(0, _validLands.Count)];
