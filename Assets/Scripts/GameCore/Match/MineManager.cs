@@ -73,16 +73,10 @@ namespace GunGunAZ.GameCore.Match {
                 } else {
                     pos = nextPos;
                 }
-
-                if (pos.y < _mapBounds.min.y) {
-                    landPos = pos;
-                    landTime = GameConfig.MineFuseDuration + 1f;
-                    return;
-                }
             }
 
             landPos = pos;
-            landTime = GameConfig.MineFuseDuration;
+            landTime = float.MaxValue;
         }
 
         public void Step(float dt, IEnumerable<ServerPlayer> players) {
@@ -109,11 +103,6 @@ namespace GunGunAZ.GameCore.Match {
                     } else {
                         mine.Position = nextPos;
                     }
-                }
-
-                if (mine.Position.y < _mapBounds.min.y) {
-                    _mines.RemoveAt(i);
-                    continue;
                 }
 
                 if (mine.ElapsedTime >= mine.FuseDuration) {

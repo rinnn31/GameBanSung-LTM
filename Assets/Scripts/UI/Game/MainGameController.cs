@@ -22,6 +22,7 @@ namespace GunGunAZ.UI.Game {
         public MineViewManager mineViewManager;
         public DroppedWeaponVFX droppedWeaponVFX;
         public EndgameUI endgameUI;
+        public DustEffectManager dustEffectManager;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
         private GameClient _client;
@@ -35,7 +36,7 @@ namespace GunGunAZ.UI.Game {
             _client.PlayerHit += HandlePlayerHit;
             _client.PlayerLeft += HandlePlayerLeft;
             _client.PlayerLoadout += HanldePlayerLoadout;
-            _client.CrateSpawned += HandleCrateSpawned; ;
+            _client.CrateSpawned += HandleCrateSpawned;
             _client.CrateCollected += HandleCrateCollected;
             _client.MineSpawned += HandleMineSpawned;
             _client.MineExploded += HandleMineExploded;
@@ -45,20 +46,27 @@ namespace GunGunAZ.UI.Game {
             backgroundRenderer.sprite = map.Background;
             terrainRenderer.sprite = map.Terrain;
 
-            for (int i = 0; i< _client.IngamePlayers.Count; i++) {
+            dustEffectManager.SetTerrain(terrainRenderer);
+
+            for (int i = 0; i < _client.IngamePlayers.Count; i++) {
                 PlayerInfo player = _client.IngamePlayers[i];
 
                 string playerName = player.PlayerName;
                 Color playerColor = GameConfig.PlayerColors[i];
                 WeaponData weapon = GameManager.Instance.WeaponDatas.Get(_client.StarterInfo.StarterWeaponId);
 
+                AudioSource playerSfxSource = gameObject.AddComponent<AudioSource>();
+                playerSfxSource.playOnAwake = false;
+
                 GameObject playerObject = Instantiate(playerPrefab);
                 PlayerController controller = playerObject.GetComponent<PlayerController>();
+                controller.sfxSource = playerSfxSource;
                 controller.Initialize(player, GameConfig.PlayerColors[i]);
                 controller.SetGun(weapon.Sprite, weapon.FireSfx, weapon.ReloadSfx, false);
                 controller.OnGunDiscarded += (sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder) => {
                     droppedWeaponVFX.TossGun(sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder);
                 };
+                controller.dustEffectManager = dustEffectManager;
 
                 _playerControllers.Add(playerName, controller);
                 playerObject.SetActive(false);
@@ -85,7 +93,7 @@ namespace GunGunAZ.UI.Game {
         }
 
         private void HandleMineExploded(uint mineId) {
-            if (mineViewManager.Explode(mineId, out Vector2 explosionPos)) {
+            if (mineViewManager != null && mineViewManager.Explode(mineId, out Vector2 explosionPos) && popupManager != null) {
                 Vector3 center = new Vector3(explosionPos.x, explosionPos.y, 0f);
                 popupManager.ShowAround(
                     center,
@@ -101,6 +109,8 @@ namespace GunGunAZ.UI.Game {
         }
 
         private void OnDestroy() {
+            if (_client == null) return;
+
             _client.GotSnapshot -= HandlePlayerSnapshots;
             _client.PlayerRespawned -= HandlePlayerRespawned;
             _client.PlayerDied -= HandlePlayerDied;
@@ -108,11 +118,11 @@ namespace GunGunAZ.UI.Game {
             _client.PlayerHit -= HandlePlayerHit;
             _client.PlayerLeft -= HandlePlayerLeft;
             _client.PlayerLoadout -= HanldePlayerLoadout;
-            _client.CrateSpawned -= HandleCrateSpawned; ;
+            _client.CrateSpawned -= HandleCrateSpawned;
             _client.CrateCollected -= HandleCrateCollected;
             _client.GameEnded -= HandleGameEnded;
-            _client.MineSpawned += HandleMineSpawned;
-            _client.MineExploded += HandleMineExploded;
+            _client.MineSpawned -= HandleMineSpawned;
+            _client.MineExploded -= HandleMineExploded;
         }
 
         private void HandleGameEnded(string wonPlayer) {
@@ -137,8 +147,13 @@ namespace GunGunAZ.UI.Game {
         }
 
         private void HandlePlayerLeft(string playerName) {
-            Destroy(_playerControllers[playerName].gameObject);
-            _playerControllers.Remove(playerName);
+            if (_playerControllers.TryGetValue(playerName, out PlayerController controller)) {
+                if (controller.sfxSource != null && controller.sfxSource.gameObject == gameObject) {
+                    Destroy(controller.sfxSource);
+                }
+                Destroy(controller.gameObject);
+                _playerControllers.Remove(playerName);
+            }
 
             playerPlateManager.SetLives(playerName, 0);
         }
@@ -149,7 +164,7 @@ namespace GunGunAZ.UI.Game {
             PlayerController player = _playerControllers[playerName];
             Vector3 center = player.transform.position + new Vector3(0f, GameConfig.PlayerSize.y * 0.5f, 0f);
 
-            popupManager.ShowAround(center, GameConfig.PlayerSize, hitStreak == 1 ? "HIT" : "HIT x"+hitStreak.ToString(), player.PlayerColor);
+            popupManager.ShowAround(center, GameConfig.PlayerSize, hitStreak == 1 ? "HIT" : "HIT x" + hitStreak.ToString(), player.PlayerColor);
         }
 
         private void HandlePlayerFired(string playerName, Projectile[] projectiles, int remainingCount) {

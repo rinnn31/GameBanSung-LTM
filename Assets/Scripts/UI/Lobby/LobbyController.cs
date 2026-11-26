@@ -42,7 +42,7 @@ namespace GunGunAZ.UI.Lobby {
 
             btnStart.onClick.AddListener(() => _client.SendStartGame());
             btnQuit.onClick.AddListener(() => {
-                _client.Close();
+                _client.LeaveToMenu();
                 SceneManager.LoadScene("MenuScene");
             });
         }

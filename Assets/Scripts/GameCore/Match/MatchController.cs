@@ -57,6 +57,7 @@ namespace GunGunAZ.GameCore.Match {
                 PlayerRespawned?.Invoke(player.Name, player.CurrentWeapon.Id, player.RemainingBullets, pos);
             };
             _lifeManager.PlayerDied += (player) => {
+                player.InputState = new InputState();
                 PlayerDied?.Invoke(player.Name, player.LastDamagedSource, player.RemainingLives);
             };
 

@@ -6,6 +6,7 @@ using GunGunAZ.GameCore.Data;
 namespace GunGunAZ.GameCore.Match {
     public class CrateManager {
         private const int SpawnAttempts = 20;
+        private const float SameFloorMaxDeltaY = 0.25f;
 
         private readonly List<Crate> _crates = new List<Crate>();
         private readonly List<WeaponData> _candidates = new List<WeaponData>();
@@ -36,7 +37,6 @@ namespace GunGunAZ.GameCore.Match {
                 }
             }
 
-            // Fallback nếu map chỉ có các bệ đứng hẹp hơn CrateSize.x
             if (_validLands.Count == 0) {
                 _validLands.AddRange(_mask.Lands);
             }
@@ -73,6 +73,10 @@ namespace GunGunAZ.GameCore.Match {
 
             for (int i = _crates.Count - 1; i >= 0; i--) {
                 Crate crate = _crates[i];
+                if (!crate.Landed) {
+                    continue;
+                }
+
                 ServerPlayer collector = FindCollector(crate, players);
                 if (collector == null) {
                     continue;
@@ -132,11 +136,19 @@ namespace GunGunAZ.GameCore.Match {
         }
 
         private ServerPlayer FindCollector(Crate crate, List<ServerPlayer> players) {
+            if (!crate.Landed) {
+                return null;
+            }
+
             Vector2 cMin = new Vector2(crate.Position.x - GameConfig.CrateSize.x * 0.5f, crate.Position.y);
             Vector2 cMax = new Vector2(crate.Position.x + GameConfig.CrateSize.x * 0.5f, crate.Position.y + GameConfig.CrateSize.y);
 
             foreach (ServerPlayer player in players) {
                 if (player == null || !player.IsAlive || player.RespawnTimerLeft > 0f) {
+                    continue;
+                }
+
+                if (Mathf.Abs(player.Position.y - crate.Position.y) > SameFloorMaxDeltaY) {
                     continue;
                 }
 

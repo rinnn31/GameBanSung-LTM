@@ -48,6 +48,19 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SSceneReadyPacket>(HandleReadyPacket);
             _endpoint.Subscribe<C2SReturnToLobbyPacket>(HandleReturnToLobby);
 
+            ResetGameState();
+
+            return transport.StartServer(0);
+        }
+
+        public void Stop() {
+            _endpoint?.Close();
+            _endpoint = null;
+
+            ResetGameState();
+        }
+
+        private void ResetGameState() {
             _phase = GamePhase.Lobby;
             _connectionMappings.Clear();
             _selectedMapIndex = 0;
@@ -56,13 +69,7 @@ namespace GunGunAZ.GameCore {
                 _playerInLobby[i] = false;
             }
             _ingamePlayer.Clear();
-
-            return transport.StartServer(0);
-        }
-
-        public void Stop() {
-            _endpoint?.Close();
-            _endpoint = null;
+            _isCountdown = false;
         }
 
         public bool IsRunning() => _endpoint != null && _endpoint.Transport.IsRunning;
@@ -97,7 +104,7 @@ namespace GunGunAZ.GameCore {
 
                 List<PlayerSnapshot> playerSnapshots = _matchController?.GetAllPlayerSnapshots();
                 if (playerSnapshots != null && playerSnapshots.Count > 0) {
-                    _endpoint.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
+                    _endpoint?.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
                 }
             }
         }

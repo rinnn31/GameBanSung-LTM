@@ -2,17 +2,20 @@
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
 using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
+using GunGunAZ.UI.Game;
 using TMPro;
 using UnityEngine;
-using static Unity.VisualScripting.Member;
 
 namespace GunGunAZ.UI.Views {
     public class PlayerController : MonoBehaviour {
         public Character character;
         public TMP_Text txtPlayerName;
-        // Góc xoay sprite súng khi đang nhắm bắn, cần tuỳ chỉnh dựa theo ảnh súng
         public float aimingAngle;
         public float characterSpriteWidthRatio = 0.2f;
+        public JumpVFX jumpVFX;
+        public DustEffectManager dustEffectManager;
+        public AudioSource sfxSource;
+        public AudioClip jumpSFX;
 
         public System.Action<Sprite, Vector3, Quaternion, Vector3, bool, int, int> OnGunDiscarded;
 
@@ -26,6 +29,12 @@ namespace GunGunAZ.UI.Views {
 
         private bool _isRunning = false;
         private AudioClip _fireSfx;
+        private bool _wasGrounded;
+        private float _prevVy;
+        private float _runDustTimer;
+        private float _lastSnapshotTime;
+
+        private AudioSource ActiveSfxSource => sfxSource != null ? sfxSource : character.AudioSource;
 
         public void Initialize(PlayerInfo playerInfo, Color nameColor) {
             txtPlayerName.text = playerInfo.PlayerName;
@@ -47,7 +56,9 @@ namespace GunGunAZ.UI.Views {
 
             characterBuilder.Rebuild();
 
-            float scale = GameConfig.PlayerSize.x / (character.Body.sprite.bounds.size.x * characterSpriteWidthRatio);
+            const float baseCharacterRatio = 22f / 64f;
+            float spriteHeight = character.Body.sprite.bounds.size.y;
+            float scale = GameConfig.PlayerSize.y / (spriteHeight * baseCharacterRatio);
             transform.localScale = new Vector3(scale, scale, 1f);
 
             character.Firearm.Renderer.enabled = true;
@@ -56,7 +67,6 @@ namespace GunGunAZ.UI.Views {
         public void SetGun(Sprite gunSprite, AudioClip fireSfx, AudioClip reloadSfx, bool tossOldGun = true) {
             SpriteRenderer firearmRenderer = character.Firearm.Renderer;
 
-            // Nếu đang cầm súng cũ và nhân vật đang hiện trên sân thì ném khẩu cũ đi
             if (tossOldGun && gameObject.activeInHierarchy && firearmRenderer.sprite != null && firearmRenderer.sprite != gunSprite) {
                 bool facingRight = character.Body.transform.localScale.x >= 0f;
                 OnGunDiscarded?.Invoke(
@@ -73,45 +83,75 @@ namespace GunGunAZ.UI.Views {
             character.Firearm.Renderer.sprite = gunSprite;
             _fireSfx = fireSfx;
 
-            // Chạy âm thanh reload khi đổi súng nếu có ném súng cũ
-            if (reloadSfx != null && tossOldGun) {
-                character.AudioSource.pitch = Mathf.Clamp(Mathf.Max(1f, reloadSfx.length / GameConfig.WeaponSwapDelay), 1f, 3f);
-                character.AudioSource.PlayOneShot(reloadSfx);
+            AudioSource source = ActiveSfxSource;
+            if (reloadSfx != null && tossOldGun && source != null) {
+                source.pitch = Mathf.Clamp(Mathf.Max(1f, reloadSfx.length / GameConfig.WeaponSwapDelay), 1f, 3f);
+                source.PlayOneShot(reloadSfx);
             }
         }
 
         public void PlayFiringAnimation() {
             character.Firearm.Animator.SetTrigger(FIRE_ANIMATOR);
-            
-            if (_fireSfx != null) {
-                character.AudioSource.pitch = Random.Range(0.95f, 1.05f);
-                character.AudioSource.PlayOneShot(_fireSfx);
+
+            AudioSource source = ActiveSfxSource;
+            if (_fireSfx != null && source != null) {
+                source.pitch = Random.Range(0.95f, 1.05f);
+                source.PlayOneShot(_fireSfx);
             }
         }
 
         public void HandlePlayerState(PlayerSnapshot snapshot) {
+            float now = Time.time;
+            float dt = _lastSnapshotTime > 0f ? (now - _lastSnapshotTime) : Time.deltaTime;
+            _lastSnapshotTime = now;
+
             character.Body.transform.localScale = new Vector3(snapshot.FacingRight ? 1f : -1f, 1f, 1f);
 
-            float gunAngle = 0;
-            if ((snapshot.Flags & (byte)Flags.Aiming) == (byte)Flags.Aiming) {
-                gunAngle = aimingAngle;
-            } else {
-                gunAngle = gunAngle - 20;
+            bool isGrounded = (snapshot.Flags & (byte)Flags.OnGround) == (byte)Flags.OnGround;
+            Vector2 worldPos = transform.parent != null
+                ? (Vector2)transform.parent.TransformPoint(snapshot.Position)
+                : snapshot.Position;
+
+            if (dustEffectManager != null) {
+                if (isGrounded && !_wasGrounded && _prevVy <= -0.5f) {
+                    dustEffectManager.EmitLandDust(worldPos, _prevVy);
+                    _runDustTimer = 0.12f;
+
+                    sfxSource.PlayOneShot(jumpSFX, 0.6f);
+                }
+
+                if (isGrounded) {
+                    if (Mathf.Abs(snapshot.Velocity.x) > 0.4f) {
+                        _runDustTimer -= dt;
+                        if (_runDustTimer <= 0f) {
+                            dustEffectManager.EmitRunDust(worldPos, snapshot.Velocity.x);
+                            _runDustTimer = 0.14f;
+                        }
+                    } else {
+                        _runDustTimer = 0f;
+                    }
+                }
             }
+
+            _wasGrounded = isGrounded;
+            _prevVy = snapshot.Velocity.y;
+
+            float gunAngle = (snapshot.Flags & (byte)Flags.Aiming) == (byte)Flags.Aiming
+                ? aimingAngle
+                : -20f;
 
             character.Firearm.Transform.localRotation = Quaternion.Euler(0f, 0f, gunAngle);
 
-            if (snapshot.Velocity.x != 0 && (snapshot.Flags & (byte)Flags.OnGround) == (byte)Flags.OnGround) {
+            bool isRunning = isGrounded && Mathf.Abs(snapshot.Velocity.x) > 0.05f;
+            if (isRunning) {
                 if (!_isRunning) {
                     character.Animator.SetBool(RUN_ANIMATOR, true);
-
                     character.Animator.SetBool(IDLE_ANIMATOR, false);
                     _isRunning = true;
                 }
             } else {
                 if (_isRunning) {
                     character.Animator.SetBool(RUN_ANIMATOR, false);
-
                     character.Animator.SetBool(IDLE_ANIMATOR, true);
                     _isRunning = false;
                 }
@@ -119,12 +159,10 @@ namespace GunGunAZ.UI.Views {
             character.Animator.SetBool(READY_ANIMATOR, false);
 
             if ((snapshot.Flags & (byte)Flags.JumpEvent) == (byte)Flags.JumpEvent) {
-                EffectManager.Instance.CreateSpriteEffect(character, "Jump", 0, character.transform.parent);
+                jumpVFX.Play(snapshot.Position);
             }
 
-            character.Firearm.Transform.localRotation = Quaternion.Euler(0f, 0f, gunAngle);
-
-            gameObject.transform.localPosition = new Vector3(snapshot.Position.x, snapshot.Position.y, 0);
+            gameObject.transform.localPosition = new Vector3(snapshot.Position.x, snapshot.Position.y, 0f);
         }
     }
 }

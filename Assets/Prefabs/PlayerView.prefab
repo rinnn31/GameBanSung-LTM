@@ -180,6 +180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6633224684461474533}
   - component: {fileID: 7109144573915391943}
+  - component: {fileID: 3640180640575907172}
   m_Layer: 0
   m_Name: PlayerView
   m_TagString: Untagged
@@ -220,6 +221,24 @@ MonoBehaviour:
   txtPlayerName: {fileID: 5494032518655911280}
   aimingAngle: 0
   characterSpriteWidthRatio: 0.2
+  jumpVFX: {fileID: 3640180640575907172}
+  dustEffectManager: {fileID: 0}
+  sfxSource: {fileID: 0}
+  jumpSFX: {fileID: 8300000, guid: 4f4b200e242816b428392884f8d83621, type: 3}
+--- !u!114 &3640180640575907172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4118424175664983895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111a0e90269caf94a8de6ddc707b78f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.JumpVFX
+  color: {r: 1, g: 1, b: 1, a: 1}
+  sortingOrder: 100
 --- !u!1 &7044733922762937883
 GameObject:
   m_ObjectHideFlags: 0
