@@ -4,6 +4,7 @@ namespace GunGunAZ.UI.Game {
     public class ProjectileView : MonoBehaviour {
         public TrailRenderer trail;
 
+
         Vector2 _velocity;
         float _distanceLeft;
 

@@ -8,10 +8,13 @@ namespace GunGunAZ.GameCore.Data {
         public Vector2 Position = Vector2.zero;
         public Vector2 Velocity = Vector2.zero;
         public float KnockVelX = 0;
+        public float MoveVelX = 0;
         public bool FacingRight = true;
         public bool JumpLatch = false; // trạng thái đang chờ nhảy
         public int JumpsLeft = 0;
         public bool JumpEvent = false; // Cờ trạng thái để gửi về cho client biết để chạy animation
+        public float KnockControlLockTimer;
+        public bool IsHitKnockback = false;
 
         /* Các trường liên quan đến vũ khí */
         public WeaponData CurrentWeapon = null;

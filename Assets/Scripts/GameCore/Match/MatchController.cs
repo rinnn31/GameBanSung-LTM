@@ -25,6 +25,8 @@ namespace GunGunAZ.GameCore.Match {
         private LifeManager _lifeManager;
         private CrateManager _crateManager;
         private bool _gameEnded = false;
+        private float _firstOnePlayerTick = 0;
+
 
         public MatchController(List<string> players, MapData map) {
             Map = map;
@@ -35,7 +37,7 @@ namespace GunGunAZ.GameCore.Match {
             _attackManager = new AttackManager();
             _attackManager.OnFired += (player, projectiles) => PlayerFired?.Invoke(player.Name, projectiles, player.RemainingBullets);
             _attackManager.OnHit += (player, projectile, hitStreak) => PlayerHit?.Invoke(player.Name, projectile.Id, hitStreak);
-            _attackManager.OnWeaponChanged += (player, weapon) => PlayerLoadout?.Invoke(player.Name, weapon.Id, weapon.Ammo);
+            _attackManager.OnWeaponChanged += (player, weapon) => PlayerLoadout?.Invoke(player.Name, weapon.Id, player.RemainingBullets);
 
             _lifeManager = new LifeManager(Map.Terrain.bounds, mapMask);
             _lifeManager.PlayerRespawned += (player, pos) => {
@@ -79,29 +81,42 @@ namespace GunGunAZ.GameCore.Match {
         }
 
         public void Update(float dt) {
+            foreach (ServerPlayer p in Players.Values) {
+                _movementManager.Step(p, dt);
+                _attackManager.StepPlayer(p, dt);
+            }
+            
             if (!_gameEnded) {
                 foreach (ServerPlayer p in Players.Values) {
-                    _movementManager.Step(p, dt);
                     _lifeManager.Step(p, dt);
                 }
-                _attackManager.Step(dt, Players.Values.ToList());
+                _attackManager.StepProjectiles(dt, Players.Values);
                 _crateManager.Step(dt, Players.Values.ToList());
-            }
 
-            int remainingPlayers = Players.Count;
-            string lastPlayerName = null;
-            foreach (var player in Players.Values) {
-                if (player.RemainingLives > 0) {
-                    lastPlayerName = player.Name;
+                int remainingPlayers = Players.Count;
+                string lastPlayerName = null;
+                foreach (var player in Players.Values) {
+                    if (player.RemainingLives > 0) {
+                        lastPlayerName = player.Name;
+                    } else {
+                        remainingPlayers--;
+                    }
+                }
+
+                bool shouldEnd = (Players.Count == 1 && remainingPlayers == 0) || (Players.Count > 1 && remainingPlayers <= 1);
+
+                if (shouldEnd) {
+                    _firstOnePlayerTick += dt;
+                    if (_firstOnePlayerTick >= 2f) {
+                        _gameEnded = true;
+                        GameEnded?.Invoke(lastPlayerName);
+                    }
                 } else {
-                    remainingPlayers--;
+                    _firstOnePlayerTick = 0f;
                 }
             }
 
-            if ((Players.Count == 1 && remainingPlayers == 0) || (Players.Count > 1 && remainingPlayers <= 1)) {
-                _gameEnded = true;
-                GameEnded?.Invoke(lastPlayerName);
-            }
+            
         }
 
         public void RemovePlayer(string playerName) {
@@ -138,7 +153,7 @@ namespace GunGunAZ.GameCore.Match {
                 PlayerSnapshot snap = new PlayerSnapshot() {
                     Name = p.Key,
                     Position = player.Position,
-                    Velocity = player.Velocity + new Vector2(player.KnockVelX, 0f),
+                    Velocity = player.Velocity,
                     FacingRight = player.FacingRight,
                     Flags = flags
                 };

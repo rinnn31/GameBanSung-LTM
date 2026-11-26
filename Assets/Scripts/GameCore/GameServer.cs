@@ -11,19 +11,19 @@ using System.Linq;
 using UnityEngine;
 
 namespace GunGunAZ.GameCore {
-    public  class GameServer {
-        private enum GamePhase : byte { Lobby, MainGame }
+    public class GameServer {
+        private enum GamePhase : byte { Lobby, MainGame, PostGame }
 
         private NetEndpoint _endpoint;
         private Dictionary<int, PlayerInfo> _connectionMappings = new Dictionary<int, PlayerInfo>();
         private int _hostId;
-
 
         private volatile GamePhase _phase = GamePhase.Lobby;
         private volatile bool _isCountdown = false;
         private ReadyCounter _readyCounter;
 
         private PlayerInfo[] _lobbyPlayers = new PlayerInfo[GameConfig.MaxPlayer];
+        private bool[] _playerInLobby = new bool[GameConfig.MaxPlayer];
         private List<PlayerInfo> _ingamePlayer = new List<PlayerInfo>();
 
         private int _selectedMapIndex = 0;
@@ -46,12 +46,14 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SStartGamePacket>(HandleHostStartGame);
             _endpoint.Subscribe<C2SInputPacket>(HandleInputPacket);
             _endpoint.Subscribe<C2SSceneReadyPacket>(HandleReadyPacket);
+            _endpoint.Subscribe<C2SReturnToLobbyPacket>(HandleReturnToLobby);
 
             _phase = GamePhase.Lobby;
             _connectionMappings.Clear();
             _selectedMapIndex = 0;
             for (int i = 0; i < _lobbyPlayers.Length; i++) {
                 _lobbyPlayers[i] = null;
+                _playerInLobby[i] = false;
             }
             _ingamePlayer.Clear();
 
@@ -59,16 +61,31 @@ namespace GunGunAZ.GameCore {
         }
 
         public void Stop() {
-            _endpoint.Close();
+            _endpoint?.Close();
             _endpoint = null;
         }
 
         public bool IsRunning() => _endpoint != null && _endpoint.Transport.IsRunning;
 
         public int GetServerPort() {
-            if (_endpoint != null) {
-                return _endpoint.Transport.GetLocalPort();
-            } else return -1;
+            return _endpoint != null ? _endpoint.Transport.GetLocalPort() : -1;
+        }
+
+        public void KickPlayer(string playerName) {
+            if (!IsRunning() || string.IsNullOrEmpty(playerName)) return;
+
+            int targetPeerId = -1;
+            foreach (var kvp in _connectionMappings) {
+                if (kvp.Value.PlayerName == playerName && kvp.Key != _hostId) {
+                    targetPeerId = kvp.Key;
+                    break;
+                }
+            }
+
+            if (targetPeerId != -1) {
+                _endpoint.Disconnect(targetPeerId, "Bạn đã bị chủ phòng mời ra ngoài");
+                RemovePeerFromRoom(targetPeerId);
+            }
         }
 
         public void Update(float dt) {
@@ -78,36 +95,59 @@ namespace GunGunAZ.GameCore {
                 _matchController.Update(dt);
                 _tick++;
 
-                List<PlayerSnapshot> playerSnapshots = _matchController.GetAllPlayerSnapshots();
+                List<PlayerSnapshot> playerSnapshots = _matchController?.GetAllPlayerSnapshots();
                 if (playerSnapshots != null && playerSnapshots.Count > 0) {
                     _endpoint.SendToAll(new S2CSnapshotPacket() { Tick = _tick, PlayerSnaps = playerSnapshots.ToArray() }, LiteNetLib.DeliveryMethod.Unreliable);
                 }
             }
         }
 
-        #region Client Packet Handler
-        private void HandleClientDisconnected(int peerId, string reason) {
-            if (!_connectionMappings.ContainsKey(peerId)) {
+        private bool AllPlayersInLobby() {
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] != null && !_playerInLobby[i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void RemovePeerFromRoom(int peerId) {
+            if (!_connectionMappings.TryGetValue(peerId, out PlayerInfo leftPlayer)) {
                 return;
             }
 
-            _endpoint.SendToAll(new S2CPlayerLeftPacket() { PlayerName = _connectionMappings[peerId].PlayerName });
+            _connectionMappings.Remove(peerId);
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] != null && _lobbyPlayers[i].IsSamePlayer(leftPlayer)) {
+                    _lobbyPlayers[i] = null;
+                    _playerInLobby[i] = false;
+                    break;
+                }
+            }
 
-            // Nếu game đang đếm ngược bắt đầu thì huỷ
+            _endpoint.SendToAll(new S2CPlayerLeftPacket() { PlayerName = leftPlayer.PlayerName });
+
+            if (_phase == GamePhase.PostGame && AllPlayersInLobby()) {
+                _phase = GamePhase.Lobby;
+            }
+
             if (_phase == GamePhase.Lobby && _isCountdown) {
                 _isCountdown = false;
-
                 _endpoint.SendToAll(new S2CGameCountdownAbortedPacket());
             }
-            if (_matchController != null) {
-                _matchController.RemovePlayer(_connectionMappings[peerId].PlayerName);
-            }
+
+            _matchController?.RemovePlayer(leftPlayer.PlayerName);
+        }
+
+        #region Client Packet Handler
+        private void HandleClientDisconnected(int peerId, string reason) {
+            RemovePeerFromRoom(peerId);
         }
 
         private void HandleJoinRoomPacket(int id, C2SJoinRoomPacket packet) {
             PlayerInfo player = packet.Player;
 
-            if (_phase != GamePhase.Lobby || _isCountdown) {
+            if (_phase != GamePhase.Lobby || _isCountdown || !AllPlayersInLobby()) {
                 _endpoint.Disconnect(id, "Phòng đang chơi rồi");
                 return;
             }
@@ -122,30 +162,57 @@ namespace GunGunAZ.GameCore {
 
             bool isHost = false;
             int slotId = 0;
-            for (int i = 0; i< _lobbyPlayers.Length; i++) {
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
                 if (_lobbyPlayers[i] == null) {
                     if (i == 0) {
                         isHost = true;
+                        _hostId = id;
                     }
                     _lobbyPlayers[i] = player;
+                    _playerInLobby[i] = true;
                     slotId = i;
                     break;
                 }
             }
             _connectionMappings[id] = player;
 
-            _endpoint.Send(id, new S2CJoinAcceptedPacket() { 
-                Players = _lobbyPlayers, 
-                SelectedMapId = GameManager.Instance.MapDatas.Elements[_selectedMapIndex].Id, 
+            _endpoint.Send(id, new S2CJoinAcceptedPacket() {
+                Players = _lobbyPlayers,
+                SelectedMapId = GameManager.Instance.MapDatas.Elements[_selectedMapIndex].Id,
                 HostPlayerName = _connectionMappings[_hostId].PlayerName,
                 IsHost = isHost
-
             });
+
             foreach (var i in _connectionMappings.Keys) {
                 if (_connectionMappings[i] != player) {
                     _endpoint.Send(i, new S2CPlayerJoinedPacket() { Player = player, PlayerSlotIdx = (byte)slotId });
                 }
             }
+        }
+
+        private void HandleReturnToLobby(int peerId, C2SReturnToLobbyPacket packet) {
+            // Chấp nhận cả PostGame lẫn Lobby (trường hợp Host về trước nên phase đã đổi thành Lobby)
+            if ((_phase != GamePhase.PostGame && _phase != GamePhase.Lobby)
+                || !_connectionMappings.TryGetValue(peerId, out PlayerInfo player)) {
+                return;
+            }
+
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] != null && _lobbyPlayers[i].IsSamePlayer(player)) {
+                    _playerInLobby[i] = true;
+                    break;
+                }
+            }
+
+            // Host quay lại -> chuyển sang Lobby ngay lập tức để Host đổi map
+            if (peerId == _hostId || AllPlayersInLobby()) {
+                _phase = GamePhase.Lobby;
+            }
+
+            _endpoint.SendToAll(new S2CPlayerLobbyStatusPacket() {
+                PlayerName = player.PlayerName,
+                IsInLobby = true,
+            });
         }
 
         private void HandleChangeMap(int id, C2SChangeMapPacket packet) {
@@ -156,9 +223,9 @@ namespace GunGunAZ.GameCore {
 
             _endpoint.SendToAll(new S2CMapChangedPacket() { NewMapId = maps[_selectedMapIndex].Id });
         }
-    
+
         private void HandleHostStartGame(int id, C2SStartGamePacket packet) {
-            if (_hostId != id || _phase != GamePhase.Lobby || _isCountdown || _connectionMappings.Count < 1) return;
+            if (_hostId != id || _phase != GamePhase.Lobby || _isCountdown || _connectionMappings.Count < 1 || !AllPlayersInLobby()) return;
 
             _phase = GamePhase.Lobby;
             _isCountdown = true;
@@ -175,9 +242,10 @@ namespace GunGunAZ.GameCore {
                         totalTime -= delta;
                     }
 
+                    await UniTask.SwitchToMainThread();
                     await StartGame();
-
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     Debug.Log(e);
                 }
             });
@@ -185,9 +253,7 @@ namespace GunGunAZ.GameCore {
 
         private void HandleInputPacket(int peerId, C2SInputPacket packet) {
             if (_phase != GamePhase.MainGame || _matchController == null) return;
-
-            PlayerInfo playerInfo = _connectionMappings[peerId];
-            if (playerInfo == null) return;
+            if (!_connectionMappings.TryGetValue(peerId, out PlayerInfo playerInfo)) return;
 
             for (int i = 0; i < _ingamePlayer.Count; i++) {
                 if (_ingamePlayer[i] == playerInfo) {
@@ -197,18 +263,23 @@ namespace GunGunAZ.GameCore {
         }
 
         private void HandleReadyPacket(int peerId, C2SSceneReadyPacket packet) {
-            if (_readyCounter != null) {
-                _readyCounter.MarkReady(_connectionMappings[peerId].PlayerName);
+            if (_readyCounter != null && _connectionMappings.TryGetValue(peerId, out PlayerInfo playerInfo)) {
+                _readyCounter.MarkReady(playerInfo.PlayerName);
             }
         }
         #endregion
 
         private async UniTask StartGame() {
-            foreach (PlayerInfo p in _lobbyPlayers) {
-                if (p != null) {
-                    _ingamePlayer.Add(p);
+            _isCountdown = false;
+
+            _ingamePlayer.Clear();
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] != null) {
+                    _ingamePlayer.Add(_lobbyPlayers[i]);
+                    _playerInLobby[i] = false;
                 }
             }
+
             _readyCounter = new ReadyCounter(_ingamePlayer.Select(p => p.PlayerName).ToList());
 
             MapData map = GameManager.Instance.MapDatas.Elements[_selectedMapIndex];
@@ -221,6 +292,7 @@ namespace GunGunAZ.GameCore {
             _matchController.PlayerLoadout += HandlePlayerLoadout;
             _matchController.CrateSpawned += HandleCrateSpawned;
             _matchController.CrateCollected += HandleCrateCollected;
+            _matchController.GameEnded += HandleGameEnded;
 
             _endpoint.SendToAll(new S2CGameStartedPacket() {
                 Players = _ingamePlayer.ToArray(),
@@ -228,11 +300,21 @@ namespace GunGunAZ.GameCore {
                 MapId = map.Id
             });
 
-            // Chờ tất cả client sẵn sàng hoặc timeout và có ít nhất 1 client sẵn sàng
             await _readyCounter.WaitForAllReady(TimeSpan.FromSeconds(5));
             _readyCounter = null;
 
             _phase = GamePhase.MainGame;
+        }
+
+        private void HandleGameEnded(string wonPlayer) {
+            _phase = GamePhase.PostGame;
+            _matchController = null;
+
+            for (int i = 0; i < _playerInLobby.Length; i++) {
+                _playerInLobby[i] = false;
+            }
+
+            _endpoint.SendToAll(new S2CGameEndedPacket() { WonPlayer = wonPlayer });
         }
 
         private void HandleCrateCollected(uint crateId) {
@@ -248,7 +330,7 @@ namespace GunGunAZ.GameCore {
                 _endpoint.Send(conn.Key, new S2CPlayerLoadoutPacket() {
                     PlayerName = playerName,
                     WeaponId = weaponId,
-                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0,
                 });
             }
         }
@@ -266,7 +348,7 @@ namespace GunGunAZ.GameCore {
                 _endpoint.Send(conn.Key, new S2CPlayerFiredPacket() {
                     PlayerName = playerName,
                     Projectiles = projectiles.ToArray(),
-                    RemainingBullets = playerName == conn.Value.PlayerName ? remainingBullets : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                    RemainingBullets = playerName == conn.Value.PlayerName ? remainingBullets : 0,
                 });
             }
         }
@@ -284,7 +366,7 @@ namespace GunGunAZ.GameCore {
                 _endpoint.Send(conn.Key, new S2CPlayerRespawnedPacket() {
                     PlayerName = playerName,
                     WeaponId = weaponId,
-                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0, // Người chơi chỉ biết số đạn còn lại của bản thân
+                    Ammo = playerName == conn.Value.PlayerName ? ammo : 0,
                     SpawnPos = pos,
                 });
             }

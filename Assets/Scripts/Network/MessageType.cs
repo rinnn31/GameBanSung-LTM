@@ -8,6 +8,7 @@ namespace GunGunAZ.Network {
         UpdateItems,
         SceneReady,
         Input,
+        ReturnToLobby,
         // S2S message type
         JoinAccepted,
         JoinRejected,
@@ -25,5 +26,7 @@ namespace GunGunAZ.Network {
         PlayerLoadout,
         CrateSpawned,
         CrateCollected,
+        GameEnded,
+        PlayerLobbyStatus
     }
 }

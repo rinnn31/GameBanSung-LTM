@@ -4,26 +4,40 @@ using UnityEngine;
 
 namespace GunGunAZ.UI.Game {
     public class InputHandler : MonoBehaviour {
+        public PauseUI pauseUI;
+
         private bool _controlDisabled = false;
+        private bool _escPressed = false;
         private GameClient _client;
 
         private const float INPUT_INTERVAL = 1f / 30f;
         private float _inputTimer;
 
         public void SetControlState(bool controlDisabled) {
+            if (_controlDisabled == controlDisabled) return;
             _controlDisabled = controlDisabled;
-            if (controlDisabled) {
-                // Gửi lại trạng thái không điều khiển cho server biết để tránh di chuyển do trạng thái cũ
+            if (controlDisabled && _client != null) {
                 _client.SendInput(new InputState(), true);
             }
         }
 
-        private void OnEnable() {
+        private void Start() {
             _client = GameManager.Instance.Client;
             _inputTimer = 0f;
         }
 
         private void Update() {
+            if (Input.GetKeyDown(KeyCode.Escape)) {
+                _escPressed = true;
+            }
+
+            if (_escPressed && Input.GetKeyUp(KeyCode.Escape)) {
+                _escPressed = false;
+                pauseUI.gameObject.SetActive(!pauseUI.gameObject.activeSelf);
+            }
+
+            SetControlState(pauseUI.gameObject.activeSelf);
+
             if (_controlDisabled || _client == null) {
                 return;
             }

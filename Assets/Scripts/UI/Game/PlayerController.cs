@@ -4,6 +4,7 @@ using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
 using TMPro;
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 namespace GunGunAZ.UI.Views {
     public class PlayerController : MonoBehaviour {
@@ -24,6 +25,7 @@ namespace GunGunAZ.UI.Views {
         private static readonly int IDLE_ANIMATOR = Animator.StringToHash("Idle");
 
         private bool _isRunning = false;
+        private AudioClip _fireSfx;
 
         public void Initialize(PlayerInfo playerInfo, Color nameColor) {
             txtPlayerName.text = playerInfo.PlayerName;
@@ -51,7 +53,7 @@ namespace GunGunAZ.UI.Views {
             character.Firearm.Renderer.enabled = true;
         }
 
-        public void SetGun(Sprite gunSprite, AudioClip sfx, bool tossOldGun = true) {
+        public void SetGun(Sprite gunSprite, AudioClip fireSfx, AudioClip reloadSfx, bool tossOldGun = true) {
             SpriteRenderer firearmRenderer = character.Firearm.Renderer;
 
             // Nếu đang cầm súng cũ và nhân vật đang hiện trên sân thì ném khẩu cũ đi
@@ -69,12 +71,22 @@ namespace GunGunAZ.UI.Views {
             }
 
             character.Firearm.Renderer.sprite = gunSprite;
-            character.AudioSource.clip = sfx;
+            _fireSfx = fireSfx;
+
+            // Chạy âm thanh reload khi đổi súng nếu có ném súng cũ
+            if (reloadSfx != null && tossOldGun) {
+                character.AudioSource.pitch = Mathf.Clamp(Mathf.Max(1f, reloadSfx.length / GameConfig.WeaponSwapDelay), 1f, 3f);
+                character.AudioSource.PlayOneShot(reloadSfx);
+            }
         }
 
         public void PlayFiringAnimation() {
             character.Firearm.Animator.SetTrigger(FIRE_ANIMATOR);
-            character.AudioSource.Play();
+            
+            if (_fireSfx != null) {
+                character.AudioSource.pitch = Random.Range(0.95f, 1.05f);
+                character.AudioSource.PlayOneShot(_fireSfx);
+            }
         }
 
         public void HandlePlayerState(PlayerSnapshot snapshot) {

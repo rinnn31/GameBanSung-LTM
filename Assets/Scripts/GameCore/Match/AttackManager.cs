@@ -23,9 +23,9 @@ namespace GunGunAZ.GameCore.Match {
         public event Action<ServerPlayer, List<Projectile>> OnFired;
         public event Action<ServerPlayer, WeaponData> OnWeaponChanged;
 
-        public void EquipWeapon(ServerPlayer player, WeaponData weapon, float swapDelay) {
+        public void EquipWeapon(ServerPlayer player, WeaponData weapon, float swapDelay, int? ammo = null) {
             player.CurrentWeapon = weapon;
-            player.RemainingBullets = weapon.Ammo;
+            player.RemainingBullets = ammo ?? weapon.Ammo;
             player.FireCooldown = 0f;
             player.WeaponSwapTimer = swapDelay;
             OnWeaponChanged?.Invoke(player, weapon);
@@ -77,12 +77,12 @@ namespace GunGunAZ.GameCore.Match {
             }
         }
 
-        private void StepPlayer(ServerPlayer player, float dt) {
+        public void StepPlayer(ServerPlayer player, float dt) {
             InputState state = player.InputState;
             WeaponData currentWeapon = player.CurrentWeapon;
             player.FireCooldown = Mathf.Max(0f, player.FireCooldown - dt);
             player.WeaponSwapTimer = Mathf.Max(0f, player.WeaponSwapTimer - dt);
-
+            
             if (state.FireKeyPressed) {
                 player.Aiming = true;
                 player.AimingTimer = 2f;
@@ -97,6 +97,8 @@ namespace GunGunAZ.GameCore.Match {
                 List<Projectile> playerProjectiles = new List<Projectile>();
 
                 float face = player.FacingRight ? 1f : -1f;
+                
+
                 Vector2 origin = player.Position + new Vector2(
                     face * (GameConfig.Grip.x + currentWeapon.MuzzleOffset.x),
                     GameConfig.Grip.y + currentWeapon.MuzzleOffset.y);
@@ -123,19 +125,27 @@ namespace GunGunAZ.GameCore.Match {
                 }
 
                 player.FireCooldown = currentWeapon.FireCooldown;
-                player.KnockVelX -= face * currentWeapon.Recoil;
-                OnFired?.Invoke(player, playerProjectiles);
 
-                if (currentWeapon.Ammo >= 0) {
+                player.KnockControlLockTimer = 0.12f;
+
+                bool shouldSwapWeapon = false;
+                if (player.RemainingBullets > 0) {
                     player.RemainingBullets--;
-                    if (player.RemainingBullets <= 0) {
-                        EquipWeapon(player, GetStarterOrDefaultWeapon(), GameConfig.WeaponSwapDelay);
+
+                    if (player.RemainingBullets == 0) {
+                        shouldSwapWeapon = true;
                     }
                 }
+
+                OnFired?.Invoke(player, playerProjectiles);
+                if (shouldSwapWeapon) {
+                    EquipWeapon(player, GetStarterOrDefaultWeapon(), GameConfig.WeaponSwapDelay, -1);
+                }
+
             }
         }
 
-        public void Step(float dt, List<ServerPlayer> players) {
+        public void StepProjectiles(float dt, IReadOnlyCollection<ServerPlayer> players) {
             StepHitStreaks(dt);
             _removeIds.Clear();
 
@@ -173,6 +183,7 @@ namespace GunGunAZ.GameCore.Match {
                         hitPlayer.IsGrounded = false;
                     }
 
+                    hitPlayer.IsHitKnockback = true;
                     hitPlayer.LastDamagedSource = projectile.Source;
 
                     // Tính hit count và truyền vào OnHit
@@ -187,10 +198,6 @@ namespace GunGunAZ.GameCore.Match {
 
             foreach (uint id in _removeIds) {
                 _projectiles.Remove(id);
-            }
-
-            foreach (var player in players) {
-                StepPlayer(player, dt);
             }
         }
 

@@ -20,12 +20,12 @@ namespace GunGunAZ.UI.Game {
         public ParallaxBackgroundView parallaxBackground;
         public CrateViewManager crateViewManager;
         public DroppedWeaponVFX droppedWeaponVFX;
+        public EndgameUI endgameUI;
 
         private Dictionary<string, PlayerController> _playerControllers = new Dictionary<string, PlayerController>();
-        private Dictionary<string, Color> _playerColors = new Dictionary<string, Color>();
         private GameClient _client;
 
-        private void OnEnable() {
+        private void Start() {
             _client = GameManager.Instance.Client;
             _client.GotSnapshot += HandlePlayerSnapshots;
             _client.PlayerRespawned += HandlePlayerRespawned;
@@ -36,6 +36,7 @@ namespace GunGunAZ.UI.Game {
             _client.PlayerLoadout += HanldePlayerLoadout;
             _client.CrateSpawned += HandleCrateSpawned; ;
             _client.CrateCollected += HandleCrateCollected;
+            _client.GameEnded += HandleGameEnded;
 
             MapData map = GameManager.Instance.MapDatas.Get(_client.SelectedMapId);
             backgroundRenderer.sprite = map.Background;
@@ -51,7 +52,7 @@ namespace GunGunAZ.UI.Game {
                 GameObject playerObject = Instantiate(playerPrefab);
                 PlayerController controller = playerObject.GetComponent<PlayerController>();
                 controller.Initialize(player, GameConfig.PlayerColors[i]);
-                controller.SetGun(weapon.Sprite, weapon.SFX, false);
+                controller.SetGun(weapon.Sprite, weapon.FireSfx, weapon.ReloadSfx, false);
                 controller.OnGunDiscarded += (sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder) => {
                     droppedWeaponVFX.TossGun(sprite, pos, rot, scale, facingRight, sortingLayerID, sortingOrder);
                 };
@@ -61,14 +62,12 @@ namespace GunGunAZ.UI.Game {
 
                 Sprite avatar = controller.character.Body.sprite;
                 playerPlateManager.Add(playerName, avatar, playerColor, weapon.Name, _client.StarterInfo.Lives, weapon.Ammo);
-
-                _playerColors.Add(playerName, playerColor);
             }
 
             PlayerController localController = _playerControllers[_client.ClientPlayer.PlayerName];
 
             if (followCamera != null) {
-                followCamera.Initialize(localController, terrainRenderer);
+                followCamera.Initialize(localController, _playerControllers.Values, terrainRenderer);
             }
             if (parallaxBackground != null) {
                 parallaxBackground.Initialize();
@@ -78,6 +77,24 @@ namespace GunGunAZ.UI.Game {
 
             camera.transform.localPosition = new Vector3(0f, 0f, -10f);
             _client.SendReady();
+        }
+
+        private void OnDestroy() {
+            _client.GotSnapshot -= HandlePlayerSnapshots;
+            _client.PlayerRespawned -= HandlePlayerRespawned;
+            _client.PlayerDied -= HandlePlayerDied;
+            _client.PlayerFired -= HandlePlayerFired;
+            _client.PlayerHit -= HandlePlayerHit;
+            _client.PlayerLeft -= HandlePlayerLeft;
+            _client.PlayerLoadout -= HanldePlayerLoadout;
+            _client.CrateSpawned -= HandleCrateSpawned; ;
+            _client.CrateCollected -= HandleCrateCollected;
+            _client.GameEnded -= HandleGameEnded;
+        }
+
+        private void HandleGameEnded(string wonPlayer) {
+            endgameUI.gameObject.SetActive(true);
+            endgameUI.Show(wonPlayer, string.IsNullOrEmpty(wonPlayer) ? Color.white : _playerControllers[wonPlayer].PlayerColor);
         }
 
         private void HandleCrateCollected(uint crateId) {
@@ -90,7 +107,10 @@ namespace GunGunAZ.UI.Game {
 
         private void HanldePlayerLoadout(string playerName, string weaponId, int ammo) {
             WeaponData weapon = GameManager.Instance.WeaponDatas.Get(weaponId);
-            _playerControllers[playerName].SetGun(weapon.Sprite, weapon.SFX, true);
+            _playerControllers[playerName].SetGun(weapon.Sprite, weapon.FireSfx, weapon.ReloadSfx, true);
+
+            playerPlateManager.SetWeaponName(playerName, weapon.Name);
+            playerPlateManager.SetAmmo(playerName, ammo);
         }
 
         private void HandlePlayerLeft(string playerName) {
@@ -122,15 +142,24 @@ namespace GunGunAZ.UI.Game {
             controller.gameObject.SetActive(false);
             playerPlateManager.SetLives(playerName, remainingLiveCount);
 
-            messageBoxManager.AddPlayerDiedMessage(playerName, _playerColors[playerName], damagedSource, _playerColors.GetValueOrDefault(damagedSource, Color.white));
+            messageBoxManager.AddPlayerDiedMessage(
+                playerName,
+                _playerControllers[playerName].PlayerColor,
+                damagedSource,
+                string.IsNullOrEmpty(damagedSource) ? Color.white : _playerControllers[damagedSource].PlayerColor
+            );
         }
 
         private void HandlePlayerRespawned(string playerName, string weaponId, int ammo, Vector2 pos) {
             PlayerController controller = _playerControllers[playerName];
+            WeaponData weapon = GameManager.Instance.WeaponDatas.Get(weaponId);
 
             controller.gameObject.SetActive(true);
             controller.transform.localPosition = new Vector3(pos.x, pos.y, 0f);
-            controller.SetGun(GameManager.Instance.WeaponDatas.Get(weaponId).Sprite, GameManager.Instance.WeaponDatas.Get(weaponId).SFX, false);
+            controller.SetGun(weapon.Sprite, weapon.FireSfx, weapon.ReloadSfx, false);
+
+            playerPlateManager.SetWeaponName(playerName, weapon.Name);
+            playerPlateManager.SetAmmo(playerName, ammo);
         }
 
         private void HandlePlayerSnapshots(PlayerSnapshot[] snapshots) {

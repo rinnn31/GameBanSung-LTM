@@ -15,23 +15,23 @@ namespace GunGunAZ.GameCore {
 
         public static readonly Vector2 Grip = new Vector2(0.17f, 0.13f);
 
-        public static readonly float WalkMoveSpeed = 1.4f;
+        public static readonly float WalkMoveSpeed = 2.0f;
 
-        public static readonly float AirMoveSpeed = 1.2f;
+        public static readonly float AirMoveSpeed = 2.4f;
 
-        public static readonly float AirAccel = 4.5f;
+        public static readonly float AirAccel = 7.5f;
 
-        public static readonly float AirDrag = 1.5f;
+        public static readonly float AirDrag = 1.2f;
 
         public static readonly float CounterKnockBrake = 2.5f;
 
         public static readonly int MaxJump = 2;
 
-        public static readonly float JumpVelocity = 4f;
+        public static readonly float JumpVelocity = 3.55f;
 
         public static readonly float KnockDecay = 0.5f;
 
-        public static readonly float Gravity = 10f;
+        public static readonly float Gravity = 11f;
 
         public static readonly float PixelsPerUnit = 100;
 
@@ -52,5 +52,7 @@ namespace GunGunAZ.GameCore {
         public static readonly Vector2 CrateSize = new Vector2(0.4f, 0.4f);
 
         public static readonly float CrateFallSpeed = 7f;
+
+        public static readonly float MapSizeMultiplier = 2.5f;
     }
 }

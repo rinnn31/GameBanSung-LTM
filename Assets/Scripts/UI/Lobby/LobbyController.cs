@@ -30,12 +30,12 @@ namespace GunGunAZ.UI.Lobby {
         private void Start() {
             _client = GameManager.Instance.Client;
 
-            _client.PlayerJoined += (slotId, player) => LoadPlayer(slotId, player, false, false);
+            _client.PlayerJoined += HandlePlayerJoined;
             _client.MapChanged += LoadMap;
             _client.PlayerLeft += HandlePlayerLeft;
             _client.GameStarting += HandleGameStarting;
             _client.GameCountdownAborted += HandleGameCountdownAborted;
-            _client.GameStarted += () => SceneManager.LoadScene("MainGameScene");
+            _client.GameStarted += HandleGameStarted;
 
             btnNextMap.onClick.AddListener(() => _client.SendChangeMap(1));
             btnPrevMap.onClick.AddListener(() => _client.SendChangeMap(-1));
@@ -45,6 +45,23 @@ namespace GunGunAZ.UI.Lobby {
                 _client.Close();
                 SceneManager.LoadScene("MenuScene");
             });
+        }
+
+        private void OnDestroy() {
+            _client.PlayerJoined -= HandlePlayerJoined;
+            _client.MapChanged -= LoadMap;
+            _client.PlayerLeft -= HandlePlayerLeft;
+            _client.GameStarting -= HandleGameStarting;
+            _client.PlayerLeft -= HandlePlayerLeft;
+            _client.GameStarted -= HandleGameStarted;
+        }
+
+        private void HandlePlayerJoined(int playerIdx, PlayerInfo playerInfo) {
+            LoadPlayer(playerIdx, playerInfo, false, false);
+        }
+
+        private void HandleGameStarted() {
+            SceneManager.LoadScene("MainGameScene");
         }
 
         private void HandleGameCountdownAborted() {

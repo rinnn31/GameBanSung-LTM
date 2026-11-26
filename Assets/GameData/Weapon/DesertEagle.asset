@@ -16,7 +16,7 @@ MonoBehaviour:
   Name: DesertEagle
   Sprite: {fileID: -7536521510450147445, guid: a461cc72a643c9544abe8f60434abe2c, type: 3}
   MuzzleOffset: {x: 0.2, y: 0.1}
-  Recoil: 0.07
+  Recoil: 0.3
   FireCooldown: 0.2
   IsHeavy: 0
   BulletSpeed: 8
@@ -26,4 +26,5 @@ MonoBehaviour:
   SpreadAngle: 0
   StarterWeapon: 1
   MaxDistance: -1
-  SFX: {fileID: 8300000, guid: c6718feabfee5ff4cad8341e395d2a60, type: 3}
+  FireSfx: {fileID: 8300000, guid: c6718feabfee5ff4cad8341e395d2a60, type: 3}
+  ReloadSfx: {fileID: 8300000, guid: b800ac1071c16d348a471723c1434628, type: 3}
