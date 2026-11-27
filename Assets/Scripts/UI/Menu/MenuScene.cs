@@ -11,7 +11,7 @@ namespace GunGunAZ.UI.Menu {
         public Button btnJoinRoom;
         public Button btnCustomize;
         public Button btnQuit;
-        public StateReportWidget stateReportWidget;
+        public MessageBox stateReportWidget;
         public JoinRoomWidget joinRoomWidget;
 
         private void Start() {
@@ -42,40 +42,59 @@ namespace GunGunAZ.UI.Menu {
             }
 
             gameObject.SetActive(false);
-            stateReportWidget.SetStatus("Đang tạo phòng...", StateType.Cancellable, () => { gameObject.SetActive(true); });
+            stateReportWidget.SetStatus("Đang tạo phòng...", () => { gameObject.SetActive(true); });
             if (server.Start() && server.GetServerPort() > 0 ) {
                 Debug.Log("Tạo phòng thành công: " + server.GetServerPort());
                 JoinRoom("127.0.0.1", server.GetServerPort());
             } else {
-                stateReportWidget.SetStatus("Lỗi tạo phòng", StateType.Result);
+                stateReportWidget.SetStatus("Lỗi tạo phòng", () => { gameObject.SetActive(true); });
             }
         }
 
         private void JoinRoom(string host, int port) {
             GameClient client = GameManager.Instance.Client;
-            if (client == null) { return; }
+            if (client == null) {
+                return;
+            }
 
             gameObject.SetActive(false);
             joinRoomWidget.gameObject.SetActive(false);
 
-            stateReportWidget.SetStatus("Đang kết nối đến phòng...", StateType.Uncancellable);
+            //stateReportWidget.SetStatus(
+            //    "Đang kết nối đến phòng...",
+            //    StateType.Uncancellable
+            //);
 
             Action tempConnectedHandler = () => {
-                stateReportWidget.SetStatus("Kết nối thành công, đang vào phòng...", StateType.Uncancellable);
+                //stateReportWidget.SetStatus(
+                //    "Kết nối thành công, đang vào phòng...",
+                //    StateType.Uncancellable
+                //);
             };
-            Action<string> tempDisconnectedHandler = (reason) => {
-                stateReportWidget.SetStatus("Lỗi kết nối: " + reason, StateType.Result, () => {
-                    client.Close();
-                    gameObject.SetActive(true);
-                });
+
+            Action<string> tempDisconnectedHandler = null;
+            tempDisconnectedHandler = reason => {
+                client.Connected -= tempConnectedHandler;
+                client.Disconnected -= tempDisconnectedHandler;
+                client.JoinAccepted -= tempJoinAccepted;
+
+                client.Close();
+
+                stateReportWidget.SetStatus(
+                    "Lỗi kết nối: " + reason,
+                    () => {
+                        gameObject.SetActive(true);
+                    }
+                );
             };
+
             void tempJoinAccepted() {
                 client.Connected -= tempConnectedHandler;
                 client.Disconnected -= tempDisconnectedHandler;
                 client.JoinAccepted -= tempJoinAccepted;
 
                 SceneManager.LoadScene("LobbyScene");
-            };
+            }
 
             client.Connected += tempConnectedHandler;
             client.Disconnected += tempDisconnectedHandler;
