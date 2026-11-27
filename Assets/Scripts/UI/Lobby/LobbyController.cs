@@ -22,12 +22,10 @@ namespace GunGunAZ.UI.Lobby {
         public TMP_Text txtMapName;
         public Image imgMap;
 
-        public TMP_Text txtCountdown;
-
         private volatile bool _countdown = false;
         private GameClient _client;
 
-        private void Start() {
+        private void Awake() {
             _client = GameManager.Instance.Client;
 
             _client.PlayerJoined += HandlePlayerJoined;
@@ -36,6 +34,7 @@ namespace GunGunAZ.UI.Lobby {
             _client.GameStarting += HandleGameStarting;
             _client.GameCountdownAborted += HandleGameCountdownAborted;
             _client.GameStarted += HandleGameStarted;
+            _client.Disconnected += HandleDisconnected;
 
             btnNextMap.onClick.AddListener(() => _client.SendChangeMap(1));
             btnPrevMap.onClick.AddListener(() => _client.SendChangeMap(-1));
@@ -45,6 +44,20 @@ namespace GunGunAZ.UI.Lobby {
                 _client.LeaveToMenu();
                 SceneManager.LoadScene("MenuScene");
             });
+
+            players.ForEach(p => {
+                p.GetComponentInChildren<Button>(true).onClick.AddListener(() => {
+                    string playerName = p.GetComponentInChildren<TMP_Text>().text;
+                    if (playerName.StartsWith("[H]")) {
+                        playerName = playerName.Substring(3);
+                    }
+                    _client.KickPlayer(playerName);
+                });
+            });
+        }
+
+        private void HandleDisconnected(string obj) {
+            SceneManager.LoadScene("MenuScene");
         }
 
         private void OnDestroy() {
@@ -54,10 +67,22 @@ namespace GunGunAZ.UI.Lobby {
             _client.GameStarting -= HandleGameStarting;
             _client.PlayerLeft -= HandlePlayerLeft;
             _client.GameStarted -= HandleGameStarted;
+            _client.Disconnected -= HandleDisconnected;
         }
 
         private void HandlePlayerJoined(int playerIdx, PlayerInfo playerInfo) {
             LoadPlayer(playerIdx, playerInfo, false, false);
+        }
+
+        private void ToggleState(bool enable) {
+            btnStart.interactable = false;
+            btnQuit.interactable = false;
+            btnNextMap.interactable = false;
+            btnPrevMap.interactable = false;
+
+            players.ForEach(p => {
+                p.GetComponentInChildren<Button>(true).gameObject.SetActive(enable);
+            });
         }
 
         private void HandleGameStarted() {
@@ -66,14 +91,17 @@ namespace GunGunAZ.UI.Lobby {
 
         private void HandleGameCountdownAborted() {
             _countdown = false;
-            btnStart.transform.parent.gameObject.SetActive(true);
-            txtCountdown.gameObject.SetActive(false);
+            btnStart.GetComponentInChildren<TMP_Text>().text = "Bắt đầu";
+
+            ToggleState(true);
         }
 
         private void HandleGameStarting(int obj) {
-            btnStart.transform.parent.gameObject.SetActive(false);
-            txtCountdown.gameObject.SetActive(true);
+            ToggleState(false);
+
             _countdown = true;
+
+            TMP_Text btnText = btnStart.GetComponentInChildren<TMP_Text>();
 
             UniTask.RunOnThreadPool(async () => {
                 int time = obj;
@@ -81,7 +109,7 @@ namespace GunGunAZ.UI.Lobby {
                     if (!_countdown) return;
 
                     await UniTask.SwitchToMainThread();
-                    txtCountdown.text = $"Game bắt đầu sau\n{time}s";
+                    btnText.text = $"Bắt đầu sau {time}s";
                     await UniTask.SwitchToThreadPool();
 
                     await UniTask.Delay(1000);
@@ -89,8 +117,7 @@ namespace GunGunAZ.UI.Lobby {
                 }
 
                 await UniTask.SwitchToMainThread();
-                txtCountdown.text = $"Game bắt đầu sau\n0s";
-                await UniTask.SwitchToThreadPool();
+                btnText.text = $"Bắt đầu sau 0s";
             });
         }
 
@@ -99,7 +126,7 @@ namespace GunGunAZ.UI.Lobby {
 
             if (client.IsHost) {
                 txtPort.gameObject.SetActive(true);
-                txtPort.text = $"PORT: {GameManager.Instance.Server.GetServerPort()}";
+                txtPort.text = $"- ID: {GameManager.Instance.Server.GetServerPort()}";
             } else {
                 txtPort.gameObject.SetActive(false);
             }
@@ -120,10 +147,6 @@ namespace GunGunAZ.UI.Lobby {
                 btnPrevMap.gameObject.SetActive(false);
 
                 btnStart.gameObject.SetActive(false);
-
-                var pos = btnQuit.transform.localPosition;
-                pos.x = 0;
-                btnQuit.transform.localPosition = pos;
             }
 
             LoadMap(client.SelectedMapId);
@@ -144,8 +167,8 @@ namespace GunGunAZ.UI.Lobby {
         private void LoadPlayer(int playerIdx, PlayerInfo player, bool isClientPlayer, bool isHost) {
             players[playerIdx].SetActive(true);
 
-            players[playerIdx].GetComponentInChildren<TMP_Text>().text = player.PlayerName + (isHost ? " [H]" : "");
-            players[playerIdx].GetComponentInChildren<TMP_Text>().color = isClientPlayer ? new Color(34.0f / 255, 139.0f / 255, 34.0f / 255) : Color.red;
+            players[playerIdx].GetComponentInChildren<TMP_Text>().text = (isHost ? "[H]" : "") + player.PlayerName;
+            players[playerIdx].GetComponentInChildren<TMP_Text>().color = isClientPlayer ? new Color(34.0f / 255, 139.0f / 255, 34.0f / 255) : Color.black;
 
             CharacterBuilder characterBuilder = players[playerIdx].GetComponentInChildren<CharacterBuilder>();
 
@@ -159,6 +182,9 @@ namespace GunGunAZ.UI.Lobby {
             characterBuilder.Armor = $"{armorStyle.Item1}/{armorStyle.Item2}:{armorStyle.Item3}:{armorStyle.Item4}";
 
             characterBuilder.Rebuild();
+
+            Button btnKick = players[playerIdx].GetComponentInChildren<Button>(true);
+            btnKick?.gameObject.SetActive(_client.IsHost && playerIdx != 0);
         }
 
         private void HandlePlayerLeft(string playerName) {

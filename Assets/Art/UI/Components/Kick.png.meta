@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 34c00278135bdcb439b3f47b561dc39b
+guid: 67a282cc295385f499a05bf6bc466c58
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8830745461517644737
-    second: LeftButton_0
+      213: 4875550202295362856
+    second: Kick_0
+  - first:
+      213: 7382034801322492081
+    second: Kick_1
+  - first:
+      213: 3640076384215072705
+    second: Kick_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -141,13 +147,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LeftButton_0
+      name: Kick_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 52
-        height: 52
+        x: 9
+        y: 36
+        width: 76
+        height: 49
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +162,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1c3f6afb53c1d8a70800000000000000
-      internalID: 8830745461517644737
+      spriteID: 8252664c31f69a340800000000000000
+      internalID: 4875550202295362856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kick_1
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 73
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b006644a81427660800000000000000
+      internalID: 7382034801322492081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kick_2
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 3
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf7d6c7f26248230800000000000000
+      internalID: 3640076384215072705
       vertices: []
       indices: 
       edges: []
@@ -176,7 +226,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LeftButton_0: 8830745461517644737
+      Kick_0: 4875550202295362856
+      Kick_1: 7382034801322492081
+      Kick_2: 3640076384215072705
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

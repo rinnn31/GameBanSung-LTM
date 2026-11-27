@@ -19,6 +19,7 @@ namespace GunGunAZ.GameCore {
         public bool IsHost { get; private set; }
         public string HostPlayerName { get; private set; }
         public PlayerInfo ClientPlayer { get; private set; }
+        public string LastDisconnectedReason { get; private set; }
 
         public bool AllPlayersInLobby {
             get {
@@ -70,9 +71,16 @@ namespace GunGunAZ.GameCore {
             _endpoint.PeerConnected += (id) => {
                 Connected?.Invoke();
                 _endpoint.Send(id, new C2SJoinRoomPacket() { Player = player });
+                LastDisconnectedReason = null;
             };
             _endpoint.PeerDisconnected += (id, reason) => {
+                NetEndpoint disconnectedEndpoint = _endpoint;
+                _endpoint = null;
+
+                disconnectedEndpoint?.Close();
+
                 CleanupState();
+                LastDisconnectedReason = reason;
                 Disconnected?.Invoke(reason);
             };
 
@@ -266,6 +274,11 @@ namespace GunGunAZ.GameCore {
             Close();
         }
 
+        public void KickPlayer(string playerName) {
+            if (IsHost && HostPlayerName != playerName) {
+                _endpoint.SendToAll(new C2SKickPlayerPacket() { PlayerName = playerName });
+            }
+        }
         #endregion
     }
 }

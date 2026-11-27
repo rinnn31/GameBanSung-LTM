@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static Unity.U2D.Physics.PhysicsLayers;
 
 namespace GunGunAZ.GameCore {
     public class GameServer {
@@ -47,6 +48,7 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SInputPacket>(HandleInputPacket);
             _endpoint.Subscribe<C2SSceneReadyPacket>(HandleReadyPacket);
             _endpoint.Subscribe<C2SReturnToLobbyPacket>(HandleReturnToLobby);
+            _endpoint.Subscribe<C2SKickPlayerPacket>(HandleKickPlayerPacket);
 
             ResetGameState();
 
@@ -76,23 +78,6 @@ namespace GunGunAZ.GameCore {
 
         public int GetServerPort() {
             return _endpoint != null ? _endpoint.Transport.GetLocalPort() : -1;
-        }
-
-        public void KickPlayer(string playerName) {
-            if (!IsRunning() || string.IsNullOrEmpty(playerName)) return;
-
-            int targetPeerId = -1;
-            foreach (var kvp in _connectionMappings) {
-                if (kvp.Value.PlayerName == playerName && kvp.Key != _hostId) {
-                    targetPeerId = kvp.Key;
-                    break;
-                }
-            }
-
-            if (targetPeerId != -1) {
-                _endpoint.Disconnect(targetPeerId, "Bạn đã bị chủ phòng mời ra ngoài");
-                RemovePeerFromRoom(targetPeerId);
-            }
         }
 
         public void Update(float dt) {
@@ -229,6 +214,25 @@ namespace GunGunAZ.GameCore {
             _selectedMapIndex = (_selectedMapIndex + packet.Delta + maps.Count) % maps.Count;
 
             _endpoint.SendToAll(new S2CMapChangedPacket() { NewMapId = maps[_selectedMapIndex].Id });
+        }
+
+        private void HandleKickPlayerPacket(int id, C2SKickPlayerPacket packet) {
+            if (id != _hostId || !_connectionMappings.ContainsKey(id) || _phase != GamePhase.Lobby || _isCountdown) return;
+
+            if (!IsRunning() || string.IsNullOrEmpty(packet.PlayerName) || packet.PlayerName == _connectionMappings[_hostId].PlayerName) return;
+
+            int targetPeerId = -1;
+            foreach (var kvp in _connectionMappings) {
+                if (kvp.Value.PlayerName == packet.PlayerName && kvp.Key != _hostId) {
+                    targetPeerId = kvp.Key;
+                    break;
+                }
+            }
+
+            if (targetPeerId != -1) {
+                _endpoint.Disconnect(targetPeerId, "Bạn đã bị chủ phòng mời ra ngoài");
+                RemovePeerFromRoom(targetPeerId);
+            }
         }
 
         private void HandleHostStartGame(int id, C2SStartGamePacket packet) {

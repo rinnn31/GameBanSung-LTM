@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace GunGunAZ.UI.Customize {
     public class StyleEditorWidget : MonoBehaviour {
-        public Button btnPrev;
-        public Button btnNext;
         public Button btnFixedColor;
         public TMP_InputField inputItem;
         public HSVAdjustWidget hsvAdjustWidget;
@@ -36,12 +35,15 @@ namespace GunGunAZ.UI.Customize {
         }
 
         private void Awake() {
-            btnPrev.onClick.AddListener(() => {
-                ChangeIndex(-1);
-            });
-            btnNext.onClick.AddListener(() => {
-                ChangeIndex(1);
-            });
+            
+            EventTrigger eventTrigger = inputItem.gameObject.AddComponent<EventTrigger>();
+
+            EventTrigger.Entry clickEntry = new EventTrigger.Entry() {
+                eventID = EventTriggerType.PointerClick
+            };
+            clickEntry.callback.AddListener((d) => ChangeIndex(1));
+            eventTrigger.triggers.Add(clickEntry);
+
             btnFixedColor.onClick.AddListener(() => {
                 Vector3 pos = btnFixedColor.gameObject.transform.position;
                 hsvAdjustWidget.Show(target, _h, _s, _v, pos.x, pos.y - 100);
