@@ -16,6 +16,7 @@ namespace GunGunAZ.UI.Lobby {
 
         public Button btnQuit;
         public Button btnStart;
+        public Button btnAddBot;
 
         public Button btnPrevMap;
         public Button btnNextMap;
@@ -43,6 +44,10 @@ namespace GunGunAZ.UI.Lobby {
             btnQuit.onClick.AddListener(() => {
                 _client.LeaveToMenu();
                 SceneManager.LoadScene("MenuScene");
+            });
+
+            btnAddBot.onClick.AddListener(() => {
+                _client.AddBot();
             });
 
             players.ForEach(p => {
@@ -185,6 +190,19 @@ namespace GunGunAZ.UI.Lobby {
 
             Button btnKick = players[playerIdx].GetComponentInChildren<Button>(true);
             btnKick?.gameObject.SetActive(_client.IsHost && playerIdx != 0);
+
+            // Nếu là host thì hiện nút thêm bot ở slot trống
+            btnAddBot.gameObject.SetActive(false);
+            if (_client.IsHost) {
+                for (int i = 0; i < _client.LobbyPlayers.Length; i++) {
+                    if (_client.LobbyPlayers[i] == null) {
+                        btnAddBot.gameObject.SetActive(true);
+                        btnAddBot.transform.SetParent(players[i].transform.parent);
+                        btnAddBot.transform.localPosition = Vector3.zero;
+                        return;
+                    }
+                }
+            }
         }
 
         private void HandlePlayerLeft(string playerName) {

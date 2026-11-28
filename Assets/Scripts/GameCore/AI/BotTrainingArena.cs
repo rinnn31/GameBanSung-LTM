@@ -5,12 +5,12 @@ using GunGunAZ.GameCore.Match;
 
 namespace GunGunAZ.GameCore.AI {
     public class BotTrainingArena : MonoBehaviour {
-        [SerializeField] private List<BotAgent> bots;
-        [SerializeField] private bool randomizeMap = true;
-        [SerializeField] private int fixedMapIndex = 0;
-        [SerializeField] private int livesPerBot = 5;
-        [SerializeField] private float maxEpisodeSeconds = 60f;
-        [SerializeField] private bool drawGizmos = false;
+        public List<BotAgent> bots;
+        public bool randomizeMap = true;
+        public int fixedMapIndex = 0;
+        public int livesPerBot = 5;
+        public float maxEpisodeSeconds = 60f;
+        public bool drawGizmos = false;
 
         private MatchController _match;
         private float _episodeTimer;

@@ -1,4 +1,5 @@
-﻿using GunGunAZ.GameCore.Data;
+﻿using GunGunAZ.GameCore.AI;
+using GunGunAZ.GameCore.Data;
 using UnityEngine;
 
 namespace GunGunAZ.GameCore {
@@ -10,6 +11,7 @@ namespace GunGunAZ.GameCore {
 
         public MapList MapDatas;
         public WeaponList WeaponDatas;
+        public RuntimeBotManager botManager;
 
         private void Awake() {
             if (Instance != null && Instance != this) {
@@ -18,6 +20,8 @@ namespace GunGunAZ.GameCore {
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            botManager.BindServer(Server);
         }
 
         private void OnDestroy() {

@@ -13,7 +13,6 @@ namespace GunGunAZ.UI.Menu {
             gameObject.SetActive(true);
 
             btnAction.gameObject.SetActive(true);
-            btnAction.GetComponentInChildren<TMP_Text>().text = "OK";
 
             btnAction.onClick.RemoveAllListeners();
             btnAction.onClick.AddListener(() => {

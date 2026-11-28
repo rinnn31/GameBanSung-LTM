@@ -279,6 +279,12 @@ namespace GunGunAZ.GameCore {
                 _endpoint.SendToAll(new C2SKickPlayerPacket() { PlayerName = playerName });
             }
         }
+
+        public void AddBot() {
+            if (IsHost) {
+                _endpoint.SendToAll(new C2SAddBotPacket());
+            }
+        }
         #endregion
     }
 }

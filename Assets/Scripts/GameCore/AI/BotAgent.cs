@@ -49,6 +49,8 @@ namespace GunGunAZ.GameCore.AI {
 
         private readonly Dictionary<string, float> _rewardParts = new Dictionary<string, float>();
 
+        public bool isTraining = false;
+
         public string BotName => _botName;
 
         public void SetLivesInfo(int maxLives, Func<string, int> livesLeftProvider) {
@@ -66,25 +68,31 @@ namespace GunGunAZ.GameCore.AI {
 
             if (_match != null) {
                 _match.PlayerRespawned += OnPlayerRespawned;
-                _match.PlayerHitDetailed += OnPlayerHitDetailed;
-                _match.PlayerDied += OnPlayerDied;
-                _match.CrateCollected += OnCrateCollected;
-                _match.MineHit += OnMineHit;
+                if (isTraining) {
+                    _match.PlayerHitDetailed += OnPlayerHitDetailed;
+                    _match.PlayerDied += OnPlayerDied;
+                    _match.CrateCollected += OnCrateCollected;
+                    _match.MineHit += OnMineHit;
+                }
             }
         }
 
         public void UnbindMatch() {
             if (_match != null) {
                 _match.PlayerRespawned -= OnPlayerRespawned;
-                _match.PlayerHitDetailed -= OnPlayerHitDetailed;
-                _match.PlayerDied -= OnPlayerDied;
-                _match.CrateCollected -= OnCrateCollected;
-                _match.MineHit -= OnMineHit;
+                if (isTraining) {
+                    _match.PlayerHitDetailed -= OnPlayerHitDetailed;
+                    _match.PlayerDied -= OnPlayerDied;
+                    _match.CrateCollected -= OnCrateCollected;
+                    _match.MineHit -= OnMineHit;
+                }
                 _match = null;
             }
         }
 
         private void Give(string part, float value) {
+            if (!isTraining) return;
+
             AddReward(value);
             _rewardParts.TryGetValue(part, out float sum);
             _rewardParts[part] = sum + value;

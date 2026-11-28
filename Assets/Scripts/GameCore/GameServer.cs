@@ -26,10 +26,14 @@ namespace GunGunAZ.GameCore {
         private PlayerInfo[] _lobbyPlayers = new PlayerInfo[GameConfig.MaxPlayer];
         private bool[] _playerInLobby = new bool[GameConfig.MaxPlayer];
         private List<PlayerInfo> _ingamePlayer = new List<PlayerInfo>();
+        private readonly HashSet<string> _botNames = new HashSet<string>();
 
         private int _selectedMapIndex = 0;
         private MatchController _matchController;
         private uint _tick = 0;
+
+        public event Action<MatchController, List<string>> OnMatchBotsRequired;
+        public event Action OnMatchBotsCleared;
 
         public bool Start() {
             if (IsRunning()) {
@@ -49,6 +53,7 @@ namespace GunGunAZ.GameCore {
             _endpoint.Subscribe<C2SSceneReadyPacket>(HandleReadyPacket);
             _endpoint.Subscribe<C2SReturnToLobbyPacket>(HandleReturnToLobby);
             _endpoint.Subscribe<C2SKickPlayerPacket>(HandleKickPlayerPacket);
+            _endpoint.Subscribe<C2SAddBotPacket>(HandleAddBotPacket);
 
             ResetGameState();
 
@@ -72,6 +77,10 @@ namespace GunGunAZ.GameCore {
             }
             _ingamePlayer.Clear();
             _isCountdown = false;
+            _matchController = null;
+            _tick = 0;
+            _botNames.Clear();
+            OnMatchBotsCleared?.Invoke();
         }
 
         public bool IsRunning() => _endpoint != null && _endpoint.Transport.IsRunning;
@@ -134,6 +143,37 @@ namespace GunGunAZ.GameCore {
         #region Client Packet Handler
         private void HandleClientDisconnected(int peerId, string reason) {
             RemovePeerFromRoom(peerId);
+        }
+
+        private void HandleAddBotPacket(int id, C2SAddBotPacket packet) {
+            if (id != _hostId || !_connectionMappings.ContainsKey(id) || _phase != GamePhase.Lobby || _isCountdown) return;
+
+            int slotId = -1;
+            for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                if (_lobbyPlayers[i] == null) {
+                    slotId = i;
+                    break;
+                }
+            }
+            if (slotId == -1) return;
+
+            string botName = $"Bot_{slotId + 1}";
+            while (_lobbyPlayers.Any(p => p != null && p.PlayerName == botName)) {
+                botName += "_AI";
+            }
+
+            PlayerInfo botInfo = new PlayerInfo() {
+                PlayerName = botName
+            };
+
+            _lobbyPlayers[slotId] = botInfo;
+            _playerInLobby[slotId] = true;
+            _botNames.Add(botName);
+
+            _endpoint.SendToAll(new S2CPlayerJoinedPacket() {
+                Player = botInfo,
+                PlayerSlotIdx = (byte)slotId
+            });
         }
 
         private void HandleJoinRoomPacket(int id, C2SJoinRoomPacket packet) {
@@ -220,6 +260,19 @@ namespace GunGunAZ.GameCore {
             if (id != _hostId || !_connectionMappings.ContainsKey(id) || _phase != GamePhase.Lobby || _isCountdown) return;
 
             if (!IsRunning() || string.IsNullOrEmpty(packet.PlayerName) || packet.PlayerName == _connectionMappings[_hostId].PlayerName) return;
+
+            // Xoá bot trước nếu có, vì bot không có peerId
+            if (_botNames.Remove(packet.PlayerName)) {
+                for (int i = 0; i < _lobbyPlayers.Length; i++) {
+                    if (_lobbyPlayers[i] != null && _lobbyPlayers[i].PlayerName == packet.PlayerName) {
+                        _lobbyPlayers[i] = null;
+                        _playerInLobby[i] = false;
+                        break;
+                    }
+                }
+                _endpoint.SendToAll(new S2CPlayerLeftPacket() { PlayerName = packet.PlayerName });
+                return;
+            }
 
             int targetPeerId = -1;
             foreach (var kvp in _connectionMappings) {
@@ -313,6 +366,12 @@ namespace GunGunAZ.GameCore {
                 MapId = map.Id
             });
 
+            List<string> activeBots = _ingamePlayer
+                .Where(p => _botNames.Contains(p.PlayerName))
+                .Select(p => p.PlayerName)
+                .ToList();
+            OnMatchBotsRequired?.Invoke(_matchController, activeBots);
+
             await _readyCounter.WaitForAllReady(TimeSpan.FromSeconds(5));
             _readyCounter = null;
 
@@ -335,8 +394,10 @@ namespace GunGunAZ.GameCore {
             _phase = GamePhase.PostGame;
             _matchController = null;
 
+            // Huỷ các bot agent và giữ lại các bot trong lobby cho lần chơi tiếp theo
+            OnMatchBotsCleared?.Invoke();
             for (int i = 0; i < _playerInLobby.Length; i++) {
-                _playerInLobby[i] = false;
+                _playerInLobby[i] = _lobbyPlayers[i] != null && _botNames.Contains(_lobbyPlayers[i].PlayerName);
             }
 
             _endpoint.SendToAll(new S2CGameEndedPacket() { WonPlayer = wonPlayer });

@@ -3405,6 +3405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1413986467}
   - component: {fileID: 1413986466}
+  - component: {fileID: 1413986468}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3426,6 +3427,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.Network.NetworkManager
   MapDatas: {fileID: 11400000, guid: c6a5ece748e9f9f42ae887d7eae43a53, type: 2}
   WeaponDatas: {fileID: 11400000, guid: d9df6a580e7fb1d49a3bfb58fba59e8c, type: 2}
+  botManager: {fileID: 1413986468}
 --- !u!4 &1413986467
 Transform:
   m_ObjectHideFlags: 0
@@ -3441,6 +3443,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1413986468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413986465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fb5029eb5572344eb316e2505007d72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.RuntimeBotManager
+  runtimeBotPrefab: {fileID: 3889819889871637667, guid: 7b7da139bea2eee4d99881044ee00e77, type: 3}
 --- !u!1 &1438858679
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,8 @@ namespace GunGunAZ.Network {
         SceneReady,
         Input,
         ReturnToLobby,
+        AddBot,
+
         // S2S message type
         JoinAccepted,
         JoinRejected,
