@@ -18,10 +18,16 @@ namespace GunGunAZ.GameCore.Match {
         public event Action<Crate> CrateSpawned;
         public event Action<Mine> MineSpawned;
         public event Action<uint> MineExploded;
-
-        public event Action<uint> CrateCollected;
-
+        public event Action<uint, string> CrateCollected;
         public event Action<string> GameEnded;
+        public event Action<string, string, Vector2, float, int> PlayerHitDetailed; // nạn nhân, người bắn, vận tốc đạn, power, streak
+        public event Action<string, string, float> MineHit;                         // nạn nhân, chủ mìn, falloff
+
+        // Các field dành riêng cho Bot Agent train
+        public WalkMask Mask { get; private set; }
+        public IReadOnlyList<Crate> ActiveCrates => _crateManager.Crates;
+        public IReadOnlyList<Mine> ActiveMines => _mineManager.ActiveMines;
+        public IReadOnlyCollection<ServerProjectile> ActiveProjectiles => _attackManager.ActiveProjectiles;
 
         private MovementManager _movementManager;
         private AttackManager _attackManager;
@@ -33,15 +39,22 @@ namespace GunGunAZ.GameCore.Match {
         private float _firstOnePlayerTick = 0;
 
 
+
         public MatchController(List<string> players, MapData map) {
             Map = map;
             WalkMask mapMask = WalkMask.FromTexture(Map.WalkableMask);
+            Mask = mapMask;
 
             _movementManager = new MovementManager(mapMask, map.GroundFriction, map.GroundAccel);
 
             _attackManager = new AttackManager();
             _attackManager.OnFired += (player, projectiles) => PlayerFired?.Invoke(player.Name, projectiles, player.RemainingBullets);
-            _attackManager.OnHit += (player, projectile, hitStreak) => PlayerHit?.Invoke(player.Name, projectile.Id, hitStreak);
+            _attackManager.OnHit += (player, projectile, hitStreak) => {
+                PlayerHit?.Invoke(player.Name, projectile.Id, hitStreak);
+                if (projectile is ServerProjectile sp) {
+                    PlayerHitDetailed?.Invoke(player.Name, sp.Source, sp.Velocity, sp.Power, hitStreak);
+                }
+            };
             _attackManager.OnWeaponChanged += (player, weapon) => PlayerLoadout?.Invoke(player.Name, weapon.Id, player.RemainingBullets);
 
             _lifeManager = new LifeManager(Map.Terrain.bounds, mapMask);
@@ -63,13 +76,14 @@ namespace GunGunAZ.GameCore.Match {
 
             _crateManager = new CrateManager(mapMask, _attackManager);
             _crateManager.OnCrateCollected += (crate, player, weapon) => {
-                CrateCollected?.Invoke(crate.Id);
+                CrateCollected?.Invoke(crate.Id, player.Name);
             };
             _crateManager.OnCrateSpawned += (crate) => CrateSpawned?.Invoke(crate);
 
-            _mineManager = new MineManager(mapMask, map.Terrain.bounds);
+            _mineManager = new MineManager(mapMask);
             _mineManager.OnMineSpawned += (mine) => MineSpawned?.Invoke(mine);
             _mineManager.OnMineExploded += (mineId) => MineExploded?.Invoke(mineId);
+            _mineManager.OnMineHitPlayer += (mine, victim, falloff) => MineHit?.Invoke(victim.Name, mine.OwnerName, falloff);
 
             Players = new Dictionary<string, ServerPlayer>();
             for (int i = 0; i < players.Count; i++) {
@@ -83,6 +97,10 @@ namespace GunGunAZ.GameCore.Match {
                 });
             }
         }
+
+
+        public Vector2 PredictMineLanding(string playerName, bool facingRight)
+            => _mineManager.PredictLanding(Players[playerName], facingRight);
 
         public MatchStarterInfo GetStarterInfo() {
             WeaponData weapon = _attackManager.GetStarterOrDefaultWeapon();

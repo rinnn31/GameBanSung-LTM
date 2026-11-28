@@ -23,6 +23,8 @@ namespace GunGunAZ.GameCore.Match {
         public event Action<ServerPlayer, List<Projectile>> OnFired;
         public event Action<ServerPlayer, WeaponData> OnWeaponChanged;
 
+        public IReadOnlyCollection<ServerProjectile> ActiveProjectiles => _projectiles.Values;
+
         public void EquipWeapon(ServerPlayer player, WeaponData weapon, float swapDelay, int? ammo = null) {
             player.CurrentWeapon = weapon;
             player.RemainingBullets = ammo ?? weapon.Ammo;
@@ -185,6 +187,7 @@ namespace GunGunAZ.GameCore.Match {
 
                     hitPlayer.IsHitKnockback = true;
                     hitPlayer.LastDamagedSource = projectile.Source;
+                    hitPlayer.LastDamagedTime = Time.time;
 
                     // Tính hit count và truyền vào OnHit
                     int hitCount = RegisterHit(projectile.Source);

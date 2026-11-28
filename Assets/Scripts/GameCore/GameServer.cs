@@ -342,7 +342,7 @@ namespace GunGunAZ.GameCore {
             _endpoint.SendToAll(new S2CGameEndedPacket() { WonPlayer = wonPlayer });
         }
 
-        private void HandleCrateCollected(uint crateId) {
+        private void HandleCrateCollected(uint crateId, string collectedPlayer) {
             _endpoint.SendToAll(new S2CCrateCollectedPacket() { CrateId = crateId });
         }
 

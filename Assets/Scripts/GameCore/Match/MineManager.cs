@@ -7,28 +7,38 @@ namespace GunGunAZ.GameCore.Match {
     public class MineManager {
         public event Action<Mine> OnMineSpawned;
         public event Action<uint> OnMineExploded;
+        public event Action<Mine, ServerPlayer, float> OnMineHitPlayer;
+
+
+        public IReadOnlyList<Mine> ActiveMines => _mines;
 
         private readonly WalkMask _mask;
-        private readonly Bounds _mapBounds;
         private readonly List<Mine> _mines = new List<Mine>();
         private uint _nextMineId = 1;
 
-        public MineManager(WalkMask mask, Bounds mapBounds) {
+        public MineManager(WalkMask mask) {
             _mask = mask;
-            _mapBounds = mapBounds;
+        }
+
+        private void BuildThrow(ServerPlayer player, bool facingRight, out Vector2 startPos, out Vector2 startVel) {
+            float dir = facingRight ? 1f : -1f;
+            startPos = player.Position + new Vector2(dir * 0.2f, 0.22f);
+            startVel = new Vector2(dir * GameConfig.MineThrowSpeedX + player.MoveVelX * 0.2f,
+                                   GameConfig.MineThrowSpeedY);
+        }
+
+        public Vector2 PredictLanding(ServerPlayer player, bool facingRight) {
+            BuildThrow(player, facingRight, out Vector2 p, out Vector2 v);
+            SimulateTrajectory(p, v, out Vector2 land, out _);
+            return land;
         }
 
         public void TryThrowMine(ServerPlayer player) {
             if (!player.IsAlive || player.RemainingMines <= 0) return;
 
             player.RemainingMines--;
-            float dir = player.FacingRight ? 1f : -1f;
-
-            Vector2 startPos = player.Position + new Vector2(dir * 0.2f, 0.22f);
-            Vector2 startVel = new Vector2(
-                dir * GameConfig.MineThrowSpeedX + player.MoveVelX * 0.2f,
-                GameConfig.MineThrowSpeedY
-            );
+            
+            BuildThrow(player, player.FacingRight, out Vector2 startPos, out Vector2 startVel);
 
             SimulateTrajectory(startPos, startVel, out Vector2 landPos, out float landTime);
 
@@ -128,6 +138,7 @@ namespace GunGunAZ.GameCore.Match {
                 p.IsGrounded = false;
                 p.IsHitKnockback = true;
                 p.LastDamagedSource = mine.OwnerName;
+                p.LastDamagedTime = Time.time;
             }
 
             OnMineExploded?.Invoke(mine.Id);

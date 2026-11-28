@@ -78,5 +78,7 @@ namespace GunGunAZ.GameCore {
         public static readonly float MineMaxKnockbackX = 7.5f;
 
         public static readonly float MineMaxKnockbackY = 5.2f;
+
+        public static readonly float InvulnerabilityTime = 5f;
     }
 }

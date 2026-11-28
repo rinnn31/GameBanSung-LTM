@@ -51,6 +51,10 @@ namespace GunGunAZ.GameCore.Match {
             }
 
             if (player.IsAlive) {
+                if (Time.time - player.LastDamagedTime > GameConfig.InvulnerabilityTime) {
+                    player.LastDamagedSource = null;
+                }
+
                 if (player.Position.y < _mapBounds.min.y * 3f) {
                     player.RespawnTimerLeft = GameConfig.RespawnTime;
                     player.IsAlive = false;
