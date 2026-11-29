@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static Unity.U2D.Physics.PhysicsLayers;
+using Random = UnityEngine.Random;
 
 namespace GunGunAZ.GameCore {
     public class GameServer {
@@ -162,9 +162,7 @@ namespace GunGunAZ.GameCore {
                 botName += "_AI";
             }
 
-            PlayerInfo botInfo = new PlayerInfo() {
-                PlayerName = botName
-            };
+            PlayerInfo botInfo = CreateRandomBotInfo(botName);
 
             _lobbyPlayers[slotId] = botInfo;
             _playerInLobby[slotId] = true;
@@ -456,6 +454,30 @@ namespace GunGunAZ.GameCore {
                     SpawnPos = pos,
                 });
             }
+        }
+
+        private PlayerInfo CreateRandomBotInfo(string botName) {
+            PlayerInfo info = new PlayerInfo();
+            info.PlayerName = botName;
+
+            var pickRandomLayer = new System.Func<string, string>((layerName) => {
+                var layers = GameManager.Instance.SkinCollections.Layers.Where(layer => layer.Name == layerName).First().Textures;
+                if (layers.Count > 0) {
+                    int index = Random.Range(0, layers.Count);
+                    return layers[index].name;
+                }
+                return null;
+            });
+            info.Hair = pickRandomLayer("Hair");
+            info.HairColor = $"{Random.Range(-180, 181)}:{Random.Range(-100, 101)}:{Random.Range(-100, 101)}";
+            info.Mask = pickRandomLayer("Mask");
+            info.MaskColor = $"{Random.Range(-180, 181)}:{Random.Range(-100, 101)}:{Random.Range(-100, 101)}";
+            info.Helmet = pickRandomLayer("Helmet");
+            info.HelmetColor = $"{Random.Range(-180, 181)}:{Random.Range(-100, 101)}:{Random.Range(-100, 101)}";
+            info.Armor = pickRandomLayer("Armor");
+            info.ArmorColor = $"{Random.Range(-180, 181)}:{Random.Range(-100, 101)}:{Random.Range(-100, 101)}";
+
+            return info;
         }
     }
 }

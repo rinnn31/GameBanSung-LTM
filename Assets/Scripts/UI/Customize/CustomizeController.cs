@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace GunGunAZ.UI.Customize {
@@ -51,7 +50,7 @@ namespace GunGunAZ.UI.Customize {
             armorEditor.StyleChanged += (target, item, h, s, v) => OnStyleChanged(target, item, h, s, v);
 
             btnSave.onClick.AddListener(Save);
-            btnBack.onClick.AddListener(() => SceneManager.LoadScene("MenuScene"));
+            btnBack.onClick.AddListener(() => SceneTransitionManager.Instance.LoadScene("MenuScene"));
 
             LoadPrefs();
         }

@@ -1,5 +1,6 @@
 ﻿using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
+using GunGunAZ.UI.Common;
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,28 +12,26 @@ namespace GunGunAZ.UI.Menu {
         public Button btnJoinRoom;
         public Button btnCustomize;
         public Button btnQuit;
-        public MessageBox stateReportWidget;
+        public MessageBox messageBox;
         public JoinRoomWidget joinRoomWidget;
 
         private void Start() {
             gameObject.SetActive(true);
             joinRoomWidget.gameObject.SetActive(false);
-            stateReportWidget.gameObject.SetActive(false);
+            messageBox.gameObject.SetActive(false);
 
             btnCreateRoom.onClick.AddListener(CreateRoom);
             btnJoinRoom.onClick.AddListener(() => {
                 joinRoomWidget.gameObject.SetActive(true);
-                gameObject.SetActive(false);
             });
             btnQuit.onClick.AddListener(() => {
                 Application.Quit();
             });
             btnCustomize.onClick.AddListener(() => {
-                SceneManager.LoadScene("CustomizeScene");
+                SceneTransitionManager.Instance.LoadScene("CustomizeScene");
             });
 
             joinRoomWidget.JoinRoomPressed += (host, port) => JoinRoom(host, port);
-            joinRoomWidget.WidgetClosed += () => gameObject.SetActive(true);
         }
 
         private void CreateRoom() {
@@ -42,12 +41,12 @@ namespace GunGunAZ.UI.Menu {
             }
 
             gameObject.SetActive(false);
-            stateReportWidget.SetStatus("Đang tạo phòng...", () => { gameObject.SetActive(true); });
+            messageBox.SetStatus("Đang tạo phòng...", false);
             if (server.Start() && server.GetServerPort() > 0 ) {
                 Debug.Log("Tạo phòng thành công: " + server.GetServerPort());
                 JoinRoom("127.0.0.1", server.GetServerPort());
             } else {
-                stateReportWidget.SetStatus("Lỗi tạo phòng", () => { gameObject.SetActive(true); });
+                messageBox.SetStatus("Lỗi tạo phòng", true);
             }
         }
 
@@ -57,19 +56,18 @@ namespace GunGunAZ.UI.Menu {
                 return;
             }
 
-            gameObject.SetActive(false);
             joinRoomWidget.gameObject.SetActive(false);
 
-            //stateReportWidget.SetStatus(
-            //    "Đang kết nối đến phòng...",
-            //    StateType.Uncancellable
-            //);
+            messageBox.SetStatus(
+                "Đang kết nối đến phòng...",
+                false
+            );
 
             Action tempConnectedHandler = () => {
-                //stateReportWidget.SetStatus(
-                //    "Kết nối thành công, đang vào phòng...",
-                //    StateType.Uncancellable
-                //);
+                messageBox.SetStatus(
+                    "Đang tham gia phòng...",
+                    false
+                );
             };
 
             Action<string> tempDisconnectedHandler = null;
@@ -80,11 +78,9 @@ namespace GunGunAZ.UI.Menu {
 
                 client.Close();
 
-                stateReportWidget.SetStatus(
-                    "Lỗi kết nối: " + reason,
-                    () => {
-                        gameObject.SetActive(true);
-                    }
+                messageBox.SetStatus(
+                    "Lỗi kết nối\n" + reason,
+                    true
                 );
             };
 
@@ -93,7 +89,7 @@ namespace GunGunAZ.UI.Menu {
                 client.Disconnected -= tempDisconnectedHandler;
                 client.JoinAccepted -= tempJoinAccepted;
 
-                SceneManager.LoadScene("LobbyScene");
+                SceneTransitionManager.Instance.LoadScene("LobbyScene");
             }
 
             client.Connected += tempConnectedHandler;

@@ -117,7 +117,7 @@ namespace GunGunAZ.UI.Views {
                     dustEffectManager.EmitLandDust(worldPos, _prevVy);
                     _runDustTimer = 0.12f;
 
-                    sfxSource.PlayOneShot(jumpSFX, 0.6f);
+                    sfxSource?.PlayOneShot(jumpSFX, 0.6f);
                 }
 
                 if (isGrounded) {

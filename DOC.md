@@ -1,48 +1,56 @@
-# GunGunAZ – Game Unity 2D bắn súng theo lượt – Chơi LAN
+# GunGunAZ – Game Unity 2D bắn súng platformer thời gian thực (kiểu Gun Mayhem) – Chơi LAN
+
+> Tài liệu này mô tả đúng theo mã nguồn hiện tại. Phiên bản trước (bắn theo lượt kiểu Worms) đã bị thay thế hoàn toàn: không còn lượt, gió, địa hình phá huỷ, HP hay item hồi chiêu. Những phần chưa làm được ghi rõ ở mục 13.
 
 ## 1. Tổng quan
 
-Game 2D bắn súng theo lượt, lấy cảm hứng từ Worms. Hỗ trợ tối đa 4 người chơi trong cùng mạng LAN/Wi-Fi trên nền tảng **PC (Windows)**. Mỗi người chơi (`Player`) điều khiển 1 nhân vật của mình trong trận. Mỗi lượt, người có lượt có thể dùng **1 item** (Hồi máu, Đạn dịch chuyển, Hoán đổi, Mưa bom).
+GunGunAZ là game 2D **platformer bắn súng thời gian thực**, lấy cảm hứng từ **Gun Mayhem**. Hỗ trợ tối đa **4 người chơi** (người thật hoặc bot AI) trong cùng mạng LAN/Wi-Fi trên **PC (Windows)**.
+
+**Cách chơi tóm tắt**
+
+- Mọi người chơi cùng hoạt động trong một đấu trường gồm nhiều bục (platform). Không có thanh máu.
+- Đạn trúng người **không gây sát thương mà đẩy lùi** (knockback). Nhân vật bị đẩy rơi khỏi bản đồ sẽ **mất 1 mạng** (`StarterLives` = 5), sau `RespawnTime` = 2 giây thì hồi sinh trên cao.
+- Hòm vũ khí rơi từ trên cao; nhặt hòm để đổi sang súng ngẫu nhiên (có số đạn, hết đạn trở về súng mặc định).
+- Mỗi lần hồi sinh có 3 quả **mìn** để ném.
+- Người cuối cùng còn mạng thắng.
 
 **Tính năng chính**
 
+| # | Màn hình / Tính năng | Mô tả |
+|---|---|---|
+| 1 | Main Menu | Nhập tên, mở Customize, tạo phòng (host) hoặc kết nối tới phòng bằng IP:Port |
+| 2 | Customize | Đổi trang phục (tóc, mặt nạ, mũ, giáp + màu HSV). Lưu `PlayerPrefs`, gửi cho server trong `PlayerInfo` lúc vào phòng |
+| 3 | Lobby | Danh sách người chơi (slot 0 là host), host đổi map, thêm bot, kick người chơi/bot, bấm Bắt đầu → đếm ngược 5 giây → vào trận |
+| 4 | Game | Chiến đấu thời gian thực: chạy, nhảy (nhảy đôi), thả xuống bục, bắn, ném mìn, nhặt hòm vũ khí |
+| 5 | Game Over | Hiển thị người thắng; mỗi người bấm "Về Lobby" hoặc thoát; phòng mở lại khi mọi người đã về Lobby |
+| 6 | Bot AI | Bot dùng Unity ML-Agents (mạng nơ-ron đã huấn luyện), host có thể thêm bot vào các slot trống |
 
-| # | Màn hình / Tính năng | Mô tả                                                                                                                                                                                                   |
-| - | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | Main Menu                | Nhập tên người chơi, mở Customize, tạo phòng (host) hoặc kết nối tới phòng bằng IP:Port                                                                                                     |
-| 2 | Customize                | Đổi trang phục (skin). Mở từ Main Menu, lưu`PlayerPrefs`, gửi cho server trong `PlayerData` lúc vào phòng                                                                                       |
-| 3 | Lobby                    | Danh sách người chơi (slot 0 là host), host đổi map, mỗi người chọn tối đa`MaxItemSlots` item (kéo-thả), host bấm Bắt đầu (yêu cầu $\ge 2$ người) → đếm ngược rồi vào trận |
-| 4 | Game                     | Bắn theo lượt: di chuyển trái/phải, chỉnh góc bắn, giữ Space nạp lực, thả để bắn, có gió, dùng item (tối đa 1/lượt, có hồi chiêu theo lượt)                                   |
-| 5 | Game Over                | Hiển thị người thắng/hòa; host đưa cả phòng về Lobby để chơi tiếp, hoặc mọi người thoát về Main Menu                                                                                 |
+**Ngoài phạm vi MVP**: chat, internet/relay, dò host tự động (discovery), đội (team), replay, hệ thống hiệu ứng (`Effects`: Shield, Invisibility, Tiny chỉ mới khai báo enum), đổi trang phục khi đang ở trong phòng.
 
-**Ngoài phạm vi MVP**: vũ khí đa dạng, dây thừng, nước/chết đuối, chat, internet/relay, bot AI, nhảy, đội (team), replay, dò host tự động (discovery), thay đổi trang phục khi đã ở trong phòng.
+**Tiêu chí hoàn thành (Definition of Done)**
 
-**Tiêu chí hoàn thành MVP (Definition of Done)**
-
-- 2–4 máy Windows trong cùng LAN tạo phòng, vào phòng và chơi trọn một trận từ Lobby đến Game Over, rồi quay về Lobby chơi tiếp.
-- Vị trí, HP, lượt chơi, gió, hồi chiêu item trên mọi máy giống nhau (server là nguồn sự thật).
-- Địa hình bị phá giống nhau trên mọi máy (`TerrainSolidCount` khớp ở mỗi đầu lượt).
-- Cả 4 item hoạt động đúng, kể cả các trường hợp biên (Hoán đổi không có mục tiêu, Hồi máu khi đầy máu, Dịch chuyển rơi vực).
-- Người chơi thoát/rớt mạng giữa trận không làm treo trận đấu.
-- Có bản build Windows chạy độc lập (không cần Unity Editor).
+- 1–4 máy Windows (kể cả bot) cùng LAN tạo phòng, vào phòng và chơi trọn một trận từ Lobby đến Game Over, rồi quay về Lobby chơi tiếp.
+- Vị trí, hướng, mạng sống, vũ khí, hòm, mìn giống nhau trên mọi máy (server là nguồn sự thật).
+- Người chơi thoát/rớt mạng giữa trận không làm treo trận.
+- Có bản build Windows chạy độc lập.
 
 ---
 
 ## 2. Công nghệ
 
-
-| Hạng mục           | Lựa chọn                                       | Ghi chú                                                                                                                                 |
-| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Unity                | Unity 6                                          |                                                                                                                                          |
-| Nền tảng           | Windows (PC)                                     |                                                                                                                                          |
-| Render               | URP 2D                                           |                                                                                                                                          |
-| Mạng (transport)    | **LiteNetLib** (UDP)                             | Bọc qua`LiteNetTransport`                                                                                                               |
-| Lớp gói tin        | `NetEndpoint` + `INetMessage`                    | `Subscribe<T>` đăng ký handler theo kiểu packet, `Send(peerId, packet)`, `SendToAll(packet)`, `Disconnect(peerId, reason)`, `Poll()` |
-| Async                | **UniTask** (Cysharp)                            | Dùng cho đếm ngược, tác vụ chờ                                                                                                   |
-| Dữ liệu cấu hình | ScriptableObject (`ItemDataList`, `MapDataList`) | Gắn vào`GameManager`; server và client đọc cùng dữ liệu theo id                                                                  |
-| Input                | Unity Input System hoặc Input cũ               | Trái/Phải (A/D), Lên/Xuống, Space, phím 1–3 (item)                                                                                 |
-| UI                   | uGUI + TextMeshPro                               |                                                                                                                                          |
-| Lưu cục bộ        | `PlayerPrefs`                                    | Tên người chơi, skin                                                                                                                 |
+| Hạng mục | Lựa chọn | Ghi chú |
+|---|---|---|
+| Engine | Unity 6 | |
+| Nền tảng | Windows (PC) | |
+| Render | URP 2D | |
+| Mạng (transport) | **LiteNetLib** (UDP) | Bọc qua `LiteNetTransport` |
+| Lớp gói tin | `NetEndpoint` + `INetMessage` | `Subscribe<T>`, `Send(peerId, msg, delivery)`, `SendToAll(msg, delivery)`, `Disconnect`, `Poll`, `Close` |
+| Async | **UniTask** (Cysharp) | Đếm ngược trên thread pool, chờ `ReadyCounter` |
+| AI | **Unity ML-Agents** | `BotAgent` (69 quan sát, 4 nhánh hành động rời rạc) |
+| Dữ liệu cấu hình | ScriptableObject (`MapList`, `WeaponList`) + `SpriteCollection` (trang phục) | Gắn vào `GameManager`; server và client đọc theo `Id` |
+| Hằng số | `GameConfig` (static readonly) | Dùng chung server/client |
+| UI | uGUI + TextMeshPro | `PlayerNameValidator` giới hạn tên 16 ký tự, chỉ chữ/số/`@ # _` |
+| Lưu cục bộ | `PlayerPrefs` | Tên người chơi, trang phục |
 
 ---
 
@@ -55,156 +63,56 @@ Game 2D bắn súng theo lượt, lấy cảm hứng từ Worms. Hỗ trợ tố
 │  GameManager (MonoBehaviour, singleton,           │        │  GameManager       │
 │               DontDestroyOnLoad)                  │        │                    │
 │   ├─ GameServer (C# thuần)  ◄── UDP loopback ──┐  │  UDP   │   └─ GameClient    │
-│   └─ GameClient (C# thuần)  ───────────────────┘  │◄──────►│                    │
+│   ├─ GameClient (C# thuần)  ───────────────────┘  │◄──────►│                    │
+│   └─ RuntimeBotManager (BotAgent chạy trên host)  │        │                    │
 └───────────────────────────────────────────────────┘        └────────────────────┘
 ```
 
-- `GameManager` giữ `Server` và `Client`, gọi `Server.Update()` và `Client.Update()` mỗi frame (mỗi hàm gọi `_endpoint.Poll()`).
-- Host chạy cả `GameServer` lẫn `GameClient`; `GameClient` của host kết nối tới server của chính nó qua `127.0.0.1:<port>` như mọi client khác (không có đường tắt in-process).
-- `GameServer.Start()` mở cổng ngẫu nhiên (`StartServer(0)`); host đọc cổng bằng `GetServerPort()` để hiển thị cho người khác nhập.
+- `GameManager.Update()` gọi `Server.Update(Time.deltaTime)` và `Client.Update()` mỗi frame; mỗi hàm gọi `_endpoint.Poll()`.
+- Host chạy cả `GameServer` lẫn `GameClient`; client của host kết nối tới server của chính nó qua `127.0.0.1:<port>`.
+- `GameServer.Start()` mở cổng ngẫu nhiên (`StartServer(0)`); host đọc cổng bằng `GetServerPort()` để hiển thị.
+- **Bot chạy trên host**: `RuntimeBotManager` nghe sự kiện `OnMatchBotsRequired` của server, tạo `BotAgent` và gắn trực tiếp vào `MatchController`. Bot không có kết nối mạng và không có `peerId`; nó gọi thẳng `MatchController.HandlePlayerInput`.
 
-**Nguyên tắc**
+### 3.2 Nguyên tắc
 
-1. **Server là nguồn sự thật duy nhất (authoritative)**: vị trí, hướng, góc, HP, lượt, gió, item/hồi chiêu, đạn, **thời điểm và vị trí nổ**, địa hình, ai còn sống.
-2. **Client chỉ** gửi *Input/Intent* (di chuyển, góc, dùng item, bắn) và render theo *Event* nhận từ server.
-3. Mọi input đều được server kiểm tra hợp lệ (đúng lượt, đúng phase, còn `MoveBudget`, góc/lực trong giới hạn, chưa bắn trong lượt, item hợp lệ và hết hồi chiêu, chưa dùng item trong lượt) trước khi áp dụng.
-4. Định danh người chơi trong trận là **`PlayerSlotIdx`** (chỉ số slot 0..3, trùng với chỉ số trong mảng `Players`), không dùng `peerId` ở phía client. Slot 0 là host.
-5. `GameServer` và code logic trận **không** kế thừa `MonoBehaviour`, không dùng UI/Renderer. (Cho phép `Vector2`, `Debug.Log`.)
-6. **Client mô phỏng quỹ đạo đạn chỉ để hiển thị mượt; không tự quyết định va chạm hay nổ.** Mọi vụ nổ, hiệu ứng item và thay đổi địa hình chỉ xảy ra khi client nhận packet tương ứng từ server (xem 6.4 và 8).
+1. **Server là nguồn sự thật duy nhất (authoritative)**: vị trí, vận tốc, hướng, đạn, va chạm, mạng sống, hòm, mìn, hồi sinh, điều kiện thắng.
+2. **Client chỉ gửi trạng thái phím** (`InputState`) và hiển thị theo snapshot/sự kiện từ server.
+3. Định danh người chơi trong trận là **`PlayerName`** (không phân biệt hoa thường khi so sánh, `PlayerInfo.IsSamePlayer`). Tên là duy nhất trong phòng.
+4. `GameServer`, `MatchController` và các manager trong `GameCore/Match` **không** kế thừa `MonoBehaviour`, không dùng UI (cho phép `Vector2`, `Debug.Log`, `Time.time`).
+5. Server mô phỏng với `dt` của frame host (`Time.deltaTime`), **không** dùng bước cố định. Bot huấn luyện (`BotTrainingArena`) chạy `MatchController` bằng `FixedUpdate`.
 
-### 3.2 Phân tầng
+### 3.3 Phân tầng
 
 ```
 Presentation (Unity)  : Scenes, Prefabs, UI, Camera, VFX, Audio, Views
-Client logic          : GameClient, ClientGameController, InputHandler, Interpolation
-Network               : NetEndpoint, LiteNetTransport, Packets
-Server logic (C#)     : GameServer, MatchState, TurnManager, PlayerSim, ProjectileSim, DamageSystem, ItemSystem
-Shared                : Constants, GameConfig, GameEnums, PlayerData, TerrainMask, TerrainLoader
+Client logic          : GameClient (sự kiện cho Presentation)
+Network               : NetEndpoint, LiteNetTransport, Packets, MessageType
+Server logic (C#)     : GameServer, MatchController, MovementManager, AttackManager,
+                        LifeManager, CrateManager, MineManager
+AI                    : BotAgent, RuntimeBotManager, BotTrainingArena
+Shared / Data         : GameConfig, PlayerInfo, InputState, PlayerSnapshot, Projectile,
+                        Crate, Mine, WalkMask, WeaponData, MapData, ...
 ```
 
-**Quy tắc phụ thuộc**: `Presentation → Client logic → Network ← Server logic`; tất cả có thể dùng `Shared`. Server logic không phụ thuộc Presentation/Client logic. Không dùng Assembly Definition; cấu trúc được giữ bằng thư mục và namespace.
+Quy tắc phụ thuộc: `Presentation → Client logic → Network ← Server logic`; tất cả dùng được `Data/GameConfig`.
 
-### 3.3 Cấu trúc thư mục
-
-`[có]` = đã có trong project, `[mới]` = sẽ thêm cho gameplay, `[sửa]` = đã có nhưng cần chỉnh.
+### 3.4 Cấu trúc thư mục (code hiện có)
 
 ```
-GunGunAZ/
-├── Assets/
-│   ├── _Project/
-│   │   ├── Art/ (Maps, Sprites, UI)
-│   │   ├── Audio/ (BGM, SFX)
-│   │   ├── Prefabs/
-│   │   │   ├── Player.prefab            [mới]
-│   │   │   ├── Projectile.prefab        [mới]  (đổi sprite theo ProjectileKind)
-│   │   │   ├── ExplosionVFX.prefab      [mới]
-│   │   │   └── UI/
-│   │   ├── Scenes/
-│   │   │   ├── MainMenu.unity
-│   │   │   ├── Customize.unity                 (mở từ MainMenu, chỉ đổi trang phục)
-│   │   │   ├── Lobby.unity                     (chọn item nằm ở đây)
-│   │   │   └── Game.unity               [mới]  (GameOver là panel trong scene Game)
-│   │   ├── Scripts/
-│   │   │   ├── GameCore/
-│   │   │   │   ├── Data/
-│   │   │   │   │   ├── ItemData.cs                [sửa]  (thêm Type, CooldownTurns, thông số theo loại – mục 7.4)
-│   │   │   │   │   ├── ItemDataList.cs            [có]
-│   │   │   │   │   ├── MapData.cs                 [có]   (nên có SpawnPoints – mục 6.2)
-│   │   │   │   │   ├── MapDataList.cs             [có]
-│   │   │   │   │   ├── PlayerData.cs              [có]   (thông tin lobby: tên, skin, ...)
-│   │   │   │   │   └── PlayerIngameData.cs        [sửa]  (mục 6.9)
-│   │   │   │   ├── Match/                         [mới]  (server logic thuần C#)
-│   │   │   │   │   ├── MatchState.cs
-│   │   │   │   │   ├── TurnManager.cs
-│   │   │   │   │   ├── PlayerSim.cs
-│   │   │   │   │   ├── ProjectileSim.cs
-│   │   │   │   │   ├── DamageSystem.cs
-│   │   │   │   │   └── ItemSystem.cs
-│   │   │   │   ├── GameClient.cs                  [sửa → thêm xử lý gameplay]
-│   │   │   │   ├── GameServer.cs                  [sửa → thêm phase MainGame / GameOver]
-│   │   │   │   └── GameManager.cs                 [có]
-│   │   │   ├── Network/
-│   │   │   │   ├── Packets/                       (danh sách đầy đủ: mục 5.2)
-│   │   │   │   │   ├── C2SJoinRoomPacket.cs               [có]
-│   │   │   │   │   ├── C2SChangeMapPacket.cs              [có]
-│   │   │   │   │   ├── C2SUpdateItemPacket.cs             [có]
-│   │   │   │   │   ├── C2SStartGamePacket.cs              [có]
-│   │   │   │   │   ├── C2SReturnToLobbyPacket.cs          [mới]
-│   │   │   │   │   ├── C2SSceneReadyPacket.cs             [mới]
-│   │   │   │   │   ├── C2SMoveInputPacket.cs              [mới]
-│   │   │   │   │   ├── C2SAimPacket.cs                    [mới]
-│   │   │   │   │   ├── C2SUseItemPacket.cs                [mới]
-│   │   │   │   │   ├── C2SFirePacket.cs                   [mới]
-│   │   │   │   │   ├── S2CJoinAcceptedPacket.cs           [sửa]
-│   │   │   │   │   ├── S2CPlayerJoinedPacket.cs           [có]
-│   │   │   │   │   ├── S2CPlayerLeftPacket.cs             [sửa]
-│   │   │   │   │   ├── S2CMapChangedPacket.cs             [có]
-│   │   │   │   │   ├── S2CGameStartingPacket.cs           [có]
-│   │   │   │   │   ├── S2CGameCountdownAbortedPacket.cs   [có]
-│   │   │   │   │   ├── S2CGameStartedPacket.cs            [có]
-│   │   │   │   │   ├── S2CTurnStartPacket.cs              [mới]
-│   │   │   │   │   ├── S2CPlayerMoveStatePacket.cs        [mới]
-│   │   │   │   │   ├── S2CPlayerAimPacket.cs              [mới]
-│   │   │   │   │   ├── S2CItemUsedPacket.cs               [mới]
-│   │   │   │   │   ├── S2CPlayerFirePacket.cs             [mới]
-│   │   │   │   │   ├── S2CProjectileSpawnPacket.cs        [mới]
-│   │   │   │   │   ├── S2CProjectileExplodedPacket.cs     [mới]
-│   │   │   │   │   ├── S2CItemEffectPacket.cs             [mới]
-│   │   │   │   │   ├── S2CPlayerPositionPacket.cs         [mới]
-│   │   │   │   │   ├── S2CPlayerLostPacket.cs             [mới]
-│   │   │   │   │   ├── S2CMatchEndPacket.cs               [mới]
-│   │   │   │   │   └── S2CReturnToLobbyPacket.cs          [mới]
-│   │   │   │   ├── INetMessage.cs                 [có]
-│   │   │   │   ├── LiteNetTransport.cs            [có]
-│   │   │   │   ├── MessageType.cs                 [sửa → thêm id cho packet mới]
-│   │   │   │   └── NetEndpoint.cs                 [sửa → Send/SendToAll nhận DeliveryMethod]
-│   │   │   ├── Shared/
-│   │   │   │   ├── Terrain/
-│   │   │   │   │   ├── TerrainLoader.cs           [có]
-│   │   │   │   │   └── TerrainMask.cs             [sửa → CarveCircle số nguyên, SolidCount]
-│   │   │   │   ├── Constants.cs                   [có]
-│   │   │   │   ├── GameConfig.cs                  [mới]  (thông số gameplay, mục 6.7)
-│   │   │   │   └── GameEnums.cs                   [mới]  (LostReason, ProjectileOutcome, ProjectileKind, ItemType; struct HitInfo)
-│   │   │   └── UI/
-│   │   │       ├── Helpers/
-│   │   │       │   ├── ParallaxController.cs      [có]
-│   │   │       │   ├── SlotUIHandler.cs           [có]  (dùng trong LobbyScene để chọn item)
-│   │   │       │   └── SourceItemDragHandler.cs   [có]  (dùng trong LobbyScene để chọn item)
-│   │   │       ├── Scenes/
-│   │   │       │   ├── CustomizeScene.cs          [sửa → chỉ còn đổi trang phục]
-│   │   │       │   ├── LobbyScene.cs              [sửa → thêm chọn item]
-│   │   │       │   └── GameScene.cs               [mới]
-│   │   │       └── Game/                          [mới]
-│   │   │           ├── ClientGameController.cs    (áp dụng event vào view)
-│   │   │           ├── InputHandler.cs
-│   │   │           ├── Interpolation.cs
-│   │   │           ├── CameraFollow.cs
-│   │   │           ├── HUDController.cs
-│   │   │           ├── ItemBarView.cs             (ô item, hồi chiêu, ô đang chọn)
-│   │   │           ├── AimIndicatorView.cs
-│   │   │           ├── GameOverPanel.cs
-│   │   │           └── Views/ (TerrainView, PlayerView, ProjectileView)
-│   │   ├── Settings/                              # URP 2D Renderer, Input Actions
-│   │   └── Tests/EditMode/                        # TerrainMaskTests, PlayerSimTests, ProjectileSimTests, DamageSystemTests, ItemSystemTests, TurnManagerTests
-│   ├── Plugins/LiteNetLib/
-│   └── TextMesh Pro/
-├── Packages/
-├── ProjectSettings/
-├── Builds/                                        # không commit
-├── DOC.md
-├── TASKS.md
-└── .gitignore
+Assets/Scripts/
+├── GameCore/
+│   ├── GameClient.cs / GameServer.cs / GameManager.cs / GameConfig.cs
+│   ├── AI/        BotAgent, BotTrainingArena, RuntimeBotManager
+│   ├── Data/      Crate, Effects, InputState, MapData, MapList, MatchStarterInfo, Mine,
+│   │              PlayerInfo, PlayerSnapshot, Projectile, ServerPlayer, ServerProjectile,
+│   │              WalkMask, WeaponData, WeaponList
+│   └── Match/     MatchController, MovementManager, AttackManager, LifeManager,
+│                  CrateManager, MineManager, EffectSystem (rỗng)
+├── Network/       INetMessage, LiteNetTransport, MessageType, NetEndpoint, Packets/*
+└── Utils/         PlayerNameValidator, ReadyCounter
 ```
 
-**Quy ước đặt tên**
-
-- Namespace: `GunGunAZ.GameCore`, `GunGunAZ.GameCore.Data`, `GunGunAZ.GameCore.Match`, `GunGunAZ.Network`, `GunGunAZ.Network.Packets`, `GunGunAZ.Shared`, `GunGunAZ.Shared.Player`, `GunGunAZ.UI`, `GunGunAZ.UI.Game`.
-- Packet đặt tên `C2S<Tên>Packet` (client → server) và `S2C<Tên>Packet` (server → client).
-- Script PascalCase, một class chính mỗi file, tên file trùng tên class.
-- Prefab/Scene PascalCase; asset art/audio `snake_case`.
-- Code trong `GameCore/Match`, `Network`, `Shared` không kế thừa `MonoBehaviour`, không dùng `UnityEngine.UI`.
-
-**Git**: Force Text, Visible Meta Files; mỗi người một nhánh `feature/<tên>`, merge vào `main` sau review; mỗi người phụ trách scene/prefab riêng để tránh xung đột.
+**Quy ước**: packet đặt tên `C2S<Tên>Packet` / `S2C<Tên>Packet`; namespace chính `GunGunAZ.GameCore`, `.Data`, `.Match`, `.AI`, `GunGunAZ.Network`, `.Packets`, `GunGunAZ.Utils`.
 
 ---
 
@@ -218,53 +126,56 @@ GunGunAZ/
       │             │ Lưu / Quay lại
       │             ▼
 ┌─────┴────┐ Tạo phòng / Kết nối ┌───────┐
-│ MainMenu │────────────────────►│ Lobby │◄────────────────────────────┐
-└──────────┘                     └───┬───┘                             │
-      ▲                              │ Host bấm Bắt đầu                │ Host bấm "Về Lobby"
-      │                              │ (đếm ngược → tải scene)         │ (S2CReturnToLobbyPacket)
-      │                              ▼                                 │
-      │                          ┌──────┐  S2CMatchEndPacket   ┌───────┴──┐
-      │◄─────────────────────────│ Game │─────────────────────►│ GameOver │
-      │   Thoát / host rời       └──────┘                      └────┬─────┘
-      │◄────────────────────────────────────────────────────────────┘
-                  Thoát / host rời (đóng phòng)
+│ MainMenu │────────────────────►│ Lobby │◄──────────────────────┐
+└──────────┘                     └───┬───┘                       │
+      ▲                              │ Host bấm Bắt đầu          │ Bấm "Về Lobby"
+      │                              │ (đếm ngược 5s → tải scene)│ (C2SReturnToLobby)
+      │                              ▼                           │
+      │                          ┌──────┐  S2CGameEnded    ┌─────┴────┐
+      │◄─────────────────────────│ Game │─────────────────►│ GameOver │
+      │   Thoát / host rời       └──────┘                  └────┬─────┘
+      │◄────────────────────────────────────────────────────────┘
+                    Thoát (LeaveToMenu) / host rời (đóng phòng)
 ```
 
-**Trạng thái phòng (server)**: `Lobby` → `Countdown` → `Loading` → `InGame` → `GameOver` → (host bấm Về Lobby) → `Lobby`. Phòng **khóa** (người mới bị từ chối "Phòng đang chơi rồi") ở mọi trạng thái trừ `Lobby`.
+**Trạng thái phòng (server)**: `GamePhase { Lobby, MainGame, PostGame }` kèm cờ `_isCountdown`.
+
+- `Lobby` (+ `_isCountdown`) → `MainGame` → `PostGame` → `Lobby`.
+- Người mới chỉ được vào khi `phase == Lobby`, không đếm ngược và **mọi người trong phòng đều đã ở Lobby** (`AllPlayersInLobby`). Ngược lại bị từ chối "Phòng đang chơi rồi".
 
 ### 4.1 Main Menu
 
-- Ô nhập **tên người chơi** (lưu `PlayerPrefs`, 3–16 ký tự).
-- Nút **Customize** mở scene Customize (đổi trang phục), quay lại Main Menu khi xong.
-- **Tạo phòng**: `GameServer.Start()` + `GameClient.Connect("127.0.0.1", port, player)` rồi chuyển sang Lobby; hiển thị port để người khác nhập.
-- **Kết nối**: nhập IP + port của host, gọi `GameClient.Connect(host, port, player)`.
-- Hiển thị lý do khi bị từ chối (nhận qua `Disconnected(reason)`): "Phòng đang chơi rồi", "Tên đã có người trong phòng sử dụng", "Phòng đầy người".
+- Nhập **tên người chơi** (lưu `PlayerPrefs`, tối đa 16 ký tự, chỉ `a-z A-Z 0-9 @ # _`).
+- Nút **Customize** mở scene Customize.
+- **Tạo phòng**: `GameServer.Start()` rồi `GameClient.Connect("127.0.0.1", port, PlayerInfo.FromPrefs())`, chuyển sang Lobby, hiển thị port.
+- **Kết nối**: nhập IP + port, gọi `GameClient.Connect(host, port, player)`.
+- Hiển thị lý do bị từ chối khi nhận `Disconnected(reason)`: "Phòng đang chơi rồi", "Tên đã có người trong phòng sử dụng", "Phòng đầy người", "Bạn đã bị chủ phòng mời ra ngoài".
 
 ### 4.2 Customize
 
-- Chọn trang phục (skin), lưu `PlayerPrefs`.
-- Skin nằm trong `PlayerData` gửi qua `C2SJoinRoomPacket` khi vào phòng; **không thể đổi khi đã ở trong phòng** (muốn đổi phải thoát về Main Menu).
+- Chọn tóc, mặt nạ, mũ, giáp và màu (chuỗi `"H:S:V"` cho từng phần) từ `SpriteCollection`; lưu `PlayerPrefs` bằng `PlayerInfo.SaveToPrefs()`.
+- Trang phục nằm trong `PlayerInfo` gửi qua `C2SJoinRoomPacket`; **không đổi được khi đã ở trong phòng**.
 
 ### 4.3 Lobby
 
-- Danh sách `Players[0..3]` (slot null = trống). Người vào đầu tiên ở slot 0 là host.
-- Host đổi map bằng `RequestChangeMap(delta)` (vòng quanh `MapDataList`); mọi client nhận `S2CMapChangedPacket`.
-- Mỗi người chọn item bằng kéo-thả vào ô, gửi `C2SUpdateItemPacket` (tối đa `MaxItemSlots` ô, **mỗi loại item tối đa 1 ô**). Danh sách item của người khác không hiển thị.
-- Host bấm **Bắt đầu** (cần $\ge 2$ người) → `S2CGameStartingPacket { SecondsToStart }`. Nếu có người rời trong lúc đếm ngược → `S2CGameCountdownAbortedPacket`. Danh sách item được **chốt** khi bắt đầu đếm ngược (không nhận `C2SUpdateItemPacket` nữa).
-- Hết đếm ngược → `S2CGameStartedPacket`, mọi client load scene Game rồi gửi `C2SSceneReadyPacket` (xem 6.2).
-- Host rời Lobby: phòng đóng, mọi client quay về Main Menu. Client thường rời: server xóa slot, gửi `S2CPlayerLeftPacket`.
+- Danh sách `LobbyPlayers[0..3]` (null = trống). Người vào đầu tiên ở slot 0 là host.
+- Host: **đổi map** (`SendChangeMap(delta)`, vòng quanh `MapList`), **thêm bot** (`AddBot`), **kick** người/bot (`KickPlayer(name)`), **Bắt đầu** (`SendStartGame`).
+- Bắt đầu hợp lệ khi: là host, phase `Lobby`, chưa đếm ngược, có ít nhất 1 người kết nối và mọi người đều đang ở Lobby. Có thể chơi một mình với bot.
+- Server gửi `S2CGameStartingPacket { SecondsToStart = 5 }`; đếm ngược chạy bằng UniTask trên thread pool, cập nhật mỗi 200 ms. Nếu có người rời trong lúc đếm ngược → `S2CGameCountdownAbortedPacket`.
+- Khi hết đếm ngược, server chuyển về main thread và gọi `StartGame()` (mục 6.1).
+- Host rời Lobby: phòng đóng (client nhận `Disconnected`), mọi người về Main Menu. Client thường rời: server xóa slot, gửi `S2CPlayerLeftPacket`.
 
 ### 4.4 Game
 
-Xem mục 6 (luồng) và 7 (item).
+Xem mục 6.
 
 ### 4.5 Game Over
 
-- Client hiện panel Game Over khi nhận `S2CMatchEndPacket` (không tự suy ra từ số người sống).
-- Hiển thị người thắng (`WinnerSlotIdx`) hoặc **hòa** (`-1`).
-- Nút **Thoát**: ngắt kết nối, về Main Menu (server xử lý như rời phòng).
-- Nút **Về Lobby**: chỉ host thấy; gửi `C2SReturnToLobbyPacket`. Người không phải host thấy "Chờ host...".
-- Nhận `S2CReturnToLobbyPacket` → mọi client load scene Lobby, giữ nguyên map, danh sách người còn lại và item đã chọn. Host rời → phòng đóng, mọi người về Main Menu.
+- Client hiện panel khi nhận `S2CGameEndedPacket { WonPlayer }` (tên người thắng; rỗng/null khi hòa).
+- Nút **Về Lobby**: gọi `GameClient.ReturnToLobby()` → đánh dấu mình đã ở Lobby cục bộ và gửi `C2SReturnToLobbyPacket`; server phát `S2CPlayerLobbyStatusPacket { PlayerName, IsInLobby = true }`.
+- Nút **Thoát**: `LeaveToMenu()` (host thì dừng cả server) rồi về Main Menu.
+- Server chuyển `PostGame → Lobby` khi **host đã về Lobby** hoặc **mọi người đã về**. Từ lúc đó mới cho người khác vào. Bot luôn được coi là đang ở Lobby.
+- Map, danh sách người còn lại và bot được giữ nguyên để chơi tiếp.
 
 ---
 
@@ -272,468 +183,389 @@ Xem mục 6 (luồng) và 7 (item).
 
 ### 5.1 Kết nối
 
-- Host mở server ở cổng tự cấp; client kết nối bằng `host:port` với `Constants.ConnectionKey`.
-- Sau `PeerConnected`, client gửi `C2SJoinRoomPacket { Player }`; server trả `S2CJoinAcceptedPacket` hoặc `Disconnect(peerId, reason)`.
-- Discovery (UDP broadcast) **chưa có**, nằm ngoài MVP; dùng nhập IP:Port.
+- Client kết nối bằng `host:port` với `GameConfig.ConnectionKey = "GunGunAZ"`. `LiteNetTransport` chỉ nhận khi đúng key và `ConnectedPeersCount < MaxPlayer` (4).
+- Sau `PeerConnected`, client gửi `C2SJoinRoomPacket { Player }`. Server trả `S2CJoinAcceptedPacket` hoặc `Disconnect(peerId, reason)` (lý do gửi kèm trong `AdditionalData`).
+- `DisconnectTimeout = 5000 ms`.
+- Discovery (UDP broadcast) chưa có; dùng nhập IP:Port.
 
-### 5.2 Bảng gói tin (tất cả)
+### 5.2 Khung gói tin
 
-Ký hiệu kênh: **R** = Reliable Ordered, **US** = Unreliable Sequenced. Nhãn: `[có]` đã có, `[sửa]` đã có nhưng đổi, `[mới]` thêm mới. Kiểu của packet `[có]` lấy theo code hiện tại; cột kiểu ở đây là kiểu đề xuất, cần đối chiếu khi cài đặt. `Vector2Int` là `UnityEngine.Vector2Int`. Các enum xem 5.3. Mọi packet C→S **không** chứa `PlayerSlotIdx` (server suy ra từ peer).
+Mỗi gói: `byte MessageType` + payload do `Serialize` của từng packet ghi. `NetEndpoint.OnDataReceived` đọc `MessageType`, tìm handler đã `Subscribe<T>`, tạo `T`, `Deserialize`, gọi handler (bọc `try/catch`, lỗi ghi `Debug.LogError`). Mặc định gửi `ReliableOrdered`; luồng liên tục dùng `Unreliable`.
 
+### 5.3 Bảng gói tin
 
-| #                                  | Hướng | Packet                                | Kênh                                                                                | Khi nào gửi                                                                                                   | Field (kiểu — ý nghĩa)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------------------------- | ------- | ------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. Kết nối & Lobby**           |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 1                                  | C→S    | `C2SJoinRoomPacket` [có]             | R                                                                                    | Ngay sau khi kết nối                                                                                          | `Player` PlayerData — thông tin người chơi: tên (3–16 ký tự), skin, các trường lobby khác                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 2                                  | C→S    | `C2SChangeMapPacket` [có]            | R                                                                                    | Host đổi map (chỉ ở Lobby)                                                                                  | `Delta` sbyte — -1 hoặc +1, vòng quanh`MapDataList`                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 3                                  | C→S    | `C2SUpdateItemPacket` [có]           | R                                                                                    | Người chơi đổi ô item (chỉ ở Lobby, trước khi đếm ngược)                                          | `Items` short[] — id item theo thứ tự ô; độ dài ≤`MaxItemSlots`; không trùng id; server loại id không tồn tại trong `ItemDataList`                                                                                                                                                                                                                                                                                                                                                          |
-| 4                                  | C→S    | `C2SStartGamePacket` [có]            | R                                                                                    | Host bấm Bắt đầu                                                                                            | – (chỉ host, ≥`MinPlayersToStart` người, phòng ở `Lobby`)                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 5                                  | C→S    | `C2SReturnToLobbyPacket` [mới]       | R                                                                                    | Host bấm "Về Lobby" ở Game Over                                                                              | – (chỉ host, chỉ khi phòng ở`GameOver`)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| 6                                  | S→C    | `S2CJoinAcceptedPacket` [sửa]        | R                                                                                    | Chấp nhận vào phòng                                                                                         | `Players` PlayerData[4] — danh sách slot (null = trống)<br>`SelectedMapId` int — map đang chọn<br>`HostPlayerName` string — tên host<br>`IsHost` bool — người nhận có phải host<br>`MySlotIdx` byte — **[mới]** slot của chính người nhận                                                                                                                                                                                                                                            |
-| 7                                  | S→C    | `S2CPlayerJoinedPacket` [có]         | R                                                                                    | Có người vào phòng                                                                                         | `PlayerSlotIdx` byte — slot được cấp<br>`Player` PlayerData — thông tin người mới                                                                                                                                                                                                                                                                                                                                                                                                               |
-| 8                                  | S→C    | `S2CPlayerLeftPacket` [sửa]          | R                                                                                    | Có người rời phòng (ở Lobby, trong trận sau Lost, hoặc ở Game Over)                                    | `PlayerSlotIdx` byte — slot người rời (**đổi từ `PlayerName`** để thống nhất định danh)                                                                                                                                                                                                                                                                                                                                                                                                      |
-| 9                                  | S→C    | `S2CMapChangedPacket` [có]           | R                                                                                    | Host đổi map                                                                                                  | `NewMapId` int — id map mới                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 10                                 | S→C    | `S2CGameStartingPacket` [có]         | R                                                                                    | Bắt đầu đếm ngược                                                                                        | `SecondsToStart` byte — số giây đếm ngược (`GameConfig.CountdownSeconds`)                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 11                                 | S→C    | `S2CGameCountdownAbortedPacket` [có] | R                                                                                    | Hủy đếm ngược (có người rời)                                                                           | –                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 12                                 | S→C    | `S2CGameStartedPacket` [có]          | R                                                                                    | Hết đếm ngược                                                                                              | – (client load scene Game)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **B. Khởi tạo trận**            |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 13                                 | C→S    | `C2SSceneReadyPacket` [mới]          | R                                                                                    | Client load xong scene Game và dựng xong`TerrainMask`                                                         | –                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **C. Lượt chơi**                |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 14                                 | S→C    | `S2CTurnStartPacket` [mới]           | R                                                                                    | Bắt đầu mỗi lượt (ngầm kết thúc lượt trước)                                                        | `PlayerSlotIdx` byte — người có lượt<br>`TurnTimeMs` int — thời gian lượt (ms)<br>`MoveBudget` float — quãng đi tối đa (đơn vị thế giới)<br>`Wind` float — gió của lượt, dùng cho mọi đạn trong lượt<br>`TerrainSolidCount` int — số pixel đặc của địa hình ở server; client so sánh để phát hiện lệch<br>`ItemCooldowns` byte[] — số lượt còn phải chờ của từng ô item của người có lượt (0 = dùng được)                               |
-| 15                                 | C→S    | `C2SMoveInputPacket` [mới]           | R                                                                                    | Khi nhấn/thả phím di chuyển (không gửi mỗi frame)                                                        | `Direction` sbyte — -1 (trái), 0 (dừng), +1 (phải)                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 16                                 | S→C    | `S2CPlayerMoveStatePacket` [mới]     | R                                                                                    | Người chơi bắt đầu/dừng di chuyển                                                                       | `PlayerSlotIdx` byte<br>`Direction` sbyte — -1/0/+1<br>`Position` Vector2 — vị trí tại thời điểm đổi trạng thái                                                                                                                                                                                                                                                                                                                                                                               |
-| 17                                 | C→S    | `C2SAimPacket` [mới]                 | US (gói cuối khi thả: R)                                                          | Khi giữ Lên/Xuống, tối đa ~20 lần/giây                                                                   | `Angle` float — góc bắn (độ, -90..+90, tương đối hướng nhìn)                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| 18                                 | S→C    | `S2CPlayerAimPacket` [mới]           | US (gói cuối: R)                                                                   | Server chấp nhận góc mới                                                                                    | `PlayerSlotIdx` byte<br>`Angle` float — góc đã được kẹp vào`AimAngleRange`<br>`Tick` uint — tick server, client bỏ gói có Tick cũ hơn gói đã áp dụng                                                                                                                                                                                                                                                                                                                                  |
-| 19                                 | C→S    | `C2SUseItemPacket` [mới]             | R                                                                                    | Dùng item**tức thời** (Hồi máu)                                                                            | `ItemSlotIdx` byte — ô item (0..`MaxItemSlots`-1)                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 20                                 | S→C    | `S2CItemUsedPacket` [mới]            | R                                                                                    | Server chấp nhận dùng item (item tức thời: ngay lúc dùng; item đạn: ngay trước`S2CPlayerFirePacket`) | `PlayerSlotIdx` byte — người dùng<br>`ItemSlotIdx` byte — ô item<br>`ItemId` short — id item                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 21                                 | C→S    | `C2SFirePacket` [sửa]                | R                                                                                    | Thả Space                                                                                                      | `Angle` float — góc bắn (độ)<br>`Power` float — lực 0..1<br>`ItemSlotIdx` sbyte — **[mới]** ô item đạn đặc biệt đi kèm; -1 = đạn thường                                                                                                                                                                                                                                                                                                                                              |
-| 22                                 | S→C    | `S2CPlayerFirePacket` [sửa]          | R                                                                                    | Server chấp nhận phát bắn                                                                                   | `PlayerSlotIdx` byte — người bắn<br>`Angle` float — góc (dùng cho animation súng)<br>`Power` float — lực (dùng cho animation)<br>`ItemId` short — **[mới]** item đi kèm, -1 = đạn thường<br>`ProjectileId` ushort — **[mới]** id đạn chính của phát bắn<br>`Origin` Vector2 — điểm xuất phát (đầu nòng)<br>`Velocity` Vector2 — **[mới]** vận tốc ban đầu server đã tính (client không tự tính lại)<br>*(bỏ `Wind`: dùng gió ở `S2CTurnStartPacket`)* |
-| **D. Đạn, nổ, hiệu ứng item** |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 23                                 | S→C    | `S2CProjectileSpawnPacket` [mới]     | R                                                                                    | Sinh thêm đạn sau phát bắn (bom con của Mưa bom)                                                         | `ProjectileId` ushort — id đạn mới (tăng dần)<br>`ParentId` ushort — id đạn cha (65535 = không có)<br>`Kind` ProjectileKind — loại đạn, quyết định sprite/VFX<br>`ItemId` short — item nguồn<br>`Origin` Vector2 — điểm xuất phát<br>`Velocity` Vector2 — vận tốc ban đầu                                                                                                                                                                                                   |
-| 24                                 | S→C    | `S2CProjectileExplodedPacket` [mới]  | R                                                                                    | Mỗi viên đạn kết thúc (nổ/chạm/ra khỏi map)                                                            | `ProjectileId` ushort — đạn kết thúc<br>`Outcome` ProjectileOutcome — kết quả<br>`Position` Vector2 — vị trí kết thúc (client snap đạn về đây)<br>`CenterPx` Vector2Int — tâm lỗ đục (pixel địa hình, nguyên)<br>`RadiusPx` int — bán kính lỗ đục (pixel, nguyên); 0 nếu không đục<br>`Hits` HitInfo[] — người bị trúng:`PlayerSlotIdx` byte, `Damage` byte (chỉ dùng cho số sát thương/VFX; HP thật ở `S2CPlayerPositionPacket`)                      |
-| 25                                 | S→C    | `S2CItemEffectPacket` [mới]          | R                                                                                    | Hiệu ứng Dịch chuyển / Hoán đổi đã được áp dụng                                                   | `Type` ItemType — Teleport hoặc Swap<br>`SourceSlot` byte — người dùng item<br>`TargetSlot` sbyte — người bị hoán đổi; -1 = không có mục tiêu (Swap trượt) hoặc không áp dụng (Teleport)<br>`FromPos` Vector2 — vị trí cũ của người dùng<br>`ToPos` Vector2 — vị trí mới của người dùng (Swap: mục tiêu đi từ`ToPos` về `FromPos`)                                                                                                                            |
-| **E. Trạng thái người chơi**  |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 26                                 | S→C    | `S2CPlayerPositionPacket` [sửa]      | US khi đang di chuyển/rơi; R khi`IsSnap`, sau nổ/Hồi máu, gói cuối khi dừng | ~20 lần/giây khi có người đang di chuyển/rơi; ngoài ra như cột Kênh                                 | `PlayerSlotIdx` byte<br>`Position` Vector2<br>`Facing` sbyte — hướng nhìn -1/+1<br>`Hp` byte — HP hiện tại (0..100)<br>`IsSnap` bool — **[mới]** true = đặt thẳng vị trí, không nội suy (Dịch chuyển, Hoán đổi, đặt chỗ ban đầu)<br>`Tick` uint — **[mới]** tick server; client bỏ gói có Tick cũ hơn gói đã áp dụng của cùng người chơi                                                                                                                       |
-| 27                                 | S→C    | `S2CPlayerLostPacket` [mới]          | R                                                                                    | Người chơi thua                                                                                              | `PlayerSlotIdx` byte<br>`Reason` LostReason — `HpZero`, `FellOff`, `Quit`, `Disconnected`                                                                                                                                                                                                                                                                                                                                                                                                                |
-| **F. Kết thúc trận**            |         |                                       |                                                                                      |                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 28                                 | S→C    | `S2CMatchEndPacket` [mới]            | R                                                                                    | Sau khi lượt cuối ổn định và còn ≤ 1 người sống                                                     | `WinnerSlotIdx` sbyte — slot người thắng; -1 = hòa                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 29                                 | S→C    | `S2CReturnToLobbyPacket` [mới]       | R                                                                                    | Host yêu cầu về Lobby (phòng chuyển sang`Lobby`)                                                           | –                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 30                                 | C→S    | đóng kết nối (`Disconnect`)       | –                                                                                   | Người chơi thoát/rớt mạng                                                                                 | – (không phải packet). Server xử lý như thua với`Reason = Quit/Disconnected`, rồi gửi `S2CPlayerLeftPacket`                                                                                                                                                                                                                                                                                                                                                                                      |
+**R** = ReliableOrdered, **U** = Unreliable.
 
-### 5.3 Enum & struct dùng chung (`Shared/GameEnums.cs`)
+| # | Hướng | Packet (`MessageType`) | Kênh | Khi nào gửi | Field |
+|---|---|---|---|---|---|
+| **A. Kết nối & Lobby** | | | | | |
+| 1 | C→S | `C2SJoinRoomPacket` (`JoinRoom`) | R | Ngay sau khi kết nối | `Player` PlayerInfo |
+| 2 | C→S | `C2SChangeMapPacket` (`ChangeMap`) | R | Host đổi map | `Delta` int (±1) |
+| 3 | C→S | `C2SStartGamePacket` (`StartGame`) | R | Host bấm Bắt đầu | – |
+| 4 | C→S | `C2SKickPlayerPacket` (`KickPlayer`) | R | Host kick người/bot | `PlayerName` string |
+| 5 | C→S | `C2SAddBotPacket` (`AddBot`) | R | Host thêm bot | – |
+| 6 | C→S | `C2SReturnToLobbyPacket` (`ReturnToLobby`) | R | Người chơi bấm Về Lobby ở Game Over | – |
+| 7 | S→C | `S2CJoinAcceptedPacket` (`JoinAccepted`) | R | Chấp nhận vào phòng | `Players` PlayerInfo[4] (null = trống, mỗi phần tử có cờ bool trước), `SelectedMapId` string, `HostPlayerName` string, `IsHost` bool |
+| 8 | S→C | `S2CPlayerJoinedPacket` (`PlayerJoined`) | R | Có người/bot vào phòng (gửi cho những người khác) | `Player` PlayerInfo, `PlayerSlotIdx` byte |
+| 9 | S→C | `S2CPlayerLeftPacket` (`PlayerLeft`) | R | Có người rời/bị kick | `PlayerName` string |
+| 10 | S→C | `S2CPlayerLobbyStatusPacket` (`PlayerLobbyStatus`) | R | Có người về lại Lobby sau trận | `PlayerName` string, `IsInLobby` bool |
+| 11 | S→C | `S2CMapChangedPacket` (`MapChanged`) | R | Host đổi map | `NewMapId` string |
+| 12 | S→C | `S2CGameStartingPacket` (`GameStarting`) | R | Bắt đầu đếm ngược | `SecondsToStart` int |
+| 13 | S→C | `S2CGameCountdownAbortedPacket` (`GameCountdownAborted`) | R | Hủy đếm ngược (có người rời) | – |
+| 14 | S→C | `S2CGameStartedPacket` (`GameStarted`) | R | Hết đếm ngược | `Players` PlayerInfo[], `StarterInfo` MatchStarterInfo (`Lives`, `StarterWeaponId`, `StarterWeaponAmmo`), `MapId` string |
+| **B. Khởi tạo trận** | | | | | |
+| 15 | C→S | `C2SSceneReadyPacket` (`SceneReady`) | R | Client load xong scene Game | – |
+| **C. Trong trận** | | | | | |
+| 16 | C→S | `C2SInputPacket` (`Input`) | U (R khi `force`) | Khi trạng thái phím thay đổi | `State` InputState (1 byte bitmask) |
+| 17 | S→C | `S2CSnapshotPacket` (`Snapshot`) | U | Mỗi frame của host khi đang `MainGame` | `Tick` uint, `PlayerSnaps` PlayerSnapshot[] (chỉ người còn sống) |
+| 18 | S→C | `S2CPlayerFiredPacket` (`PlayerFired`) | R | Có người bắn | `PlayerName`, `Projectiles` Projectile[], `RemainingBullets` int (chỉ người bắn nhận số thật, người khác nhận 0) |
+| 19 | S→C | `S2CPlayerHitPacket` (`PlayerHit`) | R | Đạn trúng người | `PlayerName` (nạn nhân), `ProjectileId` uint, `HitStreak` int |
+| 20 | S→C | `S2CPlayerDiedPacket` (`PlayerDied`) | R | Có người mất mạng | `PlayerName`, `DamagedSource` (người gây sát thương gần nhất, có thể rỗng), `RemainingLives` int |
+| 21 | S→C | `S2CPlayerRespawnedPacket` (`PlayerRespawned`) | R | Hồi sinh | `PlayerName`, `WeaponId`, `Ammo` (chỉ chủ nhân nhận số thật), `SpawnPos` Vector2 |
+| 22 | S→C | `S2CPlayerLoadoutPacket` (`PlayerLoadout`) | R | Đổi súng (nhặt hòm / hết đạn) | `PlayerName`, `WeaponId`, `Ammo` (chỉ chủ nhân nhận số thật) |
+| 23 | S→C | `S2CCrateSpawnedPacket` (`CrateSpawned`) | R | Hòm xuất hiện | `Crate` |
+| 24 | S→C | `S2CCrateCollectedPacket` (`CrateCollected`) | R | Hòm bị nhặt | `CrateId` uint |
+| 25 | S→C | `S2CMineSpawnedPacket` (`MineSpawned`) | R | Có người ném mìn | `Mine` |
+| 26 | S→C | `S2CMineExplodedPacket` (`MineExploded`) | R | Mìn nổ | `MineId` uint |
+| **D. Kết thúc** | | | | | |
+| 27 | S→C | `S2CGameEndedPacket` (`GameEnded`) | R | Có người thắng | `WonPlayer` string |
 
+**Ghi chú**
 
-| Tên                | Giá trị                                                                                                                                                                                                             | Ý nghĩa                                  |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `LostReason`        | `HpZero`, `FellOff`, `Quit`, `Disconnected`                                                                                                                                                                           | Lý do thua                                |
-| `ProjectileOutcome` | `Explode` (đục + sát thương + đẩy lùi), `Touch` (chạm nhưng không đục: đạn Dịch chuyển, Hoán đổi, đạn đánh dấu Mưa bom), `Fizzle` (ra khỏi map hoặc hết thời gian bay, chỉ xóa đạn) | Kết quả kết thúc của một viên đạn |
-| `ProjectileKind`    | `Normal`, `Teleport`, `Swap`, `BombMarker`, `Bomb`                                                                                                                                                                    | Loại đạn (chọn sprite/VFX)             |
-| `ItemType`          | `Heal`, `Teleport`, `Swap`, `BombRain`                                                                                                                                                                                | Loại item (mục 7)                        |
-| `HitInfo` (struct)  | `PlayerSlotIdx` byte, `Damage` byte                                                                                                                                                                                   | Một người trúng trong một vụ nổ     |
+- Các bit của `InputState`: `Left`(0), `Right`(1), `Jump`(2), `Down`(3), `Fire`(4), `Mine`(5). `Jump` và `Mine` chỉ là xung (xem 6.4).
+- `MessageType` còn khai báo `UpdateItems` và `JoinRejected` nhưng **không dùng**.
+- `Projectile` serialize: `Id`, `Source`, `Velocity`, `Position`, `MaxDistance`. `Mine`: `Id`, `OwnerName`, `Position`, `Velocity`, `LandPosition`, `LandTime`, `FuseDuration`. `Crate`: `Id`, `Position`, `LandY`, `Landed`.
+- `PlayerSnapshot`: `Name`, `Position`, `Velocity`, `FacingRight`, `Flags` (`Alive`=1, `JumpEvent`=2, `OnGround`=4, `Aiming`=8). `JumpEvent` là cờ một lần, được xóa sau khi đưa vào snapshot.
 
-### 5.4 Kênh truyền, thứ tự & tần suất
+### 5.4 Kênh truyền, thứ tự, tần suất
 
-- Mọi packet liên quan đến **lượt, bắn, item, đạn, nổ, vị trí sau nổ/teleport/swap/hồi máu, thua, kết thúc** đều đi **Reliable Ordered trên cùng một kênh**, nên client nhận đúng thứ tự server gửi (ví dụ `S2CItemUsedPacket` → `S2CPlayerFirePacket` → … → `S2CProjectileExplodedPacket` → `S2CPlayerPositionPacket` → `S2CPlayerLostPacket`).
-- Unreliable Sequenced chỉ dùng cho luồng liên tục (`C2SAimPacket`, `S2CPlayerAimPacket`, `S2CPlayerPositionPacket` khi đang di chuyển/rơi). Vì Unreliable Sequenced và Reliable Ordered là hai kênh độc lập nên **không đảm bảo thứ tự giữa chúng**: `S2CPlayerPositionPacket` và `S2CPlayerAimPacket` có thêm `Tick`; client giữ `Tick` lớn nhất đã áp dụng cho từng người chơi và **bỏ gói có Tick nhỏ hơn hoặc bằng** (trừ gói `IsSnap`, luôn áp dụng và cập nhật Tick).
-- `NetEndpoint.Send/SendToAll` cần hỗ trợ tham số kiểu gửi (`DeliveryMethod`); nếu chưa có thì thêm khi làm gameplay.
-- Server mô phỏng với bước thời gian cố định **50 Hz** (tích lũy `deltaTime` trong `GameServer.Update`); `Tick` tăng 1 mỗi bước.
-- Client nội suy (`Interpolation`) vị trí giữa các snapshot để hiển thị mượt (bỏ qua nội suy khi `IsSnap`).
+- Mọi **sự kiện** (bắn, trúng, chết, hồi sinh, đổi súng, hòm, mìn, kết thúc) đi **ReliableOrdered** để không mất và đúng thứ tự.
+- **Snapshot** đi `Unreliable`, gửi mỗi lần `GameServer.Update` (mỗi frame host) khi phase `MainGame`; `Tick` tăng 1 mỗi lần. Client bỏ snapshot có `Tick <= _lastServerTick`; `_lastServerTick` đặt về 0 khi nhận `S2CGameStarted`.
+- **Input** gửi `Unreliable` khi thay đổi phím thông thường; `force = true` (ví dụ lúc thả phím/xung quan trọng) gửi `ReliableOrdered` để tránh kẹt phím.
+- Client trình bày vị trí bằng nội suy giữa các snapshot (phía Presentation).
+- Thông tin riêng tư (`RemainingBullets`, `Ammo`) chỉ gửi giá trị thật cho chính chủ, người khác nhận 0 (server gửi từng peer một).
 
 ### 5.5 Mất kết nối & timeout
 
-- Đặt `DisconnectTimeout` khoảng 5 giây.
-- Trong Lobby: người rời bị xóa khỏi phòng, server gửi `S2CPlayerLeftPacket`; hủy đếm ngược nếu đang chạy. Host rời → đóng phòng.
-- Trong trận: xử lý theo mục 6.5.
-- Client mất kết nối tới host (`Disconnected(reason)`) → hiện thông báo và quay về Main Menu.
+- Lobby: người rời bị xóa khỏi `_lobbyPlayers` và `_connectionMappings`, server phát `S2CPlayerLeftPacket`; hủy đếm ngược nếu đang chạy.
+- Trong trận: `MatchController.RemovePlayer(name)` xóa người chơi khỏi `Players`; trận tiếp tục với những người còn lại, kết thúc theo điều kiện thắng bình thường.
+- `PostGame`: nếu người rời là người cuối chưa về Lobby thì phòng chuyển sang `Lobby`.
+- Client mất kết nối (`PeerDisconnected`): đóng endpoint, dọn state, bắn sự kiện `Disconnected(reason)` → quay về Main Menu.
+- Host mất kết nối/thoát: server bị `Stop()`, mọi client nhận `Disconnected`.
+- `ReadyCounter.WaitForAllReady(5s)`: quá thời gian chờ thì chờ thêm ít nhất 1 người sẵn sàng rồi vào trận (xem 6.1).
 
 ---
 
 ## 6. Gameplay chi tiết
 
-### 6.1 Luật chơi cốt lõi
-
-- **Số người chơi**: 2–4. Mỗi người điều khiển đúng 1 nhân vật.
-- **HP**: 100.
-- **Thời gian lượt**: 30 giây, chỉ đếm trong phase hành động; dừng khi đã bắn.
-- **Di chuyển**: chỉ đi trái/phải trong `MoveBudget` của lượt, không nhảy. Rơi xuống vực/đáy map = thua ngay.
-- **Gió**: mỗi lượt server random `Wind` trong `[-WindRange, WindRange]`, gửi trong `S2CTurnStartPacket`, áp dụng cho mọi đạn của lượt đó.
-- **Item**: tối đa 1 item mỗi lượt, mỗi item có hồi chiêu tính theo số lượt của chính người dùng (mục 7).
-- **Thứ tự lượt**: theo `PlayerSlotIdx` tăng dần (vòng lại), bỏ qua người đã thua.
-- **Điều kiện thắng**: chỉ còn 1 người sống → người đó thắng; không còn ai → hòa.
-
-### 6.2 Khởi tạo trận (phase `Loading`)
+### 6.1 Khởi tạo trận (`GameServer.StartGame`)
 
 ```
-Server: hết đếm ngược ──► S2CGameStartedPacket (broadcast)
-Mỗi client: load scene Game, dựng TerrainMask (TerrainLoader, cùng MapId) ──► C2SSceneReadyPacket
-Server: chờ đủ C2SSceneReadyPacket của mọi người còn trong phòng (tối đa SceneLoadTimeoutSeconds)
-        người chưa sẵn sàng khi hết giờ → xử lý như Disconnected
-Server: khởi tạo PlayerIngameData cho từng người (Hp, vị trí spawn, Facing, ItemCooldowns = 0)
-        ──► S2CPlayerPositionPacket (R, IsSnap = true) cho từng người
-        ──► S2CTurnStartPacket đầu tiên (người còn sống có PlayerSlotIdx nhỏ nhất)
+Server: hết đếm ngược
+   ├─ chốt _ingamePlayer từ _lobbyPlayers; đặt _playerInLobby = false
+   ├─ tạo ReadyCounter (danh sách tên)
+   ├─ tạo MatchController(names, map) và đăng ký sự kiện
+   ├─ gửi S2CGameStartedPacket (Players, StarterInfo, MapId)
+   ├─ gọi OnMatchBotsRequired(match, botNames) → RuntimeBotManager tạo BotAgent
+   ├─ await ReadyCounter.WaitForAllReady(5s)
+   └─ phase = MainGame  (bắt đầu Update match + gửi snapshot)
+Client: load scene Game → dựng map/nhân vật theo StarterInfo → gửi C2SSceneReadyPacket
 ```
 
-- Vị trí spawn: dùng `MapData.SpawnPoints` nếu có; nếu không, server rải đều theo chiều ngang (`x_i = chiều rộng × (i+1)/(n+1)`) rồi dò xuống tìm mặt đất đặc đầu tiên.
-- Bước chờ `C2SSceneReadyPacket` là bắt buộc: nếu server gửi sự kiện trận trước khi client load xong scene thì gói bị mất.
+- Tất cả `ServerPlayer` được tạo với `IsAlive = false`, `RemainingLives = StarterLives`, `RemainingMines = StartMines`, súng mặc định. Nhân vật xuất hiện nhờ **cơ chế hồi sinh** của `LifeManager` (người chưa sống và còn mạng sẽ được hồi sinh khi `RespawnTimerLeft` về 0), gửi `S2CPlayerRespawnedPacket` với vị trí.
+- Bước chờ `C2SSceneReadyPacket` là bắt buộc để client không bỏ lỡ sự kiện trước khi load xong scene.
+- Bot chỉ bị tạo sau khi gửi `S2CGameStarted` và bị hủy khi trận kết thúc (`OnMatchBotsCleared`).
 
-### 6.3 Vòng đời một lượt
+### 6.2 Luật chơi cốt lõi
 
-Server có 3 phase trong một lượt: `Acting → Resolving → Settling`.
+- **Số người chơi**: 1–4 (người thật + bot).
+- **Mạng sống**: 5 (`StarterLives`). Không có HP.
+- **Mất mạng** khi `Position.y < mapBounds.min.y × 3` (rơi/bị đẩy ra dưới bản đồ, `Map.Terrain.bounds`). `LifeManager` đặt `IsAlive = false`, `RemainingLives--`, `RespawnTimerLeft = 2s` và phát `PlayerDied`.
+- **Hồi sinh** sau `RespawnTime = 2s` nếu còn mạng: vị trí an toàn ngẫu nhiên phía trên một bục (đủ rộng ≥ chiều rộng người chơi), cao hơn đỉnh map 5 đơn vị để rơi xuống; reset input, vận tốc, đặt lại **3 mìn**, súng mặc định với đạn vô hạn (`RemainingBullets = -1`).
+- **Người gây chết**: `LastDamagedSource` ghi người bắn/chủ mìn gần nhất; bị xóa nếu quá `InvulnerabilityTime = 5s` kể từ lần bị đánh cuối. Giá trị này đi theo `S2CPlayerDiedPacket.DamagedSource`.
+- **Điều kiện thắng** (kiểm tra mỗi frame): đếm số người còn `RemainingLives > 0`.
+  - Chỉ có 1 người trong phòng: kết thúc khi người đó hết mạng.
+  - Từ 2 người trở lên: kết thúc khi còn ≤ 1 người còn mạng.
+  - Điều kiện phải giữ liên tục **2 giây** (`_firstOnePlayerTick`) rồi mới phát `GameEnded(lastPlayerName)`. Hòa khi không ai còn mạng (tên null/rỗng).
+- Sau khi kết thúc (`_gameEnded`), input và snapshot bị ngừng.
+
+### 6.3 Di chuyển (`MovementManager`)
+
+| Thông số (`GameConfig`) | Giá trị | Ý nghĩa |
+|---|---|---|
+| `WalkMoveSpeed` | 2.0 | Tốc độ tối đa trên mặt đất |
+| `AirMoveSpeed` | 2.4 | Tốc độ ngang tối đa trên không |
+| `AirAccel` | 7.5 | Gia tốc ngang trên không |
+| `AirDrag` | 1.2 | Giảm tốc khi thả phím trên không |
+| `Gravity` | 11 | Trọng lực |
+| `JumpVelocity` | 3.55 | Vận tốc nhảy |
+| `MaxJump` | 2 | Nhảy đôi |
+| `KnockDecay` | 0.5 | Giảm dần vận tốc bị đẩy |
+| `CounterKnockBrake` | 2.5 | Phanh thêm khi bấm ngược hướng bị đẩy |
+| `PlayerSize` | (0.4, 0.8) | Hộp va chạm (gốc ở chân, giữa theo trục X) |
+| `Grip` | (0.17, 0.13) | Vị trí tay cầm súng so với chân |
+
+- Gia tốc/ma sát mặt đất lấy từ `MapData.GroundAccel` / `GroundFriction` (mặc định 10 / 8 nếu ≤ 0); quay đầu nhanh gấp 1.5 lần gia tốc.
+- Vận tốc mỗi frame = `MoveVelX` (do phím) + `KnockVelX` (do bị đẩy). Bắn súng khóa điều khiển ngược chiều knockback `KnockControlLockTimer = 0.12s`.
+- **Nhảy**: là xung (`JumpLatch`); nhảy lần 1 khi đứng đất, lần 2 trên không nếu còn `JumpsLeft`; đặt cờ `JumpEvent` để client phát animation.
+- **Thả xuống bục**: giữ phím Xuống khi đứng trên bục và bên dưới còn bề mặt (`HasSurfaceBelow`) → `IsGrounded = false` và hạ 0.05 đơn vị.
+- **Va chạm địa hình dạng bục một chiều**: chỉ bắt mặt bục khi đang rơi (`vy ≤ 0`) và đi xuyên từ trên xuống (`FindSurface` giữa vị trí cũ và mới). Đi từ dưới lên thì xuyên qua. Đang đi trên đất mà pixel dưới chân trống thì chuyển sang rơi.
+- Hướng nhìn (`FacingRight`) thay đổi theo phím Trái/Phải.
+
+### 6.4 Bản đồ (`WalkMask`) và địa hình
+
+- Mỗi `MapData` có `WalkableMask` (Texture2D, bật Read/Write): pixel **trắng tuyệt đối (255,255,255,255)** là chỗ đứng được, còn lại là trống. Đây chỉ là mask va chạm; hình ảnh hiển thị dùng `MapData.Terrain`/`Background`.
+- Gốc tọa độ thế giới (0,0) nằm **giữa ảnh**; `PixelsPerUnit = 100`. Có `HalfWidth`, `HalfHeight`.
+- Địa hình **không bị phá huỷ**. `WalkMask` chỉ đọc, dựng một lần ở `MatchController`.
+- `BuildLands()` quét từng hàng pixel, gom các đoạn trắng liên tiếp thành danh sách `Land { MinX, MaxX, Y (mép trên), Row, StartCol, EndCol }`, dùng để: chọn vị trí hồi sinh, chọn chỗ rơi hòm, và làm quan sát cho bot.
+- API chính: `IsSolidAt(x, y)`, `FindSurface(x, lowerY, upperY, out surfaceY)`, `HasSurfaceBelow(pos)`.
+- `MapData` gồm: `Id`, `Name`, `Overview`, `Background`, `Terrain`, `WalkableMask`, `GroundFriction`, `GroundAccel`. Danh sách map trong `MapList`; server/client tra theo `Id`.
+
+### 6.5 Input (`InputState`)
+
+| Phím (người chơi) | Trường | Ghi chú |
+|---|---|---|
+| Trái / Phải (A / D) | `LeftKeyPressed`, `RightKeyPressed` | Giữ để chạy; đồng thời cả hai = đứng yên |
+| Nhảy (W / Space) | `JumpKeyPressed` | Xung: server chỉ nhận khi chuyển từ false → true (`JumpLatch`) |
+| Xuống (S) | `DownKeyPressed` | Thả xuống bục bên dưới |
+| Bắn (J / chuột) | `FireKeyPressed` | Giữ để bắn liên tục theo `FireCooldown` |
+| Ném mìn (K) | `MineKeyPressed` | Xung (`MineLatch`) |
+
+> Phím cụ thể do `InputHandler` phía Unity quyết định; bảng trên theo phím bot dùng ở `Heuristic` (A/D/W/S/J/K).
+
+Server từ chối (bỏ qua) input khi: phase ≠ `MainGame`, chưa có `MatchController`, người gửi không có trong trận, nhân vật không còn sống, hoặc trận đã kết thúc.
+
+### 6.6 Vũ khí và bắn (`AttackManager`)
+
+`WeaponData` (ScriptableObject): `Id`, `Name`, `Sprite`, `MuzzleOffset`, `FireCooldown`, `BulletSpeed`, `Power`, `Ammo`, `ProjectileCount`, `SpreadAngle`, `StarterWeapon`, `MaxDistance`, `FireSfx`, `ReloadSfx`.
+
+- Súng mặc định: `StarterWeapon = true` (hoặc phần tử đầu danh sách nếu không có). Đạn vô hạn (`RemainingBullets = -1`).
+- **Bắn** khi `FireKeyPressed` và `FireCooldown ≤ 0` và `WeaponSwapTimer ≤ 0`.
+  - `origin = Position + (face × (Grip.x + MuzzleOffset.x), Grip.y + MuzzleOffset.y)`.
+  - Sinh `ProjectileCount` viên, rải đều trong `SpreadAngle` quanh hướng ngang; vận tốc `= (face·cos, sin) × BulletSpeed`.
+  - Sau khi bắn: `FireCooldown = weapon.FireCooldown`, `KnockControlLockTimer = 0.12s`. Nếu có đạn hữu hạn thì trừ 1; về 0 thì **tự đổi về súng mặc định** với `WeaponSwapDelay = 2s`.
+  - Phát `OnFired` → `S2CPlayerFiredPacket`.
+- **Ngắm**: `Aiming = true` khi bấm bắn và giữ 2 giây sau lần bắn cuối (`AimingTimer`); client dùng cờ `Flags.Aiming` để vẽ tư thế cầm súng.
+- **Bay đạn**: server cập nhật `pos += velocity × dt`, cộng dồn `Traveled`. **Không có trọng lực hay gió, đạn bay thẳng.**
+- **Va chạm đạn–người**: kiểm tra đoạn thẳng (frame trước → frame này) với hộp AABB của từng người còn sống, không đang hồi sinh, không phải người bắn (chọn người chạm sớm nhất). Đạn **không** va chạm địa hình (xuyên bục).
+- **Khi trúng**: đẩy lùi nạn nhân theo hướng đạn với lực `Power`: `KnockVelX += dir.x × Power`; nếu `dir.y > 0` thì đặt `Velocity.y = dir.y × Power` và nhảy khỏi mặt đất. Đặt `IsHitKnockback`, `LastDamagedSource`, `LastDamagedTime`. Đạn bị xóa.
+- **Combo (`HitStreak`)**: mỗi người bắn có bộ đếm số lần trúng liên tiếp; mỗi lần trúng làm mới cửa sổ 1.5 giây, hết cửa sổ thì reset. Giá trị gửi trong `S2CPlayerHitPacket.HitStreak`.
+- **Xóa đạn** khi trúng người, hoặc `|x| ≥ 100`, hoặc `Traveled ≥ MaxDistance` (nếu `MaxDistance > 0`).
+- `ProjectileCount > 1` cho phép shotgun; đạn của người đã bị xóa khỏi trận vẫn bay hết.
+
+### 6.7 Hòm vũ khí (`CrateManager`)
+
+| Thông số | Giá trị |
+|---|---|
+| `CrateSpawnInterval` | 15 giây (chỉ đếm khi chưa đủ hòm) |
+| `MaxCrates` | 2 |
+| `CrateMinSpacing` | 1.5 (khoảng cách ngang tối thiểu giữa 2 hòm) |
+| `CrateSize` | (0.4, 0.4) |
+| `CrateFallSpeed` | 7 |
+
+- Hòm sinh trên đầu bản đồ (`HalfHeight + 10`) tại một `Land` ngẫu nhiên đủ rộng, rơi thẳng xuống `LandY` rồi `Landed = true`. Thử tối đa 20 lần để tránh quá gần hòm khác.
+- Nhặt khi hộp người chơi giao hộp hòm, hòm đã chạm đất, và độ cao chênh ≤ 0.25 (cùng bục).
+- Vũ khí nhặt được: ngẫu nhiên trong các súng **không phải starter**, loại trừ súng đang cầm (nếu còn lựa chọn). Phát `OnCrateCollected` rồi `EquipWeapon(weapon, swapDelay = 2s)` → `S2CCrateCollectedPacket` + `S2CPlayerLoadoutPacket`.
+- Trong thời gian `WeaponSwapTimer` người chơi không bắn được.
+
+### 6.8 Mìn (`MineManager`)
+
+| Thông số | Giá trị |
+|---|---|
+| `StartMines` | 3 (cấp lại mỗi lần hồi sinh) |
+| `MineFuseDuration` | 2.5 s |
+| `MineGravity` | 13 |
+| `MineThrowSpeedX / Y` | 1.5 / 0.65 |
+| `MineBounceDamping` | 0.15 |
+| `MineGroundSlideDamping` | 0.35 |
+| `MineBounceMinVelocity` | 0.8 |
+| `MineBlastRadius` | 1.5 |
+| `MineMaxKnockbackX / Y` | 7.5 / 5.2 |
+
+- **Ném**: xung `MineKeyPressed` khi còn mìn. Vị trí đầu `= Position + (±0.2, 0.22)`, vận tốc đầu `= (dir × 1.5 + MoveVelX × 0.2, 0.65)`.
+- Server **mô phỏng trước toàn bộ quỹ đạo** (bước 1/60 s, nảy lên bục có giảm chấn) để tính `LandPosition` và `LandTime`, rồi gửi trong `S2CMineSpawnedPacket`. Client có thể nội suy/mô phỏng quỹ đạo để hiển thị (mìn không có packet cập nhật vị trí).
+- Mìn **nổ sau đúng `FuseDuration`** tính từ lúc ném, kể cả đang bay. Phát `S2CMineExplodedPacket { MineId }` (client tự vẽ nổ tại vị trí mìn).
+- **Vụ nổ**: mọi người còn sống trong `MineBlastRadius` bị đẩy: `falloff = clamp01(1 − dist/R × 0.75)`; `KnockVelX += dirX × 7.5 × falloff`, `Velocity.y = max(vy, 5.2 × falloff)`, nhảy khỏi mặt đất. Tính cả chủ mìn. Không có sát thương ngoài việc đẩy lùi.
+- Ghi `LastDamagedSource = chủ mìn` để tính người gây chết.
+
+### 6.9 Dữ liệu người chơi trong trận (`ServerPlayer`)
+
+| Nhóm | Trường |
+|---|---|
+| Chuyển động | `Position`, `Velocity`, `KnockVelX`, `MoveVelX`, `FacingRight`, `JumpLatch`, `JumpsLeft`, `JumpEvent`, `KnockControlLockTimer`, `IsHitKnockback` |
+| Vũ khí | `CurrentWeapon`, `RemainingBullets`, `FireCooldown`, `WeaponSwapTimer`, `RemainingMines`, `MineLatch` |
+| Trạng thái | `InputState`, `IsGrounded`, `IsAlive`, `RemainingLives`, `RespawnTimerLeft`, `LastDamagedSource`, `LastDamagedTime`, `Aiming`, `AimingTimer` |
+
+### 6.10 Vòng cập nhật server mỗi frame
 
 ```
-Server: chọn người kế tiếp còn sống, random gió, MoveBudgetLeft = MoveBudget,
-        HasFired = false, ItemUsedThisTurn = false,
-        giảm CooldownLeft của từng ô item của người đó đi 1 (tối thiểu 0)
-        ──► S2CTurnStartPacket (broadcast: gió, ItemCooldowns, TerrainSolidCount)
-
-── Acting (đếm TurnTimeSeconds, server là đồng hồ chuẩn) ──────────────────────────
-Người có lượt:
-    giữ A/D        ─► C2SMoveInputPacket(±1)  ─► server mô phỏng ─► S2CPlayerMoveStatePacket
-                                                                      + S2CPlayerPositionPacket (~20Hz, US)
-    thả A/D        ─► C2SMoveInputPacket(0)   ─► S2CPlayerMoveStatePacket (dừng) + Position (R, gói cuối)
-    Lên/Xuống      ─► C2SAimPacket            ─► S2CPlayerAimPacket
-    phím 1–3       ─► Hồi máu : C2SUseItemPacket(slot) ─► S2CItemUsedPacket + S2CPlayerPositionPacket (R, Hp mới)
-                      Item đạn: chọn/bỏ chọn cục bộ (HUD); chưa gửi gì
-    giữ Space      ─► (cục bộ) nạp lực 0→100% trong ChargeTimeSeconds
-    thả Space      ─► C2SFirePacket(angle, power, itemSlotIdx hoặc -1)
-Hết TurnTimeSeconds mà chưa bắn → server dừng di chuyển (gửi MoveState dir 0), bỏ lượt:
-    item không bị trừ, không tính hồi chiêu → thẳng sang Settling (không tự bắn, kể cả đang giữ Space)
-
-── Resolving (khóa input, dừng đồng hồ lượt) ──────────────────────────────────────
-Server chấp nhận bắn: HasFired = true, dừng di chuyển người bắn (MoveState dir 0), phase = Resolving
-    (nếu có item: ItemUsedThisTurn = true, CooldownLeft của ô = CooldownTurns)
-    ──► S2CItemUsedPacket (nếu có item) ──► S2CPlayerFirePacket (ProjectileId #0, Velocity)
-Mỗi tick 50 Hz:
-    1. đến hạn sinh bom con (hàng đợi của Mưa bom)        ──► S2CProjectileSpawnPacket
-    2. ProjectileSim.Step từng đạn theo ProjectileId tăng dần
-       đạn kết thúc ──► xử lý theo Outcome (bảng 6.4) ──► S2CProjectileExplodedPacket
-           ├─ Explode : CarveCircle → DamageSystem → knockback          ──► Exploded(Hits)
-           │             rồi S2CPlayerPositionPacket (R) cho người đổi Hp/bị đẩy
-           ├─ Touch   : Dịch chuyển / Hoán đổi ──► S2CItemEffectPacket
-           │                                       + S2CPlayerPositionPacket (R, IsSnap)
-           │            Đạn đánh dấu Mưa bom   ──► đưa bom con vào hàng đợi
-           └─ Fizzle  : chỉ xóa đạn
-    3. PlayerSim.Step cho mọi người (mất đất dưới chân thì rơi)
-    4. gửi S2CPlayerPositionPacket (US ~20Hz) cho người đang rơi/bị đẩy; gói cuối khi dừng (R)
-    5. ai hết HP / rơi vực ──► S2CPlayerLostPacket (R)
-
-── Settling ───────────────────────────────────────────────────────────────────────
-Điều kiện vào: không còn đạn đang bay, hàng đợi bom con rỗng.
-Chờ không còn ai đang rơi/bị đẩy (tối đa SettleTimeoutSeconds, sau đó ép dừng).
-Còn ≥ 2 người sống ──► S2CTurnStartPacket kế tiếp
-Còn ≤ 1 người sống ──► S2CMatchEndPacket (phase GameOver, mục 6.6)
+GameServer.Update(dt):
+    _endpoint.Poll()
+    nếu phase == MainGame:
+        MatchController.Update(dt):
+            với mỗi người chơi: MovementManager.Step → AttackManager.StepPlayer → ném mìn nếu MineLatch
+            nếu chưa kết thúc:
+                LifeManager.Step (chết/hồi sinh)
+                AttackManager.StepProjectiles (di chuyển đạn, va chạm, knockback)
+                CrateManager.Step (sinh/rơi/nhặt hòm)
+                MineManager.Step (mìn nổ, knockback)
+                kiểm tra điều kiện thắng (giữ 2 giây)
+        _tick++
+        gửi S2CSnapshotPacket (Unreliable) cho mọi client
 ```
 
-Server từ chối (bỏ qua, không phản hồi lỗi) input khi:
-
-
-| Input                | Điều kiện bị từ chối                                                                                                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `C2SMoveInputPacket` | Không phải lượt của người gửi, phase ≠`Acting`, đã bắn, hết`MoveBudgetLeft` (khi `Direction ≠ 0`)                                                                                                |
-| `C2SAimPacket`       | Không phải lượt, phase ≠`Acting`, đã bắn; góc ngoài `AimAngleRange` bị kẹp lại                                                                                                                    |
-| `C2SUseItemPacket`   | Không phải lượt, phase ≠`Acting`, đã bắn, `ItemUsedThisTurn`, `ItemSlotIdx` không hợp lệ, `CooldownLeft > 0`, item không phải loại tức thời, Hồi máu khi `Hp == PlayerHp` (không trừ item) |
-| `C2SFirePacket`      | Không phải lượt, phase ≠`Acting`, đã bắn, `Power` ngoài [0, 1]; nếu `ItemSlotIdx ≥ 0`: `ItemUsedThisTurn`, ô không hợp lệ, `CooldownLeft > 0`, item là loại tức thời (Hồi máu)            |
-
-### 6.4 Đồng bộ đạn (projectile)
-
-**Nguyên tắc**: client bay đạn bằng vật lý (trọng lực + gió) để hiển thị mượt, **không kiểm tra va chạm**; thời điểm, vị trí và kết quả nổ do server quyết định và gửi trong `S2CProjectileExplodedPacket`.
-
-- **Server** (`ProjectileSim`): giữ `List<Projectile>` với `ProjectileId` tăng dần (reset mỗi trận). Mỗi tick (dt = 1/50 s), theo thứ tự `ProjectileId` tăng dần:
-  `v.x += Wind × dt; v.y += Gravity × dt; pos += v × dt`.
-  Đạn kết thúc khi: chạm điểm đặc của `TerrainMask` → `Explode` hoặc `Touch` (theo loại đạn); chạm hitbox người chơi (bán kính `PlayerHitRadius`, bỏ qua người bắn trong `ShooterGraceSeconds` đầu) → như trên; ra ngoài biên trái/phải/đáy map hoặc quá `ProjectileMaxLifetimeSeconds` → `Fizzle`. Bay lên cao hơn đỉnh map thì vẫn tiếp tục.
-- **Client** (`ProjectileView`): khi nhận `S2CPlayerFirePacket` / `S2CProjectileSpawnPacket`, tạo đạn tại `Origin` với `Velocity` rồi tích phân **cùng công thức, cùng bước 50 Hz, cùng `Wind` của lượt** (client dùng gió của `S2CTurnStartPacket` mới nhất). Khi nhận `S2CProjectileExplodedPacket`: snap đạn về `Position`, xóa đạn, rồi xử lý theo `Outcome`:
-  - `Explode`: `TerrainMask.CarveCircle(CenterPx, RadiusPx)` + cập nhật texture + VFX nổ + số sát thương từ `Hits`.
-  - `Touch`: VFX nhỏ tại `Position`, không đục.
-  - `Fizzle`: chỉ xóa đạn.
-- Không cần `Tick` trong `S2CPlayerFirePacket`: packet bắn và packet nổ đi cùng kênh, cùng độ trễ nên khoảng cách thời gian giữa chúng được giữ nguyên. Ở LAN, đạn client có thể bay xuyên đất vài frame trước khi packet nổ đến; chấp nhận được.
-- **Đạn con (Mưa bom)**: khi đạn đánh dấu `Touch`, server đưa `ChildCount` bom vào hàng đợi, mỗi quả sinh cách nhau `ChildSpawnInterval` giây; tới hạn thì gửi `S2CProjectileSpawnPacket` với `Origin` và `Velocity` tường minh. Không dùng seed random chung.
-- Lượt chỉ sang `Settling` khi `projectiles.Count == 0` và hàng đợi sinh bom rỗng. Phát bắn của người đã rớt mạng vẫn được server mô phỏng hết.
-- **Safety net**: nếu `Resolving` kéo dài quá `ResolveTimeoutSeconds`, server cho mọi đạn còn lại `Fizzle` rồi sang `Settling`.
-
-**Kết quả theo loại đạn**
-
-
-| Loại đạn (`Kind`)          | Outcome khi chạm | Xử lý server                                                                                       |
-| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
-| `Normal` (đạn thường)     | `Explode`         | Đục`ExplosionRadius`, sát thương `MaxDamage`, đẩy lùi                                        |
-| `Bomb` (bom con Mưa bom)     | `Explode`         | Đục`ChildExplosionRadius`, sát thương `ChildMaxDamage`, đẩy lùi                              |
-| `Teleport`                    | `Touch`           | `ItemSystem` dịch chuyển người bắn tới điểm chạm (mục 7.3), gửi `S2CItemEffectPacket`     |
-| `Swap`                        | `Touch`           | `ItemSystem` hoán đổi với người gần điểm chạm nhất (mục 7.3), gửi `S2CItemEffectPacket` |
-| `BombMarker`                  | `Touch`           | Không đục, không sát thương; sinh bom con                                                     |
-| Bất kỳ, ra ngoài/quá hạn | `Fizzle`          | Xóa đạn; item đã dùng vẫn tính hồi chiêu                                                   |
-
-### 6.5 Thua, thoát, mất kết nối
-
-- Thua do HP về 0 hoặc rơi vực: server gửi `S2CPlayerLostPacket`; người đó chuyển sang chế độ quan sát (vẫn ở trong phòng, không còn lượt, nhân vật bị ẩn/làm mờ).
-- Người chơi thoát (Esc → rời trận) hoặc rớt mạng: server xử lý như thua (`Reason = Quit` hoặc `Disconnected`) rồi gửi `S2CPlayerLeftPacket`.
-- Nếu người đó đang có lượt ở phase `Acting`: lượt kết thúc ngay (sang `Settling`) và chuyển cho người kế tiếp.
-- Nếu người đó đã bắn và đang ở `Resolving`: đạn vẫn được mô phỏng đến hết (đạn thuộc server), rồi `Settling` như bình thường.
-- Nếu người đó là mục tiêu của Hoán đổi/Dịch chuyển, hoặc đang bị đẩy: xử lý như bình thường qua `S2CPlayerLostPacket`.
-- Nếu **host** thoát/mất kết nối: phòng đóng, các client quay về Main Menu.
-- Việc kiểm tra "còn ≤ 1 người sống" chỉ thực hiện ở cuối `Settling` (không kết thúc ngay giữa lúc đạn còn bay), để Mưa bom/nhiều người chết cùng lúc cho kết quả hòa/thắng đúng.
-
-### 6.6 Kết thúc trận và quay về Lobby
-
-```
-Server (cuối Settling, còn ≤ 1 người sống) ──► S2CMatchEndPacket { WinnerSlotIdx (-1 = hòa) }
-                                              phase = GameOver (phòng vẫn khóa)
-Client: hiện GameOverPanel
-    Thoát        ─► Disconnect ─► về MainMenu
-    Về Lobby     ─► (chỉ host) C2SReturnToLobbyPacket
-Server: reset MatchState (xóa PlayerIngameData, ItemCooldowns, projectile, TerrainMask), phase = Lobby (mở khóa phòng)
-        giữ nguyên Players còn lại, map, danh sách item đã chọn
-        ──► S2CReturnToLobbyPacket (broadcast)
-Client: load scene Lobby
-```
-
-- Nếu những người cuối cùng thua cùng lúc → `WinnerSlotIdx = -1` (hòa).
-- Host rời ở Game Over → phòng đóng, mọi người về Main Menu.
-
-### 6.7 Thông số mặc định (`GameConfig`, có thể tinh chỉnh)
-
-
-| Thông số                               | Giá trị khởi điểm                 | Ghi chú                                                  |
-| ---------------------------------------- | -------------------------------------- | --------------------------------------------------------- |
-| `MaxPlayers` (`Constants.MaxConnection`) | 4                                      |                                                           |
-| `MinPlayersToStart`                      | 2                                      |                                                           |
-| `CountdownSeconds`                       | 3                                      | Đếm ngược ở Lobby                                    |
-| `SceneLoadTimeoutSeconds`                | 15                                     | Chờ`C2SSceneReadyPacket`                                 |
-| `PlayerHp`                               | 100                                    |                                                           |
-| `TurnTimeSeconds`                        | 30                                     | Chỉ đếm ở phase`Acting`                               |
-| `MaxItemSlots`                           | 3                                      | Số ô item mỗi người                                  |
-| `MoveBudget`                             | ~6 đơn vị/lượt                    |                                                           |
-| `MoveSpeed`                              | ~2 đơn vị/giây                     |                                                           |
-| `Gravity`                                | ~ -20 đơn vị/s²                    | Đạn và người chơi rơi                              |
-| `MaxProjectileSpeed`                     | ~25 đơn vị/s                        | Ứng với lực 100%                                       |
-| `MuzzleOffset`                           | ~0.6 đơn vị                         | Khoảng cách từ thân tới đầu nòng (`Origin`)       |
-| `AimAngleRange`                          | -90° đến +90° (theo hướng nhìn) | Lên/Xuống ~60°/giây                                   |
-| `ChargeTimeSeconds`                      | 1.5                                    | 0% → 100%                                                |
-| `WindRange`                              | -5 đến +5                            | Gia tốc ngang lên đạn                                 |
-| `ExplosionRadius`                        | ~2.5 đơn vị                         | Lỗ đục và vùng sát thương của đạn thường     |
-| `MaxDamage`                              | 50                                     | Tại tâm nổ (đạn thường)                            |
-| `KnockbackForce`                         | ~8 đơn vị/s                         | Nhân hệ số giảm tuyến tính theo khoảng cách       |
-| `PlayerHitRadius`                        | ~0.5 đơn vị                         | Đạn chạm người chơi thì nổ                        |
-| `ShooterGraceSeconds`                    | 0.2                                    | Đạn không chạm chính người bắn trong khoảng này |
-| `ProjectileMaxLifetimeSeconds`           | 15                                     | Quá hạn →`Fizzle`                                      |
-| `SettleTimeoutSeconds`                   | 5                                      | Chờ người rơi/bị đẩy ổn định                    |
-| `ResolveTimeoutSeconds`                  | 30                                     | Safety net cho phase`Resolving`                           |
-| `PositionSendRate`                       | 20 Hz                                  |                                                           |
-| `ServerTickRate`                         | 50 Hz                                  |                                                           |
-
-Thông số riêng của từng item nằm trong `ItemData` (mục 7.4).
-
-### 6.8 Sát thương
-
-- Áp dụng cho **mọi người trong bán kính, kể cả người bắn** (tự gây sát thương cho mình).
-- Giảm tuyến tính theo khoảng cách `d` từ tâm nổ tới vị trí người chơi: `damage = round(MaxDamage × (1 − d / R))` với `d < R`; tại tâm = `MaxDamage`, tại biên bán kính = 0. (`MaxDamage`, `R` là của đạn thường hoặc của bom con.)
-- Người chơi trong bán kính bị đẩy lùi theo hướng từ tâm nổ ra, lực `KnockbackForce × (1 − d / R)`.
-- Bị đẩy ra ngoài bản đồ hoặc rơi xuống đáy → thua ngay (`FellOff`).
-- Không có sát thương: đạn Dịch chuyển, Hoán đổi, đạn đánh dấu Mưa bom, Hồi máu.
-
-### 6.9 Mô phỏng người chơi (`PlayerSim`, server)
-
-- Bám mặt đất dựa trên `TerrainMask.IsSolid`; leo dốc nhỏ, không leo được vách quá dốc.
-- Khi bên dưới không còn đất (do nổ đục, hoặc sau Dịch chuyển/Hoán đổi) → rơi tự do dưới trọng lực.
-- Không di chuyển khi không phải lượt, ngoài phase `Acting`, hoặc hết `MoveBudgetLeft`.
-- Trạng thái trong trận lưu ở `PlayerIngameData`:
-
-
-| Field              | Kiểu   | Ý nghĩa                                                                                                  |
-| ------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `PlayerSlotIdx`    | byte    | Slot (0..3)                                                                                                |
-| `Position`         | Vector2 | Vị trí thế giới                                                                                        |
-| `Velocity`         | Vector2 | Vận tốc (dùng khi rơi/bị đẩy)                                                                       |
-| `Facing`           | sbyte   | Hướng nhìn -1/+1                                                                                        |
-| `AimAngle`         | float   | Góc bắn hiện tại                                                                                       |
-| `Hp`               | int     | Máu hiện tại                                                                                            |
-| `IsAlive`          | bool    | Còn sống                                                                                                 |
-| `MoveBudgetLeft`   | float   | Quãng đi còn lại trong lượt                                                                          |
-| `MoveDirection`    | sbyte   | -1/0/+1                                                                                                    |
-| `HasFired`         | bool    | **[mới]** Đã bắn trong lượt                                                                          |
-| `ItemUsedThisTurn` | bool    | **[mới]** Đã dùng item trong lượt                                                                    |
-| `ItemIds`          | short[] | **[mới]** Item đã chốt theo ô (từ lobby)                                                             |
-| `ItemCooldownLeft` | byte[]  | **[mới]** Số lượt còn phải chờ của từng ô; giảm 1 ở đầu mỗi lượt của chính người đó |
+Các sự kiện của `MatchController` (`PlayerFired`, `PlayerHit`, `PlayerDied`, `PlayerRespawned`, `PlayerLoadout`, `CrateSpawned`, `CrateCollected`, `MineSpawned`, `MineExploded`, `GameEnded`) được `GameServer` chuyển thành packet tương ứng (mục 5.3).
 
 ---
 
-## 7. Item
+## 7. Bot AI (Unity ML-Agents)
 
-### 7.1 Quy tắc chung
+### 7.1 Vai trò
 
-- Mỗi người chọn tối đa `MaxItemSlots` (3) item ở Lobby; **mỗi loại tối đa 1 ô** (vì hồi chiêu tính theo ô, chọn trùng sẽ lách được hồi chiêu).
-- **Tối đa 1 item mỗi lượt**, chỉ dùng được ở phase `Acting` và **trước khi bắn**.
-- **Hồi chiêu theo lượt của chính người dùng**: khi dùng item, ô đó có `CooldownLeft = CooldownTurns`. Ở đầu mỗi lượt của người đó, `CooldownLeft` giảm 1 (tối thiểu 0) rồi mới gửi `S2CTurnStartPacket` (kèm `ItemCooldowns`). Item dùng được khi `CooldownLeft == 0`. Ví dụ `CooldownTurns = 3`: dùng ở lượt k thì dùng lại được ở lượt k+3 của người đó.
-- Hồi chiêu **bắt đầu ngay khi dùng** (Hồi máu: lúc `S2CItemUsedPacket`; item đạn: lúc bắn), kể cả khi đạn sau đó `Fizzle` hoặc Hoán đổi không có mục tiêu. Hết giờ mà chưa bắn thì item đạn không bị dùng, không tính hồi chiêu.
-- Hai nhóm item:
-  - **Item tức thời** (Hồi máu): dùng bằng `C2SUseItemPacket`, tác dụng ngay, **không kết thúc lượt**, vẫn được di chuyển/ngắm/bắn sau đó (bằng đạn thường vì đã dùng item trong lượt).
-  - **Item đạn** (Dịch chuyển, Hoán đổi, Mưa bom): người chơi chọn ô trên HUD, khi thả Space thì `C2SFirePacket` mang theo `ItemSlotIdx`; phát bắn đó thay cho đạn thường.
-- Người chơi ngoài lượt, đã thua hoặc ở phase khác `Acting` không dùng được item.
-- Mọi thứ do server quyết định; client chỉ hiển thị trạng thái hồi chiêu từ `ItemCooldowns` và `S2CItemUsedPacket`.
+- Host bấm **Thêm bot** → server tạo `PlayerInfo { PlayerName = "Bot_<slot+1>" }` (thêm hậu tố `_AI` nếu trùng), chiếm slot trống, báo `S2CPlayerJoinedPacket`. Bot luôn được coi là "đang ở Lobby".
+- Khi vào trận, `RuntimeBotManager` tạo một `BotAgent` (prefab `runtimeBotPrefab`) cho mỗi bot và `BindMatch(match, botName)`. Khi hết trận hoặc đóng phòng, bot bị hủy.
+- Bot điều khiển nhân vật bằng cách tạo `InputState` và gọi `MatchController.HandlePlayerInput`, **cùng đường đi với input của người thật**.
 
-### 7.2 Danh sách item
+### 7.2 Quan sát (69 giá trị, đã chuẩn hóa)
 
-Giá trị là khởi điểm, tinh chỉnh trong `ItemData`. Id gợi ý chỉ mang tính minh họa; id thật lấy theo `ItemDataList`.
+| Nhóm | Số lượng | Nội dung |
+|---|---|---|
+| Bản thân | 12 | vị trí, vận tốc, knockback, hướng, trên đất, số lần nhảy, sẵn sàng bắn, sẵn sàng đổi súng, đạn, mìn |
+| Súng hiện tại | 7 | loại starter, cooldown, tốc độ đạn, power, tầm, số viên, độ tản |
+| Địa hình quanh chân | 7 | khoảng cách tới mép trái/phải, có bục nhảy tới được ở các độ lệch ±1.8 và ±3.5, có bề mặt bên dưới |
+| Hướng tới bục khác gần nhất | 2 | |
+| Đối thủ gần nhất | 15 | vị trí tương đối, vận tốc, hướng, mép, mìn, có thể bị bắn trúng ngay |
+| Hòm gần nhất | 4 | |
+| Mìn gần nhất (của mình, của địch) | 5 + 5 | điểm nổ tương đối, thời gian còn lại, trong tầm nổ |
+| Đạn địch nguy hiểm nhất | 6 | trong `ThreatHorizon = 1.5s` |
+| Dự đoán điểm rơi nếu ném mìn | 4 | |
+| Tỉ lệ mạng | 2 | của mình, của địch ít mạng nhất |
 
+### 7.3 Hành động (4 nhánh rời rạc)
 
-| Id gợi ý | Tên                | Loại (`ItemType`) | Nhóm      | Hồi chiêu (lượt) | Tóm tắt tác dụng                                                                               |
-| ---------- | ------------------- | ------------------ | ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
-| 1          | Hồi máu           | `Heal`             | Tức thời | 3                    | Cộng`HealAmount` (30) HP, tối đa `PlayerHp`                                                     |
-| 2          | Đạn dịch chuyển | `Teleport`         | Đạn      | 4                    | Người bắn dịch chuyển tới điểm đạn chạm                                                 |
-| 3          | Hoán đổi         | `Swap`             | Đạn      | 4                    | Đổi chỗ người bắn với người gần điểm chạm nhất trong`SwapSearchRadius` (3 đơn vị) |
-| 4          | Mưa bom            | `BombRain`         | Đạn      | 5                    | Đạn đánh dấu chạm đất rồi`ChildCount` (5) quả bom rơi từ trên cao quanh điểm đó   |
+| Nhánh | Giá trị |
+|---|---|
+| 0 – Di chuyển | 0 đứng, 1 trái, 2 phải |
+| 1 – Dọc | 0 không, 1 nhảy, 2 thả xuống bục |
+| 2 – Bắn | 0 không, 1 bắn |
+| 3 – Mìn | 0 không, 1 ném |
 
-### 7.3 Mô tả chi tiết từng item
+`WriteDiscreteActionMask` chặn các hành động không hợp lệ (hết nhảy, không có bục bên dưới, đang đổi súng, hết mìn). Nhảy và ném mìn được chuyển thành **xung** (chỉ ở cạnh lên).
 
-**1. Hồi máu (`Heal`)**
+### 7.4 Phần thưởng (huấn luyện, `isTraining = true`)
 
-- Cách dùng: phím/ô item → `C2SUseItemPacket(slot)`.
-- Server từ chối (không trừ item, không tính hồi chiêu) nếu `Hp == PlayerHp`.
-- Server: `Hp = min(Hp + HealAmount, PlayerHp)`, `ItemUsedThisTurn = true`, bắt đầu hồi chiêu; gửi `S2CItemUsedPacket` rồi `S2CPlayerPositionPacket` (R, `Hp` mới).
-- Sau khi dùng, người chơi vẫn di chuyển, ngắm và bắn (đạn thường) trong lượt; không thể dùng thêm item.
-- Client: VFX hồi máu, thanh HP tăng; số hồi = `Hp` mới − `Hp` cũ.
+- Kết thúc ván: +1 thắng, −1 thua, 0 hòa (`FinishEpisode`).
+- Chết −0.2; đối thủ chết +0.2; tự tay hạ +0.1; trúng đối thủ +0.02 (cộng combo, power, đẩy về phía mép); bị trúng trừ tương ứng.
+- Nhặt hòm +0.06 (khi cần súng) / +0.01.
+- Mìn: chi phí ném −0.003, +0.006 nếu nhắm trúng địch, −0.004 nếu tự đặt rủi ro; trúng địch +0.03 (+falloff); tự trúng −0.01.
+- Phạt bước nhỏ −0.00001.
 
-**2. Đạn dịch chuyển (`Teleport`)**
+### 7.5 Huấn luyện
 
-- Cách dùng: chọn ô item → bắn (`C2SFirePacket` với `ItemSlotIdx`). Đạn bay theo vật lý như đạn thường nhưng **không đục đất, không sát thương** (`Kind = Teleport`).
-- Đạn chạm địa hình/người chơi (`Outcome = Touch`) tại `Position`:
-  - Server đặt người bắn tại điểm chạm; nếu điểm đó nằm trong đất thì dịch lên trên đến vị trí trống gần nhất (`ToPos`).
-  - Gửi `S2CProjectileExplodedPacket(Touch)` → `S2CItemEffectPacket(Teleport, TargetSlot = -1, FromPos, ToPos)` → `S2CPlayerPositionPacket(IsSnap = true, R)`.
-  - Sau đó `PlayerSim` xử lý bình thường: nếu dưới chân không có đất thì rơi, rơi xuống đáy/vực thì thua (`FellOff`).
-- Đạn ra khỏi map (`Fizzle`): item mất, không dịch chuyển, vẫn tính hồi chiêu.
-- Client: VFX biến mất tại `FromPos`, xuất hiện tại `ToPos`; đặt thẳng vị trí, **không nội suy**.
-
-**3. Hoán đổi (`Swap`)**
-
-- Cách dùng: như Dịch chuyển; đạn không đục đất, không sát thương (`Kind = Swap`).
-- Khi chạm (`Touch`) tại `Position`:
-  - Tìm người **còn sống, không phải người bắn**, gần điểm chạm nhất, trong `SwapSearchRadius`.
-  - Có mục tiêu: hai bên đổi vị trí. `S2CItemEffectPacket(Swap, TargetSlot = slot mục tiêu, FromPos = vị trí cũ của người bắn, ToPos = vị trí cũ của mục tiêu)` rồi hai `S2CPlayerPositionPacket(IsSnap = true, R)`. Hướng nhìn giữ nguyên của mỗi người.
-  - Không có mục tiêu: `S2CItemEffectPacket(Swap, TargetSlot = -1, ...)`, không đổi gì; client hiện "Trượt!". Item vẫn tính hồi chiêu.
-- Sau hoán đổi, ai mất đất dưới chân thì rơi; xử lý thua như bình thường.
-
-**4. Mưa bom (`BombRain`)**
-
-- Cách dùng: chọn ô item → bắn. Đạn đánh dấu (`Kind = BombMarker`) **không đục, không sát thương**.
-- Khi chạm (`Touch`) tại `Position` (hoặc người chơi): server tạo `ChildCount` bom con (`Kind = Bomb`), quả thứ `i` (0-based) có:
-  - `Origin.x = Position.x + (i − (ChildCount−1)/2) × ChildSpread`
-  - `Origin.y = min(Position.y + ChildDropHeight, đỉnh map)`
-  - `Velocity = (0, 0)` (rơi tự do, chịu gió)
-  - sinh ở thời điểm `i × ChildSpawnInterval` giây sau khi marker chạm, gửi bằng `S2CProjectileSpawnPacket` (`ParentId` = id marker).
-- Mỗi bom con nổ như đạn thường nhưng dùng `ChildExplosionRadius` (1.5) và `ChildMaxDamage` (25); mỗi vụ nổ có `S2CProjectileExplodedPacket` riêng (Outcome `Explode` hoặc `Fizzle`), xử lý và gửi theo thứ tự `ProjectileId`.
-- Marker `Fizzle` thì không có bom con.
-- Lượt chỉ sang `Settling` khi tất cả bom con đã nổ/Fizzle.
-
-### 7.4 Dữ liệu `ItemData` (ScriptableObject)
-
-Server và client đọc cùng `ItemDataList` theo `ItemId`. Chỉ các trường theo loại mới dùng.
-
-
-| Field                  | Kiểu    | Dùng cho | Ý nghĩa                                                            |
-| ---------------------- | -------- | --------- | -------------------------------------------------------------------- |
-| `ItemId`               | short    | Tất cả  | Id duy nhất                                                         |
-| `DisplayName`          | string   | Tất cả  | Tên hiển thị                                                      |
-| `Description`          | string   | Tất cả  | Mô tả ngắn cho Lobby/HUD                                          |
-| `Icon`                 | Sprite   | Tất cả  | Icon ô item                                                         |
-| `Type`                 | ItemType | Tất cả  | `Heal`, `Teleport`, `Swap`, `BombRain`                               |
-| `CooldownTurns`        | int      | Tất cả  | Số lượt của chính người dùng phải chờ để dùng lại      |
-| `HealAmount`           | int      | Heal      | HP hồi                                                              |
-| `SwapSearchRadius`     | float    | Swap      | Bán kính tìm mục tiêu quanh điểm chạm (đơn vị thế giới) |
-| `ChildCount`           | int      | BombRain  | Số bom con                                                          |
-| `ChildSpread`          | float    | BombRain  | Khoảng cách ngang giữa các bom                                   |
-| `ChildDropHeight`      | float    | BombRain  | Độ cao sinh bom so với điểm chạm                               |
-| `ChildExplosionRadius` | float    | BombRain  | Bán kính nổ mỗi bom                                              |
-| `ChildMaxDamage`       | int      | BombRain  | Sát thương tại tâm mỗi bom                                     |
-| `ChildSpawnInterval`   | float    | BombRain  | Giây giữa hai lần sinh bom                                        |
+`BotTrainingArena` tạo `MatchController` giả lập không mạng với nhiều `BotAgent`, chạy bằng `FixedUpdate`, ván tối đa `maxEpisodeSeconds = 60`, map ngẫu nhiên, mỗi bot `livesPerBot` mạng; hết giờ thì xét thắng theo số mạng còn lại. Kết quả xuất ra model `.onnx` gắn vào prefab bot runtime.
 
 ---
 
-## 8. Địa hình phá huỷ
+## 8. Dữ liệu cấu hình
 
-- Bản đồ là ảnh **PNG vẽ sẵn** lấy theo `MapData` (alpha $> 0$ = đất, ngược lại = trống); `TerrainLoader` nạp PNG thành `TerrainMask`.
-- `TerrainMask` (pure C#, `Shared/Terrain`) tồn tại ở cả server và client, cùng `MapId` nên mask khởi tạo giống nhau. Hệ tọa độ pixel: gốc (0,0) ở góc dưới-trái như `Texture2D`.
-- **Đồng bộ vụ nổ**: server là bên duy nhất quy đổi tọa độ thế giới → pixel (`CenterPx = RoundToInt(pos × pixelsPerUnit)`, `RadiusPx = RoundToInt(R × pixelsPerUnit)`) rồi gửi **số nguyên** trong `S2CProjectileExplodedPacket`. Client gọi `CarveCircle(CenterPx, RadiusPx)` đúng tham số đó, không tự quy đổi từ số thực nên không thể lệch.
-- `CarveCircle(cx, cy, r)` phải **tất định, chỉ dùng số nguyên**: xóa mọi pixel `(x, y)` thỏa `(x−cx)² + (y−cy)² ≤ r²`, kẹp trong biên ảnh. `TerrainMask` giữ bộ đếm `SolidCount` (số pixel đặc), cập nhật mỗi lần carve.
-- **Thứ tự**: các vụ nổ đến client theo Reliable Ordered nên mọi máy carve cùng thứ tự (quan trọng khi nhiều bom nổ chồng lên nhau). Chỉ có `S2CProjectileExplodedPacket` mới làm thay đổi địa hình; client không bao giờ tự carve.
-- **Thứ tự xử lý của server cho mỗi vụ nổ**: `CarveCircle` → `DamageSystem` (Hp, `Hits`) → knockback → `PlayerSim` (người mất đất thì rơi) → gửi `S2CProjectileExplodedPacket` → `S2CPlayerPositionPacket` (R) cho người bị ảnh hưởng → `S2CPlayerLostPacket` nếu có.
-- **Phát hiện lệch**: `S2CTurnStartPacket.TerrainSolidCount` là `SolidCount` của server ở đầu lượt; client so với `SolidCount` của mình, lệch thì `Debug.LogError` (chi phí gần bằng 0, bắt lỗi sớm).
-- Client cập nhật `Texture2D` vùng bị ảnh hưởng (dirty rect) rồi `Apply()`.
-- PNG bật Read/Write Enabled, RGBA32, Filter Mode = Point. Quy đổi thế giới ↔ pixel qua `pixelsPerUnit` trong `Constants`.
-- Phòng khóa sau khi bắt đầu nên không cần đồng bộ mask cho người vào muộn. Mỗi trận dựng lại mask từ PNG (kể cả khi chơi lại sau Về Lobby).
+- `GameManager` giữ: `MapList MapDatas`, `WeaponList WeaponDatas`, `SpriteCollection SkinCollections`, `RuntimeBotManager botManager`.
+- Server và client cùng đọc các ScriptableObject này theo `Id` (chuỗi) nên chỉ cần truyền `Id` qua mạng (`MapId`, `WeaponId`).
 
-> Client mô phỏng quỹ đạo đạn chỉ để hiển thị (xem 6.4); sai lệch số thực giữa server và client chỉ ảnh hưởng hình ảnh trong vài frame vì khi nhận `S2CProjectileExplodedPacket` đạn được snap về vị trí server.
+### 8.1 `GameConfig` (tổng hợp)
+
+| Nhóm | Thông số |
+|---|---|
+| Mạng | `DisconnectTimeout = 5000`, `ConnectionKey = "GunGunAZ"`, `MaxPlayer = 4`, `SecondsToStart = 5` |
+| Nhân vật | `PlayerSize`, `Grip`, `WalkMoveSpeed`, `AirMoveSpeed`, `AirAccel`, `AirDrag`, `CounterKnockBrake`, `MaxJump`, `JumpVelocity`, `KnockDecay`, `Gravity`, `PixelsPerUnit = 100` |
+| Mạng sống | `StarterLives = 5`, `RespawnTime = 2`, `InvulnerabilityTime = 5` (xóa người gây sát thương gần nhất) |
+| Vũ khí | `WeaponSwapDelay = 2` |
+| Hòm | `CrateSpawnInterval`, `MaxCrates`, `CrateMinSpacing`, `CrateSize`, `CrateFallSpeed` |
+| Mìn | `StartMines`, `MineHeight`, `MineGravity`, `MineFuseDuration`, `MineThrowSpeedX/Y`, `MineBounceDamping`, `MineGroundSlideDamping`, `MineBounceMinVelocity`, `MineBlastRadius`, `MineMaxKnockbackX/Y` |
+| Khác | `MapSizeMultiplier = 2.5`, `PlayerColors` (đỏ, xanh lá, xanh dương, tím) |
 
 ---
 
 ## 9. Âm thanh & Hiệu ứng
 
-- BGM cho menu/lobby và màn chơi; SFX: bấm nút, bước chân, bắn, nổ, dùng item (hồi máu, dịch chuyển, hoán đổi, bom rơi).
+- BGM cho menu/lobby và màn chơi; SFX: bấm nút, bước chân, nhảy, bắn (`WeaponData.FireSfx`), đổi súng/nạp (`ReloadSfx`), mìn nổ, hồi sinh, nhặt hòm.
 - `AudioManager` singleton, chỉnh âm lượng BGM/SFX (lưu `PlayerPrefs`).
-- VFX: particle vụ nổ, vệt khói đạn, nháy HP / số sát thương (từ `Hits`), hiệu ứng hồi máu, hiệu ứng biến mất/xuất hiện (Dịch chuyển, Hoán đổi), chữ "Trượt!" khi Hoán đổi không có mục tiêu.
+- VFX: nổ mìn, đạn bay, khi trúng đạn (dựa `S2CPlayerHitPacket`, có thể hiển thị combo `HitStreak`), hồi sinh, chết, hòm rơi.
 
 ---
 
 ## 10. Điều khiển
 
-
-| Phím                 | Hành động                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Trái / Phải (A / D) | Di chuyển (chỉ khi có lượt, trong`MoveBudget`); thả phím = dừng                                                                                             |
-| Lên / Xuống         | Tăng / giảm góc bắn                                                                                                                                             |
-| Click ô item         | Hồi máu: dùng ngay. Item đạn: chọn / bỏ chọn để phát bắn kế tiếp mang item. Chỉ khi đang`Acting`, chưa bắn, chưa dùng item, ô hết hồi chiêu |
-| Giữ Space            | Nạp lực (0% → 100%)                                                                                                                                              |
-| Thả Space            | Bắn (đạn thường hoặc đạn của ô item đang chọn)                                                                                                          |
-| Esc                   | Menu tạm dừng cục bộ / thoát trận (không dừng trận của người khác)                                                                                     |
+| Phím | Hành động |
+|---|---|
+| Trái / Phải (A / D) | Chạy |
+| Nhảy (W) | Nhảy, bấm lần 2 trên không để nhảy đôi |
+| Xuống (S) | Thả xuống bục bên dưới |
+| Bắn (J / chuột) | Giữ để bắn liên tục |
+| Ném mìn (K) | Ném 1 mìn (tối đa 3 mỗi mạng) |
+| Esc | Menu tạm dừng cục bộ / thoát trận (không dừng trận của người khác) |
 
 ---
 
 ## 11. HUD & Giao diện trong trận
 
-- Thanh lực nạp khi giữ Space.
-- Đồng hồ đếm ngược lượt (30 giây); tạm dừng khi đã bắn.
-- Thanh HP và tên phía trên mỗi người chơi.
-- Chỉ báo hướng và độ mạnh của gió (cập nhật mỗi `S2CTurnStartPacket`).
-- Đường ngắm (`AimIndicatorView`).
-- Thanh item (`ItemBarView`): icon từng ô, phím tắt, số lượt hồi chiêu còn lại (từ `ItemCooldowns`), highlight ô đang chọn, làm mờ khi không dùng được.
-- Thông báo "Đến lượt <tên>", làm nổi bật người có lượt; thông báo "<tên> dùng <item>" khi nhận `S2CItemUsedPacket`.
-- Camera theo người có lượt, sau đó theo đạn, bom con và vụ nổ (`CameraFollow`).
-- Người đã thua hiển thị trạng thái "đã thua" trong danh sách.
-- Game Over: panel kết quả, nút Thoát / Về Lobby (chỉ host) hoặc "Chờ host...".
+- Hiển thị số mạng còn lại của từng người, tên và màu (theo `PlayerColors`).
+- Súng đang cầm, số đạn (chỉ của mình), số mìn còn lại.
+- Hòm vũ khí rơi, mìn có đếm ngược fuse.
+- Camera bao toàn đấu trường (theo vị trí các người chơi còn sống).
+- Thông báo khi có người chết/hồi sinh, combo trúng liên tiếp.
+- Người hết mạng chuyển sang chế độ quan sát cho tới khi trận kết thúc.
+- Game Over: panel người thắng, nút Về Lobby / Thoát.
+
+---
 
 ## 12. Build & Triển khai
 
 - Windows x86_64 (Standalone), Mono (hoặc IL2CPP nếu cần).
 - Thứ tự scene trong Build Settings: `MainMenu` → `Customize` → `Lobby` → `Game`.
-- Phát hành dạng thư mục .zip, không cần cài đặt.
-- Chơi nhanh: mở game → nhập tên (tùy chọn Customize) → một người **Tạo phòng** và đọc IP + port, những người còn lại nhập IP:port → mọi người chọn item → host chọn map, bấm **Bắt đầu**.
+- Phát hành dạng thư mục .zip, không cần cài đặt; cần mở cổng UDP cho firewall (cổng ngẫu nhiên do host cấp).
+- Chơi nhanh: mở game → nhập tên (tùy chọn Customize) → một người **Tạo phòng** và đọc IP + port, những người còn lại nhập IP:port → host chọn map, (tùy chọn) thêm bot, bấm **Bắt đầu**.
 
 ---
 
 ## 13. Phụ lục
 
-### 13.1 Thay đổi so với bản trước
+### 13.1 Thay đổi so với bản trước (turn-based → Gun Mayhem)
 
-- Customize chỉ còn đổi trang phục, mở từ Main Menu; chọn item chuyển sang Lobby. Sửa sơ đồ luồng màn hình, thứ tự scene, mô tả `CustomizeScene`/`LobbyScene`.
-- Thêm item (mục 7), hồi chiêu theo lượt, dữ liệu `ItemData` mở rộng.
-- Gộp bảng packet Lobby + Gameplay thành một bảng (5.2) có kênh, thời điểm gửi và field kèm kiểu/ý nghĩa; thêm enum (5.3).
-- Packet mới: `C2SReturnToLobbyPacket`, `C2SSceneReadyPacket`, `C2SUseItemPacket`, `S2CItemUsedPacket`, `S2CProjectileSpawnPacket`, `S2CProjectileExplodedPacket`, `S2CItemEffectPacket`, `S2CMatchEndPacket`, `S2CReturnToLobbyPacket`.
-- Packet sửa: `S2CJoinAcceptedPacket` (+`MySlotIdx`), `S2CPlayerLeftPacket` (`PlayerName` → `PlayerSlotIdx`), `C2SFirePacket` (+`ItemSlotIdx`), `S2CPlayerFirePacket` (+`ItemId`, `ProjectileId`, `Velocity`; bỏ `Wind`), `S2CPlayerPositionPacket` (+`IsSnap`, `Tick`), `S2CTurnStartPacket` (+`TerrainSolidCount`, `ItemCooldowns`), `S2CPlayerAimPacket` (+`Tick`).
-- Đồng bộ nổ: client không còn tự tái hiện vụ nổ từ `S2CPlayerFirePacket`; server quyết định thời điểm/vị trí nổ, gửi tọa độ pixel nguyên.
-- `S2CPlayerPositionPacket` sau nổ/teleport/swap/hồi máu chuyển sang Reliable (trước đây Unreliable có thể đến lệch thứ tự với packet nổ).
-- Thêm `S2CMatchEndPacket` thay cho việc client tự đếm người sống; thêm luồng Về Lobby giữ phòng.
-- Thêm bước khởi tạo trận (`C2SSceneReadyPacket`) vì client phải load xong scene trước khi nhận sự kiện trận.
-- Thêm phase `Acting → Resolving → Settling`, bảng input bị từ chối, thông số `GameConfig` mới.
+| Bản trước (Worms) | Bản hiện tại (Gun Mayhem) |
+|---|---|
+| Lượt chơi, đồng hồ lượt, phase `Acting/Resolving/Settling` | Thời gian thực, mọi người hành động cùng lúc |
+| HP 100, sát thương theo bán kính nổ | Không có HP; đạn gây **knockback**, hết mạng khi rơi khỏi map |
+| Gió, quỹ đạo parabol, lực nạp | Đạn bay thẳng theo `BulletSpeed`; không gió, không nạp lực |
+| Địa hình phá huỷ (`TerrainMask`, `CarveCircle`) | Địa hình tĩnh, `WalkMask` bục một chiều, không bị phá |
+| Item chọn ở Lobby (Hồi máu, Dịch chuyển, Hoán đổi, Mưa bom) + hồi chiêu | Hòm vũ khí rơi trong trận + 3 mìn mỗi mạng |
+| Packet theo lượt (`TurnStart`, `MoveState`, `Aim`, `Fire`...) | `C2SInputPacket` (bitmask phím) + `S2CSnapshotPacket` + các sự kiện |
+| Định danh `PlayerSlotIdx`, trang phục `PlayerData` | Định danh `PlayerName`, `PlayerInfo` (tóc, mũ, mặt nạ, giáp + màu HSV) |
+| Không có bot | Bot ML-Agents (runtime + arena huấn luyện) |
+| Điều kiện bắt đầu ≥ 2 người | ≥ 1 người (chơi với bot), mọi người đang ở Lobby |
+| Về Lobby do host quyết định | Mỗi người tự về Lobby (`C2SReturnToLobby`), phòng mở lại khi host/tất cả đã về |
 
-### 13.2 Giả định đã chọn
+### 13.2 Giả định và hạn chế đã biết
 
-- Mỗi loại item chỉ chọn tối đa 1 ô; hồi chiêu tính theo ô.
-- Đạn nổ/chạm khi chạm địa hình hoặc hitbox người chơi (trừ người bắn trong `ShooterGraceSeconds`); người bắn có thể tự gây sát thương cho mình.
-- Teleport đặt người bắn tại điểm chạm (đẩy lên khỏi đất nếu kẹt) rồi để `PlayerSim` xử lý rơi; có thể rơi vực và thua.
-- Hoán đổi chỉ chọn người còn sống khác người bắn trong `SwapSearchRadius`; không có thì trượt.
-- Hồi máu khi HP đầy bị từ chối và không trừ item/hồi chiêu.
-- Host rời Lobby/GameOver/trận → đóng phòng, mọi người về Main Menu.
-- Chỉ host bấm "Về Lobby"; phòng giữ map, danh sách người chơi và item đã chọn.
-- Danh sách item của người chơi là riêng tư (không broadcast); chỉ hồi chiêu của người có lượt được gửi trong `S2CTurnStartPacket`.
-- Giá trị thông số item/`GameConfig` là điểm khởi đầu để cân bằng khi playtest.
-- `MapData.SpawnPoints` là trường nên thêm; nếu chưa có thì dùng cách rải đều ở 6.2.
+- Server dùng `deltaTime` thay đổi theo frame host, snapshot gửi mỗi frame (không cố định 50 Hz); máy host yếu sẽ làm cả phòng giật.
+- Đạn không va chạm địa hình (xuyên bục), kể cả trần/tường.
+- Mìn không có packet cập nhật vị trí; client dựa vào `Position`, `Velocity`, `LandPosition`, `LandTime` để tự mô phỏng.
+- Khi người chơi bị xóa khỏi trận (`RemovePlayer`), `_ingamePlayer` của server không được cập nhật; cần chú ý khi mở rộng (ví dụ xử lý Về Lobby).
+- `PlayerInfo.Serialize` ghi `Helmet` hai lần (đáng ra phải là `HelmetColor`), làm màu mũ không được đồng bộ; nên sửa thành `writer.Put(Helmet); writer.Put(HelmetColor);`.
+- `S2CGameCountdownAbortedPacket` đang nằm trong namespace `GunGi.Network.Packets` (khác phần còn lại `GunGunAZ.Network.Packets`); nên thống nhất.
+- `MessageType.UpdateItems`, `MessageType.JoinRejected` và `EffectSystem`/`Effects` (Shield, Invisibility, Tiny) chưa được sử dụng.
+- Khi host khởi tạo trận, `GameServer` dùng `GameManager.Instance` trực tiếp (singleton); không thể chạy server độc lập khỏi Unity.
+- Tên người chơi so sánh không phân biệt hoa thường; bot không có peerId nên kick bot xử lý riêng.
 
----
+### 13.3 Đối chiếu với yêu cầu tiểu luận môn Lập trình mạng
+
+| Yêu cầu đề tài | Thể hiện trong dự án |
+|---|---|
+| Mô hình client/server, có GUI | Listen server (host = server + client), giao diện Unity uGUI |
+| Kỹ thuật mạng | **UDP** qua LiteNetLib: kênh ReliableOrdered cho sự kiện, Unreliable cho snapshot/input |
+| Multithreading / async | Đếm ngược Lobby chạy trên thread pool (UniTask), `ReadyCounter` có khóa `lock`, chuyển về main thread trước khi bắt đầu trận |
+| Thiết kế giao thức | Bảng gói tin mục 5.3, khung `MessageType + payload`, `INetSerializable` cho cấu trúc dữ liệu |
+| Phân tích thiết kế | Kiến trúc authoritative server, phân tầng (mục 3), luồng màn hình (mục 4) |
+| Cài đặt client/server | `GameServer`, `GameClient`, `MatchController`, các manager (mục 6) |
+| Điểm nhấn kỹ thuật | Đồng bộ trạng thái bằng snapshot + bỏ gói cũ theo `Tick`, che giấu thông tin riêng (đạn), xử lý rớt mạng, bot AI chạy trên server |
+
+Gợi ý cấu trúc báo cáo (20–30 trang): (1) Đặt vấn đề; (2) Cơ sở lý thuyết (UDP, độ tin cậy, authoritative server, snapshot); (3) Phân tích thiết kế (mục 3–5); (4) Cài đặt (mục 6–8 kèm code, screenshot); (5) Đánh giá, kết luận (mục 13.2 làm hạn chế và hướng phát triển).

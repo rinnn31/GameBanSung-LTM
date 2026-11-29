@@ -9,10 +9,12 @@ namespace GunGunAZ.UI.Menu {
         public TMP_Text txtStatus;
 
 
-        public void SetStatus(string status, Action onClose = null) {
+        public void SetStatus(string status, bool closable, Action onClose = null) {
             gameObject.SetActive(true);
 
-            btnAction.gameObject.SetActive(true);
+            txtStatus.text = status;
+
+            btnAction.gameObject.SetActive(closable);
 
             btnAction.onClick.RemoveAllListeners();
             btnAction.onClick.AddListener(() => {

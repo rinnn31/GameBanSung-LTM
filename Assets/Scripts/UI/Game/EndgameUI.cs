@@ -1,5 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using GunGunAZ.GameCore;
+using GunGunAZ.UI.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -53,12 +54,13 @@ namespace GunGunAZ.UI.Game {
 
         private void OnBtnMenuClicked() {
             GameManager.Instance.Client.LeaveToMenu();
-            SceneManager.LoadScene("MenuScene");
+            SceneTransitionManager.Instance.LoadScene("MenuScene");
         }
 
         private void OnBtnLobbyClicked() {
             if (GameManager.Instance.Client.ReturnToLobby()) {
-                SceneManager.LoadScene("LobbyScene");
+                SceneTransitionManager.Instance.LoadScene("LobbyScene");
+
             } else {
                 OnBtnMenuClicked();
             }

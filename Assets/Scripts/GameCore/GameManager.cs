@@ -1,4 +1,5 @@
-﻿using GunGunAZ.GameCore.AI;
+﻿using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CollectionScripts;
+using GunGunAZ.GameCore.AI;
 using GunGunAZ.GameCore.Data;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ namespace GunGunAZ.GameCore {
 
         public MapList MapDatas;
         public WeaponList WeaponDatas;
+        public SpriteCollection SkinCollections;
+
         public RuntimeBotManager botManager;
 
         private void Awake() {

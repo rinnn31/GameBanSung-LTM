@@ -2,6 +2,7 @@
 using Cysharp.Threading.Tasks;
 using GunGunAZ.GameCore;
 using GunGunAZ.GameCore.Data;
+using GunGunAZ.UI.Common;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -43,7 +44,7 @@ namespace GunGunAZ.UI.Lobby {
             btnStart.onClick.AddListener(() => _client.SendStartGame());
             btnQuit.onClick.AddListener(() => {
                 _client.LeaveToMenu();
-                SceneManager.LoadScene("MenuScene");
+                SceneTransitionManager.Instance.LoadScene("MenuScene");
             });
 
             btnAddBot.onClick.AddListener(() => {
@@ -62,7 +63,7 @@ namespace GunGunAZ.UI.Lobby {
         }
 
         private void HandleDisconnected(string obj) {
-            SceneManager.LoadScene("MenuScene");
+            SceneTransitionManager.Instance.LoadScene("MenuScene");
         }
 
         private void OnDestroy() {
@@ -80,18 +81,18 @@ namespace GunGunAZ.UI.Lobby {
         }
 
         private void ToggleState(bool enable) {
-            btnStart.interactable = false;
-            btnQuit.interactable = false;
-            btnNextMap.interactable = false;
-            btnPrevMap.interactable = false;
-
+            btnStart.interactable = enable;
+            btnQuit.interactable = enable;
+            btnNextMap.interactable = enable;
+            btnPrevMap.interactable = enable;
+            btnAddBot.interactable = enable;
             players.ForEach(p => {
                 p.GetComponentInChildren<Button>(true).gameObject.SetActive(enable);
             });
         }
 
         private void HandleGameStarted() {
-            SceneManager.LoadScene("MainGameScene");
+            SceneTransitionManager.Instance.LoadScene("MenuScene");
         }
 
         private void HandleGameCountdownAborted() {
