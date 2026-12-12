@@ -6,7 +6,6 @@ using GunGunAZ.UI.Common;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace GunGunAZ.UI.Lobby {
@@ -81,7 +80,8 @@ namespace GunGunAZ.UI.Lobby {
         }
 
         private void ToggleState(bool enable) {
-            btnStart.interactable = enable;
+            // Chỉ host mới có thể bắt đầu game, nếu không phải host thì nút này chỉ hiển thị đếm ngược
+            btnStart.interactable = enable && _client.IsHost;
             btnQuit.interactable = enable;
             btnNextMap.interactable = enable;
             btnPrevMap.interactable = enable;
@@ -92,12 +92,12 @@ namespace GunGunAZ.UI.Lobby {
         }
 
         private void HandleGameStarted() {
-            SceneTransitionManager.Instance.LoadScene("MenuScene");
+            SceneTransitionManager.Instance.LoadScene("MainGameScene");
         }
 
         private void HandleGameCountdownAborted() {
             _countdown = false;
-            btnStart.GetComponentInChildren<TMP_Text>().text = "Bắt đầu";
+            btnStart.GetComponentInChildren<TMP_Text>().text = _client.IsHost ? "Bắt đầu" : "";
 
             ToggleState(true);
         }
@@ -152,7 +152,10 @@ namespace GunGunAZ.UI.Lobby {
                 btnNextMap.gameObject.SetActive(false);
                 btnPrevMap.gameObject.SetActive(false);
 
-                btnStart.gameObject.SetActive(false);
+                btnStart.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
+                btnStart.interactable = false;
+                btnStart.GetComponentInChildren<TMP_Text>().text = "";
+                btnStart.GetComponentInChildren<TMP_Text>().color = new Color(0f, 0f, 0f);
             }
 
             LoadMap(client.SelectedMapId);
@@ -209,6 +212,18 @@ namespace GunGunAZ.UI.Lobby {
         private void HandlePlayerLeft(string playerName) {
             for (int i = 0; i < _client.LobbyPlayers.Length; i++) {
                 players[i].gameObject.SetActive(_client.LobbyPlayers[i] != null);
+            }
+            // Nếu là host thì hiện nút thêm bot ở slot trống
+            btnAddBot.gameObject.SetActive(false);
+            if (_client.IsHost) {
+                for (int i = 0; i < _client.LobbyPlayers.Length; i++) {
+                    if (_client.LobbyPlayers[i] == null) {
+                        btnAddBot.gameObject.SetActive(true);
+                        btnAddBot.transform.SetParent(players[i].transform.parent);
+                        btnAddBot.transform.localPosition = Vector3.zero;
+                        return;
+                    }
+                }
             }
         } 
     }

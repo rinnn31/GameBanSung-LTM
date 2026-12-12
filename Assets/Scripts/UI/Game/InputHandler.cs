@@ -24,6 +24,10 @@ namespace GunGunAZ.UI.Game {
         private void Start() {
             _client = GameManager.Instance.Client;
             _inputTimer = 0f;
+
+            _client.GameEnded += (s) => {
+                pauseUI.gameObject.SetActive(false);
+            };
         }
 
         private void Update() {

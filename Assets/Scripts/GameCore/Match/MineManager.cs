@@ -37,7 +37,7 @@ namespace GunGunAZ.GameCore.Match {
             if (!player.IsAlive || player.RemainingMines <= 0) return;
 
             player.RemainingMines--;
-            
+
             BuildThrow(player, player.FacingRight, out Vector2 startPos, out Vector2 startVel);
 
             SimulateTrajectory(startPos, startVel, out Vector2 landPos, out float landTime);
@@ -133,10 +133,17 @@ namespace GunGunAZ.GameCore.Match {
                 float falloff = Mathf.Clamp01(1f - (dist / GameConfig.MineBlastRadius) * 0.75f);
                 float dirX = Mathf.Abs(diff.x) < 0.05f ? (p.FacingRight ? -1f : 1f) : Mathf.Sign(diff.x);
 
-                p.KnockVelX += dirX * GameConfig.MineMaxKnockbackX * falloff;
-                p.Velocity.y = Mathf.Max(p.Velocity.y, GameConfig.MineMaxKnockbackY * falloff);
+
+                OnMineHitPlayer?.Invoke(mine, p, falloff);
+
+                p.KnockVelX += dirX * GameConfig.MineMaxKnockback * falloff;
+                p.Velocity.y = Mathf.Max(p.Velocity.y, GameConfig.MineMaxKnockback * falloff);
                 p.IsGrounded = false;
                 p.IsHitKnockback = true;
+
+                // [MỚI] Khoá phanh ngược knockback một lúc sau khi dính nổ
+                p.KnockControlLockTimer = GameConfig.HitBrakeLock;
+
                 p.LastDamagedSource = mine.OwnerName;
                 p.LastDamagedTime = Time.time;
             }

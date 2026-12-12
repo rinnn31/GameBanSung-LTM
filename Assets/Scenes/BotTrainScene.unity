@@ -119,145 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &16564821
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 16564823}
-  - component: {fileID: 16564822}
-  m_Layer: 0
-  m_Name: TraningArena (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &16564822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 16564821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1534014526}
-  - {fileID: 1711390800}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &16564823
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 16564821}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1534014527}
-  - {fileID: 1711390801}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &88463988
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 470923147}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &88463989 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 88463988}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &88463990 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 88463988}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &97706312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -314,6 +175,10 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
       value: 2
@@ -327,6 +192,95 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!1001 &117781284
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 168736635}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &117781285 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 117781284}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &117781286 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 117781284}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &156154569
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,92 +335,7 @@ Transform:
   - {fileID: 758200506}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &232235974
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 529499071}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &232235975 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 232235974}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &232235976 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 232235974}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &470923145
+--- !u!1 &168736633
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -474,510 +343,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 470923147}
-  - component: {fileID: 470923146}
-  m_Layer: 0
-  m_Name: TraningArena (7)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &470923146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470923145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 821137463}
-  - {fileID: 88463989}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &470923147
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470923145}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 821137464}
-  - {fileID: 88463990}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &471000070
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1034858475}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &471000071 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 471000070}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &471000072 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 471000070}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &529499069
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 529499071}
-  - component: {fileID: 529499070}
-  m_Layer: 0
-  m_Name: TraningArena (10)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &529499070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 529499069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1190120796}
-  - {fileID: 232235975}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &529499071
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 529499069}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1190120797}
-  - {fileID: 232235976}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &551330451
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1373750466}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &551330452 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 551330451}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &551330453 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 551330451}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &575374727
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2011442109}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &575374728 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 575374727}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &575374729 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 575374727}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &688855161
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 688855163}
-  - component: {fileID: 688855162}
-  m_Layer: 0
-  m_Name: TraningArena (5)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &688855162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688855161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1932055698}
-  - {fileID: 1340378492}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &688855163
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688855161}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1932055699}
-  - {fileID: 1340378493}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &728056109
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1373750466}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &728056110 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 728056109}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &728056111 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 728056109}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &739437098
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 739437100}
-  - component: {fileID: 739437099}
+  - component: {fileID: 168736635}
+  - component: {fileID: 168736634}
   m_Layer: 0
   m_Name: TraningArena (3)
   m_TagString: Untagged
@@ -985,43 +352,936 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &739437099
+--- !u!114 &168736634
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 739437098}
+  m_GameObject: {fileID: 168736633}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
   bots:
-  - {fileID: 1120920474}
-  - {fileID: 2012626347}
+  - {fileID: 474928341}
+  - {fileID: 117781285}
   randomizeMap: 1
   fixedMapIndex: 0
   livesPerBot: 5
   maxEpisodeSeconds: 100
   drawGizmos: 0
---- !u!4 &739437100
+--- !u!4 &168736635
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 739437098}
+  m_GameObject: {fileID: 168736633}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1120920475}
-  - {fileID: 2012626348}
+  - {fileID: 474928342}
+  - {fileID: 117781286}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &197152092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 197152094}
+  - component: {fileID: 197152093}
+  m_Layer: 0
+  m_Name: TraningArena (12)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &197152093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197152092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1756491446}
+  - {fileID: 1575371823}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &197152094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197152092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1756491447}
+  - {fileID: 1575371824}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &317303453
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1537881925}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &317303454 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 317303453}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &317303455 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 317303453}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &325073064
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 642753954}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &325073065 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 325073064}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &325073066 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 325073064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &466084999
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 930788798}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &466085000 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 466084999}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &466085001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 466084999}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &474928340
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 168736635}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &474928341 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 474928340}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &474928342 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 474928340}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &561045299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 561045301}
+  - component: {fileID: 561045300}
+  m_Layer: 0
+  m_Name: TraningArena (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &561045300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561045299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 789014504}
+  - {fileID: 1166402552}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &561045301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561045299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 789014505}
+  - {fileID: 1166402553}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &609074669
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1537881925}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &609074670 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 609074669}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &609074671 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 609074669}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &628526105
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 628526107}
+  - component: {fileID: 628526106}
+  m_Layer: 0
+  m_Name: TraningArena (9)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &628526106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628526105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 978273003}
+  - {fileID: 1940143015}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &628526107
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628526105}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 978273004}
+  - {fileID: 1940143016}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &642753952
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642753954}
+  - component: {fileID: 642753953}
+  m_Layer: 0
+  m_Name: TraningArena (7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &642753953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642753952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1400401981}
+  - {fileID: 325073065}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &642753954
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642753952}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1400401982}
+  - {fileID: 325073066}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &732267879
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1370978892}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &732267880 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 732267879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &732267881 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 732267879}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &743804742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 743804744}
+  - component: {fileID: 743804743}
+  m_Layer: 0
+  m_Name: TraningArena (8)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &743804743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743804742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1095451181}
+  - {fileID: 1536739688}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &743804744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743804742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1095451182}
+  - {fileID: 1536739689}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &751227361
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 836435356}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &751227362 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 751227361}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &751227363 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 751227361}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &758200504 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
@@ -1038,13 +1298,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
   m_PrefabInstance: {fileID: 97706312}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &821137462
+--- !u!1001 &789014503
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 470923147}
+    m_TransformParent: {fileID: 561045301}
     m_Modifications:
     - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1094,6 +1354,10 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
       value: 1
@@ -1107,10 +1371,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &821137463 stripped
+--- !u!114 &789014504 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 821137462}
+  m_PrefabInstance: {fileID: 789014503}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -1118,96 +1382,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &821137464 stripped
+--- !u!4 &789014505 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 821137462}
+  m_PrefabInstance: {fileID: 789014503}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &864770324
-PrefabInstance:
+--- !u!1 &836435354
+GameObject:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1034858475}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &864770325 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 864770324}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 836435356}
+  - component: {fileID: 836435355}
+  m_Layer: 0
+  m_Name: TraningArena (10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &836435355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836435354}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &864770326 stripped
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 751227362}
+  - {fileID: 1264929407}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &836435356
 Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 864770324}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836435354}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 751227363}
+  - {fileID: 1264929408}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &882898785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,7 +1533,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1034858473
+--- !u!1 &930788796
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1308,572 +1541,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1034858475}
-  - component: {fileID: 1034858474}
-  m_Layer: 0
-  m_Name: TraningArena (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1034858474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1034858473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 471000071}
-  - {fileID: 864770325}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &1034858475
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1034858473}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 471000072}
-  - {fileID: 864770326}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1120920473
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 739437100}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1120920474 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1120920473}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1120920475 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1120920473}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1138853639
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1434986408}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1138853640 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1138853639}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1138853641 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1138853639}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1141119121
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1510107734}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1141119122 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1141119121}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1141119123 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1141119121}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1190120795
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 529499071}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1190120796 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1190120795}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1190120797 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1190120795}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1220749375
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1510107734}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1220749376 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1220749375}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1220749377 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1220749375}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1340378491
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 688855163}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1340378492 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1340378491}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1340378493 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1340378491}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1373750464
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1373750466}
-  - component: {fileID: 1373750465}
+  - component: {fileID: 930788798}
+  - component: {fileID: 930788797}
   m_Layer: 0
   m_Name: TraningArena (2)
   m_TagString: Untagged
@@ -1881,43 +1550,917 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1373750465
+--- !u!114 &930788797
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373750464}
+  m_GameObject: {fileID: 930788796}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
   bots:
-  - {fileID: 551330452}
-  - {fileID: 728056110}
+  - {fileID: 1807180215}
+  - {fileID: 466085000}
   randomizeMap: 1
   fixedMapIndex: 0
   livesPerBot: 5
   maxEpisodeSeconds: 100
   drawGizmos: 0
---- !u!4 &1373750466
+--- !u!4 &930788798
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373750464}
+  m_GameObject: {fileID: 930788796}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 551330453}
-  - {fileID: 728056111}
+  - {fileID: 1807180216}
+  - {fileID: 466085001}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &978273002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 628526107}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &978273003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 978273002}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &978273004 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 978273002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1075817182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1075817184}
+  - component: {fileID: 1075817183}
+  m_Layer: 0
+  m_Name: TraningArena (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1075817183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075817182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1442261278}
+  - {fileID: 1320573126}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &1075817184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075817182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1442261279}
+  - {fileID: 1320573127}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1095451180
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 743804744}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1095451181 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1095451180}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1095451182 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1095451180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1166402551
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 561045301}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1166402552 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1166402551}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1166402553 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1166402551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1195441779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1368973442}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1195441780 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1195441779}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1195441781 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1195441779}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1207369423
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1370978892}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1207369424 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1207369423}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1207369425 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1207369423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1264929406
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 836435356}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1264929407 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1264929406}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1264929408 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1264929406}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1320573125
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1075817184}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1320573126 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1320573125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1320573127 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1320573125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1368973440
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1368973442}
+  - component: {fileID: 1368973441}
+  m_Layer: 0
+  m_Name: TraningArena (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1368973441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368973440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1462345528}
+  - {fileID: 1195441780}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &1368973442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368973440}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1462345529}
+  - {fileID: 1195441781}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1370978890
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1370978892}
+  - component: {fileID: 1370978891}
+  m_Layer: 0
+  m_Name: TraningArena (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1370978891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370978890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 1207369424}
+  - {fileID: 732267880}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &1370978892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370978890}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1207369425}
+  - {fileID: 732267881}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1400401980
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 642753954}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1400401981 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1400401980}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1400401982 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1400401980}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1402578106 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
@@ -1934,121 +2477,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
   m_PrefabInstance: {fileID: 825934644251743464}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1434986406
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1434986408}
-  - component: {fileID: 1434986407}
-  m_Layer: 0
-  m_Name: TraningArena (8)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1434986407
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434986406}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 2078023478}
-  - {fileID: 1138853640}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &1434986408
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1434986406}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2078023479}
-  - {fileID: 1138853641}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1510107732
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1510107734}
-  - component: {fileID: 1510107733}
-  m_Layer: 0
-  m_Name: TraningArena (11)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1510107733
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1510107732}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1220749376}
-  - {fileID: 1141119122}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &1510107734
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1510107732}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1220749377}
-  - {fileID: 1141119123}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1534014525
+--- !u!1001 &1442261277
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 16564823}
+    m_TransformParent: {fileID: 1075817184}
     m_Modifications:
     - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2098,6 +2533,10 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
       value: 1
@@ -2111,10 +2550,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1534014526 stripped
+--- !u!114 &1442261278 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1534014525}
+  m_PrefabInstance: {fileID: 1442261277}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -2122,10 +2561,331 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1534014527 stripped
+--- !u!4 &1442261279 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1534014525}
+  m_PrefabInstance: {fileID: 1442261277}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1462345527
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1368973442}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1462345528 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1462345527}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1462345529 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1462345527}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1536739687
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 743804744}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1536739688 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1536739687}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1536739689 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1536739687}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1537881923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1537881925}
+  - component: {fileID: 1537881924}
+  m_Layer: 0
+  m_Name: TraningArena (11)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1537881924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537881923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
+  bots:
+  - {fileID: 609074670}
+  - {fileID: 317303454}
+  randomizeMap: 1
+  fixedMapIndex: 0
+  livesPerBot: 5
+  maxEpisodeSeconds: 100
+  drawGizmos: 0
+--- !u!4 &1537881925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537881923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 609074671}
+  - {fileID: 317303455}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1575371822
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 197152094}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1575371823 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1575371822}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1575371824 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1575371822}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1630579252
 GameObject:
@@ -2158,6 +2918,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.Network.NetworkManager
   MapDatas: {fileID: 11400000, guid: c6a5ece748e9f9f42ae887d7eae43a53, type: 2}
   WeaponDatas: {fileID: 11400000, guid: d9df6a580e7fb1d49a3bfb58fba59e8c, type: 2}
+  SkinCollections: {fileID: 0}
+  botManager: {fileID: 0}
 --- !u!4 &1630579254
 Transform:
   m_ObjectHideFlags: 0
@@ -2173,13 +2935,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1683582462
+--- !u!1001 &1756491445
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2137021919}
+    m_TransformParent: {fileID: 197152094}
     m_Modifications:
     - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2229,6 +2991,10 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
       value: 1
@@ -2242,10 +3008,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1683582463 stripped
+--- !u!114 &1756491446 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1683582462}
+  m_PrefabInstance: {fileID: 1756491445}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -2253,18 +3019,107 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1683582464 stripped
+--- !u!4 &1756491447 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1683582462}
+  m_PrefabInstance: {fileID: 1756491445}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1711390799
+--- !u!1001 &1807180214
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 16564823}
+    m_TransformParent: {fileID: 930788798}
+    m_Modifications:
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_Name
+      value: BotAgent1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: DecisionPeriod
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: TeamId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 69
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+--- !u!114 &1807180215 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1807180214}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
+--- !u!4 &1807180216 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+  m_PrefabInstance: {fileID: 1807180214}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1940143014
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 628526107}
     m_Modifications:
     - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2314,314 +3169,9 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1711390800 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1711390799}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1711390801 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1711390799}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1932055697
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 688855163}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1932055698 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1932055697}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1932055699 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1932055697}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1939391265
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2011442109}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &1939391266 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1939391265}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &1939391267 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 1939391265}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2011442107
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2011442109}
-  - component: {fileID: 2011442108}
-  m_Layer: 0
-  m_Name: TraningArena (9)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2011442108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2011442107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1939391266}
-  - {fileID: 575374728}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &2011442109
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2011442107}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1939391267}
-  - {fileID: 575374729}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2012626346
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 739437100}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
@@ -2636,10 +3186,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &2012626347 stripped
+--- !u!114 &1940143015 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2012626346}
+  m_PrefabInstance: {fileID: 1940143014}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -2647,234 +3197,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &2012626348 stripped
+--- !u!4 &1940143016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2012626346}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &2078023477
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1434986408}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &2078023478 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2078023477}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &2078023479 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2078023477}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2137021917
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2137021919}
-  - component: {fileID: 2137021918}
-  m_Layer: 0
-  m_Name: TraningArena (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2137021918
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2137021917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dba2b37f63a2ab4b86107bf908aa58e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.BotTrainingArena
-  bots:
-  - {fileID: 1683582463}
-  - {fileID: 2137518225}
-  randomizeMap: 1
-  fixedMapIndex: 0
-  livesPerBot: 5
-  maxEpisodeSeconds: 100
-  drawGizmos: 0
---- !u!4 &2137021919
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2137021917}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.88576, y: 2.99845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1683582464}
-  - {fileID: 2137518226}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2137518224
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2137021919}
-    m_Modifications:
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373073577020593261, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_Name
-      value: BotAgent2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8214773545532205302, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: DecisionPeriod
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: TeamId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-      propertyPath: m_BrainParameters.VectorObservationSize
-      value: 69
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
---- !u!114 &2137518225 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2137518224}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d7713785ec86a42987566a016d4478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.GameCore.AI.GunGunBotAgent
---- !u!4 &2137518226 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1712407595951603878, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
-  m_PrefabInstance: {fileID: 2137518224}
+  m_PrefabInstance: {fileID: 1940143014}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &825934644251743464
 PrefabInstance:
@@ -2932,6 +3258,10 @@ PrefabInstance:
       propertyPath: DecisionPeriod
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8450771134884032748, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
+      propertyPath: isTraining
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9067837643127249761, guid: fd170715d084eea4fac5ac38321473b5, type: 3}
       propertyPath: TeamId
       value: 1
@@ -2952,14 +3282,15 @@ SceneRoots:
   - {fileID: 882898788}
   - {fileID: 1630579254}
   - {fileID: 156154571}
-  - {fileID: 16564823}
-  - {fileID: 1373750466}
-  - {fileID: 739437100}
-  - {fileID: 1034858475}
-  - {fileID: 688855163}
-  - {fileID: 2137021919}
-  - {fileID: 470923147}
-  - {fileID: 1434986408}
-  - {fileID: 2011442109}
-  - {fileID: 529499071}
-  - {fileID: 1510107734}
+  - {fileID: 561045301}
+  - {fileID: 930788798}
+  - {fileID: 168736635}
+  - {fileID: 1370978892}
+  - {fileID: 1368973442}
+  - {fileID: 1075817184}
+  - {fileID: 642753954}
+  - {fileID: 743804744}
+  - {fileID: 628526107}
+  - {fileID: 836435356}
+  - {fileID: 1537881925}
+  - {fileID: 197152094}

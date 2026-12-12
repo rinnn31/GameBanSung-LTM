@@ -84,7 +84,7 @@ namespace GunGunAZ.GameCore.Match {
             WeaponData currentWeapon = player.CurrentWeapon;
             player.FireCooldown = Mathf.Max(0f, player.FireCooldown - dt);
             player.WeaponSwapTimer = Mathf.Max(0f, player.WeaponSwapTimer - dt);
-            
+
             if (state.FireKeyPressed) {
                 player.Aiming = true;
                 player.AimingTimer = 2f;
@@ -99,7 +99,7 @@ namespace GunGunAZ.GameCore.Match {
                 List<Projectile> playerProjectiles = new List<Projectile>();
 
                 float face = player.FacingRight ? 1f : -1f;
-                
+
 
                 Vector2 origin = player.Position + new Vector2(
                     face * (GameConfig.Grip.x + currentWeapon.MuzzleOffset.x),
@@ -186,6 +186,10 @@ namespace GunGunAZ.GameCore.Match {
                     }
 
                     hitPlayer.IsHitKnockback = true;
+
+                    // [MỚI] Khoá phanh ngược knockback một lúc để cú bật không bị triệt tiêu ngay lập tức
+                    hitPlayer.KnockControlLockTimer = GameConfig.HitBrakeLock;
+
                     hitPlayer.LastDamagedSource = projectile.Source;
                     hitPlayer.LastDamagedTime = Time.time;
 

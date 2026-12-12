@@ -44,7 +44,6 @@ namespace GunGunAZ.GameCore.Match {
             Map = map;
             WalkMask mapMask = WalkMask.FromTexture(Map.WalkableMask);
             Mask = mapMask;
-
             _movementManager = new MovementManager(mapMask, map.GroundFriction, map.GroundAccel);
 
             _attackManager = new AttackManager();
@@ -157,7 +156,10 @@ namespace GunGunAZ.GameCore.Match {
         }
 
         public void RemovePlayer(string playerName) {
-            Players.Remove(playerName);
+            if (Players.TryGetValue(playerName, out ServerPlayer player)) {
+                player.RemainingLives = 0;
+                player.IsAlive = false;
+            }
         }
 
         public void HandlePlayerInput(string playerName, InputState newState) {

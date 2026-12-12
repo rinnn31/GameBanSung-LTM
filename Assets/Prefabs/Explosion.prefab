@@ -227,3 +227,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunGunAZ.UI.Game.ExplosionVFX
   shockwaveReferenceSprite: {fileID: 21300000, guid: d7edd9d059dfb4947b478b25292a231f, type: 3}
+  animationSpeed: 4

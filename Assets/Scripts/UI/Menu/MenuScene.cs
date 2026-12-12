@@ -40,7 +40,6 @@ namespace GunGunAZ.UI.Menu {
                 return;
             }
 
-            gameObject.SetActive(false);
             messageBox.SetStatus("Đang tạo phòng...", false);
             if (server.Start() && server.GetServerPort() > 0 ) {
                 Debug.Log("Tạo phòng thành công: " + server.GetServerPort());

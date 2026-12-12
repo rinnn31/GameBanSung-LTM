@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace GunGunAZ.UI {
+namespace GunGunAZ.UI.Common {
     public class SceneTransitionManager : MonoBehaviour {
         public static SceneTransitionManager Instance { get; private set; }
 

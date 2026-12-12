@@ -118,5 +118,13 @@ namespace GunGunAZ.UI.Game {
             _active.Add(p);
             return p;
         }
+
+        public void Clear() {
+            foreach (Popup p in _active) {
+                p.Label.gameObject.SetActive(false);
+                _pool.Push(p);
+            }
+            _active.Clear();
+        }
     }
 }

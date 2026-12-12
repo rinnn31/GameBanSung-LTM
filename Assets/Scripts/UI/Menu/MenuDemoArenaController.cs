@@ -250,6 +250,11 @@ namespace GunGunAZ.UI.Menu {
                 }
             }
             _playerControllers.Clear();
+
+            crateViewManager.Clear();
+            mineViewManager.Clear();
+            projectileManager.Clear();
+            popupManager.Clear();
         }
 
         private void OnDestroy() {

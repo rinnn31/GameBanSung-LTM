@@ -1,6 +1,7 @@
-using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
+锘縰sing Assets.PixelFantasy.PixelHeroes.Common.Scripts.CharacterScripts;
 using Assets.PixelFantasy.PixelHeroes.Common.Scripts.CollectionScripts;
 using GunGunAZ.GameCore.Data;
+using GunGunAZ.UI.Common;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -22,32 +23,33 @@ namespace GunGunAZ.UI.Customize {
 
         public CharacterBuilder characterBuilder;
 
+        [SerializeField] private float dragRebuildInterval = 0.065f; // ~15 FPS khi 膽ang k茅o
+
         private List<string> _helmets;
         private List<string> _hairs;
         private List<string> _masks;
         private List<string> _armors;
 
+        private string _pendingLayer;
+        private float _nextRebuildTime;
+
         void Start() {
-            _helmets = new List<string>();
-            _helmets.Add("Kh鬾g");
-            _helmets.AddRange(spriteCollection.Layers.Where(layer => layer.Name == "Helmet").First().Textures.Select(x => x.name));
+            _helmets = new List<string> { "Kh么ng" };
+            _helmets.AddRange(spriteCollection.Layers.First(layer => layer.Name == "Helmet").Textures.Select(x => x.name));
 
-            _hairs = new List<string>();
-            _hairs.Add("Kh鬾g");
-            _hairs.AddRange(spriteCollection.Layers.Where(layer => layer.Name == "Hair").First().Textures.Select(x => x.name));
+            _hairs = new List<string> { "Kh么ng" };
+            _hairs.AddRange(spriteCollection.Layers.First(layer => layer.Name == "Hair").Textures.Select(x => x.name));
 
-            _masks = new List<string>();
-            _masks.Add("Kh鬾g");
-            _masks.AddRange(spriteCollection.Layers.Where(layer => layer.Name == "Mask").First().Textures.Select(x => x.name));
+            _masks = new List<string> { "Kh么ng" };
+            _masks.AddRange(spriteCollection.Layers.First(layer => layer.Name == "Mask").Textures.Select(x => x.name));
 
-            _armors = new List<string>();
-            _armors.Add("Kh鬾g");
-            _armors.AddRange(spriteCollection.Layers.Where(layer => layer.Name == "Armor").First().Textures.Select(x => x.name));
+            _armors = new List<string> { "Kh么ng" };
+            _armors.AddRange(spriteCollection.Layers.First(layer => layer.Name == "Armor").Textures.Select(x => x.name));
 
-            hairEditor.StyleChanged += (target, item, h, s, v) => OnStyleChanged(target, item, h, s, v);
-            maskEditor.StyleChanged += (target, item, h, s, v) => OnStyleChanged(target, item, h, s, v);
-            helmetEditor.StyleChanged += (target, item, h, s, v) => OnStyleChanged(target, item, h, s, v);
-            armorEditor.StyleChanged += (target, item, h, s, v) => OnStyleChanged(target, item, h, s, v);
+            BindEditor(hairEditor);
+            BindEditor(maskEditor);
+            BindEditor(helmetEditor);
+            BindEditor(armorEditor);
 
             btnSave.onClick.AddListener(Save);
             btnBack.onClick.AddListener(() => SceneTransitionManager.Instance.LoadScene("MenuScene"));
@@ -55,34 +57,32 @@ namespace GunGunAZ.UI.Customize {
             LoadPrefs();
         }
 
+        private void BindEditor(StyleEditorWidget editor) {
+            editor.StyleChanged += OnStyleChanged;
+            editor.StyleCommitted += FlushPendingRebuild;
+        }
+
+        private void Update() {
+            if (_pendingLayer != null && Time.unscaledTime >= _nextRebuildTime) {
+                FlushPendingRebuild(_pendingLayer);
+            }
+        }
+
         private void LoadPrefs() {
             PlayerInfo player = PlayerInfo.FromPrefs();
-
             string playerName = player.PlayerName ?? "Player#123";
 
             var hairStyle = player.GetHairStyle();
-            string hair = hairStyle.Item1;
-            if (!_hairs.Contains(hair)) {
-                hair = "Kh鬾g";
-            }
+            string hair = _hairs.Contains(hairStyle.Item1) ? hairStyle.Item1 : "Kh么ng";
 
             var helmetStyle = player.GetHelmetStyle();
-            string helmet = helmetStyle.Item1;
-            if (!_helmets.Contains(helmet)) {
-                helmet = "Kh鬾g";
-            }
+            string helmet = _helmets.Contains(helmetStyle.Item1) ? helmetStyle.Item1 : "Kh么ng";
 
             var maskStyle = player.GetMaskStyle();
-            string mask = maskStyle.Item1;
-            if (!_masks.Contains(mask)) {
-                mask = "Kh鬾g";
-            }
+            string mask = _masks.Contains(maskStyle.Item1) ? maskStyle.Item1 : "Kh么ng";
 
             var armorStyle = player.GetArmorStyle();
-            string armor = armorStyle.Item1;
-            if (!_armors.Contains(armor)) {
-                armor = "Kh鬾g";
-            }
+            string armor = _armors.Contains(armorStyle.Item1) ? armorStyle.Item1 : "Kh么ng";
 
             inputPlayerName.text = playerName;
             hairEditor.Initialize(_hairs, _hairs.IndexOf(hair), hairStyle.Item2, hairStyle.Item3, hairStyle.Item4);
@@ -90,6 +90,12 @@ namespace GunGunAZ.UI.Customize {
             maskEditor.Initialize(_masks, _masks.IndexOf(mask), maskStyle.Item2, maskStyle.Item3, maskStyle.Item4);
             armorEditor.Initialize(_armors, _armors.IndexOf(armor), armorStyle.Item2, armorStyle.Item3, armorStyle.Item4);
 
+            ApplyLayerValue("Hair", hair, hairStyle.Item2, hairStyle.Item3, hairStyle.Item4);
+            ApplyLayerValue("Helmet", helmet, helmetStyle.Item2, helmetStyle.Item3, helmetStyle.Item4);
+            ApplyLayerValue("Mask", mask, maskStyle.Item2, maskStyle.Item3, maskStyle.Item4);
+            ApplyLayerValue("Armor", armor, armorStyle.Item2, armorStyle.Item3, armorStyle.Item4);
+
+            characterBuilder.Rebuild();
             Save();
         }
 
@@ -100,23 +106,41 @@ namespace GunGunAZ.UI.Customize {
             var maskStyle = maskEditor.Get();
             var armorStyle = armorEditor.Get();
 
-            PlayerInfo player = new PlayerInfo();
-            player.PlayerName = playerName;
-            player.Hair = hairStyle.Item1;
-            player.HairColor = $"{hairStyle.Item2}:{hairStyle.Item3}:{hairStyle.Item4}";
-            player.Helmet = helmetStyle.Item1;
-            player.HelmetColor = $"{helmetStyle.Item2}:{helmetStyle.Item3}:{helmetStyle.Item4}";
-            player.Mask = maskStyle.Item1;
-            player.MaskColor = $"{maskStyle.Item2}:{maskStyle.Item3}:{maskStyle.Item4}";
-            player.Armor = armorStyle.Item1;
-            player.ArmorColor = $"{armorStyle.Item2}:{armorStyle.Item3}:{armorStyle.Item4}";
+            PlayerInfo player = new PlayerInfo {
+                PlayerName = playerName,
+                Hair = hairStyle.Item1,
+                HairColor = $"{hairStyle.Item2}:{hairStyle.Item3}:{hairStyle.Item4}",
+                Helmet = helmetStyle.Item1,
+                HelmetColor = $"{helmetStyle.Item2}:{helmetStyle.Item3}:{helmetStyle.Item4}",
+                Mask = maskStyle.Item1,
+                MaskColor = $"{maskStyle.Item2}:{maskStyle.Item3}:{maskStyle.Item4}",
+                Armor = armorStyle.Item1,
+                ArmorColor = $"{armorStyle.Item2}:{armorStyle.Item3}:{armorStyle.Item4}"
+            };
 
             player.SaveToPrefs();
-
         }
 
-        private void OnStyleChanged(string layerName, string value, int h, int s, int v) {
-            string final = value == "Kh鬾g" ? "" : $"{value}/{h}:{s}:{v}";
+        private void OnStyleChanged(string layerName, string value, int h, int s, int v, bool isDragging) {
+            ApplyLayerValue(layerName, value, h, s, v);
+
+            if (isDragging) {
+                _pendingLayer = layerName;
+            } else {
+                _pendingLayer = null;
+                characterBuilder.Rebuild(layerName);
+            }
+        }
+
+        private void FlushPendingRebuild(string layerName) {
+            if (_pendingLayer == null) return;
+            _pendingLayer = null;
+            _nextRebuildTime = Time.unscaledTime + dragRebuildInterval;
+            characterBuilder.Rebuild(layerName);
+        }
+
+        private void ApplyLayerValue(string layerName, string value, int h, int s, int v) {
+            string final = value == "Kh么ng" ? "" : $"{value}/{h}:{s}:{v}";
             switch (layerName) {
                 case "Hair":
                     characterBuilder.Hair = final;
@@ -131,8 +155,6 @@ namespace GunGunAZ.UI.Customize {
                     characterBuilder.Armor = final;
                     break;
             }
-
-            characterBuilder.Rebuild();
         }
     }
 }

@@ -14,32 +14,85 @@ namespace GunGunAZ.GameCore.AI {
         private const float StepPenalty = -0.00001f;
         private const float DeathPenalty = -0.2f;
         private const float EnemyDeathReward = 0.2f;
-        private const float KillBonus = 0.1f;
+        private const float KillBonus = 0.25f;
 
-        private const float HitReward = 0.02f;
-        private const float HitStreakReward = 0.003f;
-        private const float HitPowerReward = 0.01f;
-        private const float HitTowardLedgeReward = 0.015f;
+        private const float HitReward = 0.007f;
+        private const float HitStreakReward = 0.001f;
+        private const float HitPowerReward = 0.004f;
+        private const float HitTowardLedgeReward = 0.008f;
         private const float LedgeKnockRange = 2.5f;
 
-        private const float CrateReward = 0.06f;
-        private const float CrateRewardNoNeed = 0.01f;
+        private const float CrateReward = 0.35f;
+        private const float CrateRewardNoNeed = 0f;
 
+        // Nhảy
+        private const float JumpPenalty = -0.0005f;
+        private const float DodgeMinTime = 0.10f;
+        private const float DodgeMaxTime = 0.45f;
+
+        // Mìn
         private const float MineThrowCost = -0.003f;
-        private const float MineAimBonus = 0.006f;
+        private const float MineAimBonus = 0.008f;
+        private const float MineWastedPenalty = -0.01f;
         private const float MineSelfRiskPenalty = -0.004f;
-        private const float MineHitReward = 0.03f;
-        private const float MineHitFalloffReward = 0.03f;
+        private const float MineHitReward = 0.015f;
+        private const float MineHitFalloffReward = 0.015f;
         private const float MineSelfHitPenalty = -0.01f;
+        private const float MineMinInterval = 1.5f;
+        private const float MineMaskRadiusMul = 1.6f;
+
+        // Bắn
+        private const float WastedShotPenalty = -0.003f;
+        private const float FireAlignMargin = 0.12f;
+
+        // Shaping dựa trên thế năng (tổng thưởng bị chặn, không farm được)
+        private const float PotentialScaleEnemy = 0.01f;
+        private const float PotentialScaleCrate = 0.04f;
+        private const float PotentialWeightX = 0.3f;
+        private const float PotentialWeightY = 1.0f;
+        private const float PotentialCrateWeightX = 0.8f;
+        private const float PotentialMaxStep = 0.6f;
+        // Giữ khoảng cách giao tranh (chống lao vào mặt nhau)
+        private const float PreferredRange = 2.5f;
+        private const float TooClosePenalty = -0.0004f;
+        private const float TooCloseX = 0.8f;
+        private const float TooCloseSameFloorY = 0.4f;
 
         private const float LedgeScan = 5f;
+        private const float DropScan = 6f;
         private const float ThreatHorizon = 1.5f;
+        private const float JumpSideReach = 1.4f;
+
+        private static float JumpReach =>
+            GameConfig.MaxJump * GameConfig.JumpVelocity * GameConfig.JumpVelocity / (2f * GameConfig.Gravity) * 0.9f;
+
+        private static readonly string[] AllRewardParts = {
+            "Step", "Death", "EnemyDeath", "Kill",
+            "HitDealt", "HitTaken", "Crate",
+            "MineThrow", "MineHitDealt", "MineHitTaken", "MineSelf",
+            "WastedShot", "Jump", "TooClose",
+            "EnemyApproach", "CrateApproach"
+        };
+
+        private static readonly string[] AllBehaviorCounts = {
+            "Steps",        // số bước ra quyết định
+            "JumpPulse",    // số lần nhấn nhảy (cạnh lên)
+            "DodgeJump",    // số lần nhảy trong cửa sổ né đạn
+            "FirePress",    // số bước giữ nút bắn
+            "MinePulse",    // số lần nhấn ném mìn
+            "InRangeSteps"  // số bước có thể bắn trúng một địch (đo mức độ giữ tầm giao tranh)
+        };
 
         private MatchController _match;
         private string _botName;
         private bool _prevJumpPressed;
         private bool _prevMinePressed;
         private bool _needWeapon;
+
+        private float _lastMineTime = -999f;
+        private float _prevDist;
+        private bool _hasPrevDist;
+        private string _prevTargetKey;
 
         private int _maxLives = 5;
         private Func<string, int> _livesLeftProvider;
@@ -48,6 +101,8 @@ namespace GunGunAZ.GameCore.AI {
         private bool _obsChecked;
 
         private readonly Dictionary<string, float> _rewardParts = new Dictionary<string, float>();
+        private readonly Dictionary<string, int> _rewardCounts = new Dictionary<string, int>();
+        private readonly Dictionary<string, int> _behaviorCounts = new Dictionary<string, int>();
 
         public bool isTraining = false;
 
@@ -62,9 +117,7 @@ namespace GunGunAZ.GameCore.AI {
             UnbindMatch();
             _match = match;
             _botName = botName;
-            _prevJumpPressed = false;
-            _prevMinePressed = false;
-            _needWeapon = true;
+            ResetRuntimeState();
 
             if (_match != null) {
                 _match.PlayerRespawned += OnPlayerRespawned;
@@ -90,19 +143,69 @@ namespace GunGunAZ.GameCore.AI {
             }
         }
 
+        private void ResetRuntimeState() {
+            _prevJumpPressed = false;
+            _prevMinePressed = false;
+            _needWeapon = true;
+            _lastMineTime = Time.time; // chưa cho ném mìn ngay đầu trận / ngay khi hồi sinh
+            _hasPrevDist = false;
+            _prevTargetKey = null;
+        }
+
+        // Trao reward + ghi cả tổng reward lẫn số lần trao.
         private void Give(string part, float value) {
             if (!isTraining) return;
 
             AddReward(value);
             _rewardParts.TryGetValue(part, out float sum);
             _rewardParts[part] = sum + value;
+            _rewardCounts.TryGetValue(part, out int cnt);
+            _rewardCounts[part] = cnt + 1;
+        }
+
+        // Đếm hành vi, không liên quan reward.
+        private void Count(string name) {
+            if (!isTraining) return;
+            _behaviorCounts.TryGetValue(name, out int cnt);
+            _behaviorCounts[name] = cnt + 1;
         }
 
         private void FlushRewardStats() {
-            foreach (var kv in _rewardParts) {
-                Academy.Instance.StatsRecorder.Add("Reward/" + kv.Key, kv.Value);
+            if (!isTraining) return;
+
+            var recorder = Academy.Instance.StatsRecorder;
+
+            // Ghi đủ toàn bộ khoá chuẩn (giá trị 0 nếu không xảy ra) để trung bình giữa các lần train so sánh được.
+            for (int i = 0; i < AllRewardParts.Length; i++) {
+                string key = AllRewardParts[i];
+                _rewardParts.TryGetValue(key, out float sum);
+                _rewardCounts.TryGetValue(key, out int cnt);
+                recorder.Add("Reward/" + key, sum);
+                recorder.Add("Count/" + key, cnt);
             }
+
+            // Các khoá phát sinh ngoài danh sách chuẩn (nếu sau này thêm Give mới)
+            foreach (var kv in _rewardParts) {
+                if (Array.IndexOf(AllRewardParts, kv.Key) >= 0) continue;
+                recorder.Add("Reward/" + kv.Key, kv.Value);
+                _rewardCounts.TryGetValue(kv.Key, out int cnt);
+                recorder.Add("Count/" + kv.Key, cnt);
+            }
+
+            for (int i = 0; i < AllBehaviorCounts.Length; i++) {
+                string key = AllBehaviorCounts[i];
+                _behaviorCounts.TryGetValue(key, out int cnt);
+                recorder.Add("Count/" + key, cnt);
+            }
+
+            // Tỉ lệ nhảy / bước (dễ nhìn hơn số lần tuyệt đối khi độ dài episode thay đổi)
+            _behaviorCounts.TryGetValue("Steps", out int steps);
+            _behaviorCounts.TryGetValue("JumpPulse", out int jumps);
+            recorder.Add("Rate/JumpPerStep", steps > 0 ? jumps / (float)steps : 0f);
+
             _rewardParts.Clear();
+            _rewardCounts.Clear();
+            _behaviorCounts.Clear();
         }
 
         // Kết thúc episode với kết quả (+1 thắng, -1 thua, 0 hòa) và đảm bảo dấu reward bước cuối khớp kết quả để ML-Agents tính ELO.
@@ -121,10 +224,10 @@ namespace GunGunAZ.GameCore.AI {
         }
 
         public override void OnEpisodeBegin() {
-            _prevJumpPressed = false;
-            _prevMinePressed = false;
-            _needWeapon = true;
+            ResetRuntimeState();
             _rewardParts.Clear();
+            _rewardCounts.Clear();
+            _behaviorCounts.Clear();
         }
 
         private void Obs(VectorSensor s, float v) {
@@ -190,14 +293,15 @@ namespace GunGunAZ.GameCore.AI {
                 Zeros(sensor, 7);
             }
 
-            // Địa hình quanh chân & bục nhảy tới được (7)
+            // Địa hình quanh chân (7) – ĐÃ ĐỔI: bục nhảy tới được tính theo độ cao nhảy thật (~1 đơn vị),
+            // thêm ô "bục ngay trên đầu" và khoảng cách nhảy xuống bục dưới.
             Obs(sensor, LedgeDistance(mask, me, -1f) / LedgeScan);
             Obs(sensor, LedgeDistance(mask, me, 1f) / LedgeScan);
-            Obs(sensor, HasJumpablePlatform(mask, me.Position, -1.8f));
-            Obs(sensor, HasJumpablePlatform(mask, me.Position, 1.8f));
-            Obs(sensor, HasJumpablePlatform(mask, me.Position, -3.5f));
-            Obs(sensor, HasJumpablePlatform(mask, me.Position, 3.5f));
+            Obs(sensor, HasReachablePlatform(mask, me.Position, 0f));
+            Obs(sensor, HasReachablePlatform(mask, me.Position, -JumpSideReach));
+            Obs(sensor, HasReachablePlatform(mask, me.Position, JumpSideReach));
             Obs(sensor, mask.HasSurfaceBelow(me.Position));
+            Obs(sensor, DropDistance(mask, me.Position) / DropScan);
 
             // Hướng tới bục gần nhất khác bục đang đứng (2)
             if (TryFindOtherLand(mask, me.Position, out Vector2 landTarget)) {
@@ -227,18 +331,18 @@ namespace GunGunAZ.GameCore.AI {
                 Obs(sensor, LedgeDistance(mask, enemy, -1f) / LedgeScan);
                 Obs(sensor, LedgeDistance(mask, enemy, 1f) / LedgeScan);
                 Obs(sensor, enemy.RemainingMines > 0);
-                Obs(sensor, CanHitNow(me, enemy, weapon));
+                // ĐÃ ĐỔI: kiểm tra tia đạn thật sự (tính cả tản đạn, tầm bắn, hướng nhìn hiện tại)
+                Obs(sensor, CanHitEnemy(me, enemy, weapon, me.FacingRight));
             } else {
                 Zeros(sensor, 15);
             }
 
-            // Hòm vũ khí gần nhất (4)
+            // Hòm vũ khí gần nhất (4) – ĐÃ ĐỔI: dùng vị trí hạ cánh (LandY) thay vì vị trí đang rơi
             Crate crate = FindNearestCrate(me.Position);
             if (crate != null) {
-                Vector2 d = crate.Position - me.Position;
                 Obs(sensor, 1f);
-                Obs(sensor, C(d.x * invW));
-                Obs(sensor, C(d.y * invH));
+                Obs(sensor, C((crate.Position.x - me.Position.x) * invW));
+                Obs(sensor, C((crate.LandY - me.Position.y) * invH));
                 Obs(sensor, crate.Landed);
             } else {
                 Zeros(sensor, 4);
@@ -314,18 +418,54 @@ namespace GunGunAZ.GameCore.AI {
         public override void WriteDiscreteActionMask(IDiscreteActionMask actionMask) {
             if (!TryGetMe(out ServerPlayer me) || !me.IsAlive) return;
 
-            if (!me.IsGrounded && me.JumpsLeft <= 0) {
+            if ((!me.IsGrounded && me.JumpsLeft <= 0) || !JumpIsUseful(me)) {
                 actionMask.SetActionEnabled(1, 1, false);
             }
             if (!me.IsGrounded || !_match.Mask.HasSurfaceBelow(me.Position)) {
                 actionMask.SetActionEnabled(1, 2, false);
             }
-            if (me.WeaponSwapTimer > 0f) {
+
+            // Chỉ cho bắn khi có ít nhất một địch nằm trên tia đạn (với hướng nhìn trái hoặc phải,
+            // vì bot có thể đổi hướng trong cùng bước ra lệnh).
+            bool canFire = me.WeaponSwapTimer <= 0f
+                && me.CurrentWeapon != null
+                && (CanHitAnyEnemy(me, me.CurrentWeapon, true) || CanHitAnyEnemy(me, me.CurrentWeapon, false));
+            if (!canFire) {
                 actionMask.SetActionEnabled(2, 1, false);
             }
-            if (me.RemainingMines <= 0) {
+
+            // Chỉ cho ném mìn khi: còn mìn, đã qua giãn cách, và điểm rơi dự đoán gần một địch (không tự sát).
+            bool canMine = me.RemainingMines > 0
+                && Time.time - _lastMineTime >= MineMinInterval
+                && MineHasUsefulTarget(me);
+            if (!canMine) {
                 actionMask.SetActionEnabled(3, 1, false);
             }
+        }
+
+        private bool JumpIsUseful(ServerPlayer me) {
+            WalkMask mask = _match.Mask;
+
+            // Né đạn: chỉ nhảy khi đạn sắp tới, không nhảy sớm
+            ServerProjectile threat = FindMostThreatProjectile(me, out float tHit);
+            if (threat != null && tHit >= DodgeMinTime && tHit <= DodgeMaxTime) return true;
+
+            // Đang rơi ra ngoài, không còn bục nào bên dưới -> cần nhảy để cứu
+            if (!me.IsGrounded && !mask.HasSurfaceBelow(me.Position)) return true;
+
+            bool platformAbove =
+                HasReachablePlatform(mask, me.Position, 0f) ||
+                HasReachablePlatform(mask, me.Position, -JumpSideReach) ||
+                HasReachablePlatform(mask, me.Position, JumpSideReach);
+            if (!platformAbove) return false;
+
+            Crate crate = _needWeapon ? FindNearestCrate(me.Position) : null;
+            if (crate != null && crate.LandY - me.Position.y > 0.3f) return true;
+
+            ServerPlayer enemy = FindNearestEnemy(me);
+            if (enemy != null && enemy.Position.y - me.Position.y > 0.3f) return true;
+
+            return false;
         }
 
         public override void OnActionReceived(ActionBuffers actions) {
@@ -334,6 +474,7 @@ namespace GunGunAZ.GameCore.AI {
             if (!me.IsAlive) {
                 _prevJumpPressed = false;
                 _prevMinePressed = false;
+                _hasPrevDist = false;
                 return;
             }
 
@@ -355,17 +496,55 @@ namespace GunGunAZ.GameCore.AI {
             _prevJumpPressed = wantJump;
             _prevMinePressed = wantMine;
 
-            bool willThrowMine = minePulse && me.RemainingMines > 0;
+            Count("Steps");
+            if (fireAct == 1) Count("FirePress");
+            if (minePulse) Count("MinePulse");
 
-            // Shaping khi ném mìn dựa trên điểm rơi dự đoán theo hướng nhìn mới
+            // [MỚI] Chi phí nhảy + đếm số lần nhảy / nhảy né đạn
+            if (jumpPulse) {
+                Count("JumpPulse");
+                Give("Jump", JumpPenalty);
+
+                if (isTraining) {
+                    ServerProjectile threat = FindMostThreatProjectile(me, out float tHit);
+                    if (threat != null && tHit >= DodgeMinTime && tHit <= DodgeMaxTime) {
+                        Count("DodgeJump");
+                    }
+                }
+            }
+
+            // Hướng nhìn sau khi áp dụng phím di chuyển (server cập nhật hướng trước khi bắn/ném)
+            bool faceRight = moveAct == 2 ? true : (moveAct == 1 ? false : me.FacingRight);
+
+            // Shaping: tiến về mục tiêu (hòm nếu đang cần súng, ngược lại là địch)
+            ApplyPotentialShaping(me);
+
+            // Bắn: phạt phát bắn không thể trúng ai (tia đạn không chạm địch nào)
+            if (fireAct == 1 && me.FireCooldown <= 0f && me.WeaponSwapTimer <= 0f && me.CurrentWeapon != null) {
+                if (!CanHitAnyEnemy(me, me.CurrentWeapon, faceRight)) {
+                    Give("WastedShot", WastedShotPenalty);
+                }
+            }
+
+            // Ném mìn: thưởng nếu nhắm gần địch, phạt nếu ném bừa hoặc tự đặt mình vào vùng nổ
+            bool willThrowMine = minePulse && me.RemainingMines > 0;
             if (willThrowMine) {
-                bool faceRight = moveAct == 2 ? true : (moveAct == 1 ? false : me.FacingRight);
+                _lastMineTime = Time.time;
+
                 Vector2 land = _match.PredictMineLanding(_botName, faceRight);
                 float radius = GameConfig.MineBlastRadius;
                 float shaping = MineThrowCost;
 
-                ServerPlayer enemy = FindNearestEnemy(me);
-                if (enemy != null && Vector2.Distance(land, enemy.Position) <= radius) shaping += MineAimBonus;
+                bool nearEnemy = false;
+                foreach (var kvp in _match.Players) {
+                    ServerPlayer p = kvp.Value;
+                    if (p == me || !p.IsAlive) continue;
+                    if (Vector2.Distance(land, p.Position) <= radius * MineMaskRadiusMul) {
+                        nearEnemy = true;
+                        break;
+                    }
+                }
+                shaping += nearEnemy ? MineAimBonus : MineWastedPenalty;
                 if (Vector2.Distance(land, me.Position) <= radius) shaping += MineSelfRiskPenalty;
                 Give("MineThrow", shaping);
             }
@@ -391,10 +570,86 @@ namespace GunGunAZ.GameCore.AI {
             discrete[3] = Input.GetKey(KeyCode.K) ? 1 : 0;
         }
 
+        // ---------------------------------------------------------------------------------------------
+        // Shaping dựa trên thế năng: thưởng = scale * (khoảng cách cũ - khoảng cách mới).
+        // Khoảng cách ưu tiên lệch TẦNG (đạn bay ngang) nên bot được khuyến khích nhảy lên / thả xuống để
+        // cùng tầng với mục tiêu. Đổi mục tiêu thì bỏ qua bước đó để không bị thưởng/phạt oan.
+        //
+        // [ĐÃ ĐỔI]
+        //  - Hòm: trọng số X riêng (PotentialCrateWeightX) vì khi đã cùng tầng thì lệch ngang mới là thứ cần giảm.
+        //  - Địch: nếu đã có thể bắn trúng thì NGỪNG thưởng tiến lại (chống lao vào mặt), phạt nhẹ nếu dí quá sát.
+        //          Khoảng cách ngang chỉ tính phần vượt PreferredRange.
+        // ---------------------------------------------------------------------------------------------
+        private void ApplyPotentialShaping(ServerPlayer me) {
+            if (!isTraining) return;
+
+            string key = null;
+            Vector2 target = Vector2.zero;
+            float scale = 0f;
+            string part = null;
+            float weightX = PotentialWeightX;
+
+            Crate crate = _needWeapon ? FindNearestCrate(me.Position) : null;
+            if (crate != null) {
+                key = "c" + crate.Id;
+                target = new Vector2(crate.Position.x, crate.LandY);
+                scale = PotentialScaleCrate;
+                part = "CrateApproach";
+                weightX = PotentialCrateWeightX;
+            } else {
+                ServerPlayer enemy = FindNearestEnemy(me);
+                if (enemy != null) {
+                    // Đã đủ gần để bắn trúng -> không cần tiến thêm
+                    if (CanHitEnemy(me, enemy, me.CurrentWeapon, me.FacingRight)) {
+                        Count("InRangeSteps");
+                        _hasPrevDist = false;
+                        _prevTargetKey = null;
+
+                        float gapX = Mathf.Abs(enemy.Position.x - me.Position.x);
+                        float gapY = Mathf.Abs(enemy.Position.y - me.Position.y);
+                        if (gapX < TooCloseX && gapY < TooCloseSameFloorY) {
+                            Give("TooClose", TooClosePenalty);
+                        }
+                        return;
+                    }
+
+                    key = "e" + enemy.Name;
+                    target = enemy.Position;
+                    scale = PotentialScaleEnemy;
+                    part = "EnemyApproach";
+                }
+            }
+
+            if (key == null) {
+                _hasPrevDist = false;
+                _prevTargetKey = null;
+                return;
+            }
+
+            float dx = Mathf.Abs(target.x - me.Position.x);
+            float dy = Mathf.Abs(target.y - me.Position.y);
+            if (part == "EnemyApproach") {
+                dx = Mathf.Max(0f, dx - PreferredRange);
+            }
+
+            float dist = dy * PotentialWeightY + dx * weightX;
+
+            if (_hasPrevDist && key == _prevTargetKey) {
+                float delta = Mathf.Clamp(_prevDist - dist, -PotentialMaxStep, PotentialMaxStep);
+                Give(part, scale * delta);
+            }
+
+            _prevDist = dist;
+            _prevTargetKey = key;
+            _hasPrevDist = true;
+        }
+
         private void OnPlayerRespawned(string playerName, string weaponId, int ammo, Vector2 pos) {
             if (playerName == _botName) {
                 _prevJumpPressed = false;
                 _prevMinePressed = false;
+                _hasPrevDist = false;
+                _lastMineTime = Time.time; // vừa được cấp lại 3 mìn: bắt chờ rồi mới được ném
             }
         }
 
@@ -439,14 +694,23 @@ namespace GunGunAZ.GameCore.AI {
         }
 
         private void OnMineHit(string victimName, string ownerName, float falloff) {
+            if (_match == null) return;
+
             float r = MineHitReward + MineHitFalloffReward * Mathf.Clamp01(falloff);
             if (victimName == ownerName) {
                 if (ownerName == _botName) Give("MineSelf", MineSelfHitPenalty);
-            } else if (ownerName == _botName) {
-                Give("MineHitDealt", r);
-            } else if (victimName == _botName) {
-                Give("MineHitTaken", -r);
+                return;
             }
+
+            if (_match.Players.TryGetValue(victimName, out ServerPlayer victim) && victim.IsAlive) {
+                if (LedgeDistance(_match.Mask, victim, -1f) <= LedgeKnockRange ||
+                    LedgeDistance(_match.Mask, victim, 1f) <= LedgeKnockRange) {
+                    r += HitTowardLedgeReward;
+                }
+            }
+
+            if (ownerName == _botName) Give("MineHitDealt", r);
+            else if (victimName == _botName) Give("MineHitTaken", -r);
         }
 
         private float LivesFraction(string playerName) {
@@ -487,8 +751,23 @@ namespace GunGunAZ.GameCore.AI {
             return LedgeScan;
         }
 
-        private bool HasJumpablePlatform(WalkMask mask, Vector2 pos, float offsetX) {
-            return mask.FindSurface(pos.x + offsetX, pos.y + 0.5f, pos.y + 3.5f, out _);
+        // Có bục nằm TRÊN đầu trong tầm nhảy (JumpReach) tại cột x + offsetX hay không.
+        // FindSurface quét theo hàng pixel nên không bỏ sót bục dày 1px.
+        private bool HasReachablePlatform(WalkMask mask, Vector2 pos, float offsetX) {
+            return mask.FindSurface(pos.x + offsetX, pos.y + 0.05f, pos.y + JumpReach, out _);
+        }
+
+        // Khoảng cách tới bục kế tiếp bên dưới (bỏ qua phần đất đang đứng). DropScan nếu không có.
+        private float DropDistance(WalkMask mask, Vector2 pos) {
+            float y = pos.y - 0.005f;
+            int guard = 0;
+            while (guard++ < 300 && mask.IsSolidAt(pos.x, y)) {
+                y -= 0.01f;
+            }
+            if (mask.FindSurface(pos.x, y - DropScan, y, out float surfaceY)) {
+                return Mathf.Max(0f, pos.y - surfaceY);
+            }
+            return DropScan;
         }
 
         private bool TryFindOtherLand(WalkMask mask, Vector2 pos, out Vector2 target) {
@@ -513,12 +792,87 @@ namespace GunGunAZ.GameCore.AI {
             return found;
         }
 
-        private bool CanHitNow(ServerPlayer me, ServerPlayer enemy, WeaponData weapon) {
-            Vector2 d = enemy.Position - me.Position;
-            bool facing = (d.x >= 0f) == me.FacingRight;
-            bool aligned = Mathf.Abs(d.y) <= GameConfig.PlayerSize.y * 0.8f;
-            bool inRange = weapon == null || weapon.MaxDistance <= 0f || Mathf.Abs(d.x) <= weapon.MaxDistance;
-            return facing && aligned && inRange;
+        // Tia đạn (theo đúng công thức của AttackManager) có chạm hộp địch không.
+        private bool CanHitEnemy(ServerPlayer me, ServerPlayer enemy, WeaponData weapon, bool faceRight) {
+            if (weapon == null || enemy == null || !enemy.IsAlive || enemy.RespawnTimerLeft > 0f) return false;
+
+            float face = faceRight ? 1f : -1f;
+            Vector2 origin = me.Position + new Vector2(
+                face * (GameConfig.Grip.x + weapon.MuzzleOffset.x),
+                GameConfig.Grip.y + weapon.MuzzleOffset.y);
+
+            Vector2 min = new Vector2(
+                enemy.Position.x - GameConfig.PlayerSize.x * 0.5f - FireAlignMargin,
+                enemy.Position.y - FireAlignMargin);
+            Vector2 max = new Vector2(
+                enemy.Position.x + GameConfig.PlayerSize.x * 0.5f + FireAlignMargin,
+                enemy.Position.y + GameConfig.PlayerSize.y + FireAlignMargin);
+
+            float maxDist = weapon.MaxDistance > 0f ? weapon.MaxDistance : 100f;
+            int count = Mathf.Max(1, weapon.ProjectileCount);
+            for (int i = 0; i < count; i++) {
+                float angle = count == 1
+                    ? 0f
+                    : -weapon.SpreadAngle * 0.5f + weapon.SpreadAngle * i / (count - 1);
+                float rad = angle * Mathf.Deg2Rad;
+                Vector2 dir = new Vector2(face * Mathf.Cos(rad), Mathf.Sin(rad));
+                if (RayHitsBox(origin, dir, min, max, maxDist)) return true;
+            }
+            return false;
+        }
+
+        private bool CanHitAnyEnemy(ServerPlayer me, WeaponData weapon, bool faceRight) {
+            foreach (var kvp in _match.Players) {
+                ServerPlayer p = kvp.Value;
+                if (p == me) continue;
+                if (CanHitEnemy(me, p, weapon, faceRight)) return true;
+            }
+            return false;
+        }
+
+        private static bool RayHitsBox(Vector2 origin, Vector2 dir, Vector2 min, Vector2 max, float maxDist) {
+            float tMin = 0f;
+            float tMax = maxDist;
+
+            for (int axis = 0; axis < 2; axis++) {
+                float d = axis == 0 ? dir.x : dir.y;
+                float o = axis == 0 ? origin.x : origin.y;
+                float mn = axis == 0 ? min.x : min.y;
+                float mx = axis == 0 ? max.x : max.y;
+
+                if (Mathf.Abs(d) < 1e-6f) {
+                    if (o < mn || o > mx) return false;
+                } else {
+                    float t1 = (mn - o) / d;
+                    float t2 = (mx - o) / d;
+                    if (t1 > t2) {
+                        float tmp = t1;
+                        t1 = t2;
+                        t2 = tmp;
+                    }
+                    tMin = Mathf.Max(tMin, t1);
+                    tMax = Mathf.Min(tMax, t2);
+                    if (tMin > tMax) return false;
+                }
+            }
+            return true;
+        }
+
+        // Với một trong hai hướng ném, điểm rơi dự đoán có gần địch nào (và không dính vào chính mình) không.
+        private bool MineHasUsefulTarget(ServerPlayer me) {
+            float radius = Mathf.Max(0.1f, GameConfig.MineBlastRadius);
+
+            for (int f = 0; f < 2; f++) {
+                Vector2 land = _match.PredictMineLanding(_botName, f == 0);
+                if (Vector2.Distance(land, me.Position) < radius * 0.8f) continue;
+
+                foreach (var kvp in _match.Players) {
+                    ServerPlayer p = kvp.Value;
+                    if (p == me || !p.IsAlive) continue;
+                    if (Vector2.Distance(land, p.Position) <= radius * MineMaskRadiusMul) return true;
+                }
+            }
+            return false;
         }
 
         private ServerPlayer FindNearestEnemy(ServerPlayer me) {
@@ -536,12 +890,14 @@ namespace GunGunAZ.GameCore.AI {
             return best;
         }
 
+        // Chọn hòm theo điểm hạ cánh (x, LandY) để không đổi mục tiêu liên tục trong lúc hòm đang rơi.
         private Crate FindNearestCrate(Vector2 pos) {
             Crate best = null;
             float bestSqr = float.MaxValue;
             IReadOnlyList<Crate> crates = _match.ActiveCrates;
             for (int i = 0; i < crates.Count; i++) {
-                float sqr = (crates[i].Position - pos).sqrMagnitude;
+                Vector2 landPoint = new Vector2(crates[i].Position.x, crates[i].LandY);
+                float sqr = (landPoint - pos).sqrMagnitude;
                 if (sqr < bestSqr) {
                     bestSqr = sqr;
                     best = crates[i];

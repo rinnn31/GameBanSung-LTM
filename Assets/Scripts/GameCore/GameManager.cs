@@ -24,7 +24,7 @@ namespace GunGunAZ.GameCore {
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            botManager.BindServer(Server);
+            botManager?.BindServer(Server);
         }
 
         private void OnDestroy() {

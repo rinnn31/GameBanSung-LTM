@@ -5,7 +5,7 @@ using UnityEngine;
 namespace GunGunAZ.GameCore.Data {
     public class PlayerInfo : INetSerializable {
         public string PlayerName { get; set; }
-        public string Hair {  get; set; }
+        public string Hair { get; set; }
         public string HairColor { get; set; }
         public string Mask { get; set; }
         public string MaskColor { get; set; }
@@ -18,7 +18,7 @@ namespace GunGunAZ.GameCore.Data {
             writer.Put(PlayerName);
             writer.Put(Hair); writer.Put(HairColor);
             writer.Put(Mask); writer.Put(MaskColor);
-            writer.Put(Helmet); writer.Put(Helmet);
+            writer.Put(Helmet); writer.Put(HelmetColor);
             writer.Put(Armor); writer.Put(ArmorColor);
         }
 

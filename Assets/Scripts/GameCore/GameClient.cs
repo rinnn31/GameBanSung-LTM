@@ -21,18 +21,6 @@ namespace GunGunAZ.GameCore {
         public PlayerInfo ClientPlayer { get; private set; }
         public string LastDisconnectedReason { get; private set; }
 
-        public bool AllPlayersInLobby {
-            get {
-                if (LobbyPlayers == null || PlayerInLobbyStatus == null) return false;
-                for (int i = 0; i < LobbyPlayers.Length; i++) {
-                    if (LobbyPlayers[i] != null && !PlayerInLobbyStatus[i]) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-
         public event Action Connected;
         public event Action<string> Disconnected;
 
@@ -229,7 +217,7 @@ namespace GunGunAZ.GameCore {
         }
 
         public void SendStartGame() {
-            if (IsHost && IsRunning() && AllPlayersInLobby) {
+            if (IsHost && IsRunning()) {
                 _endpoint.SendToAll(new C2SStartGamePacket());
             }
         }

@@ -126,6 +126,7 @@ namespace GunGunAZ.UI.Game {
         }
 
         private void HandleGameEnded(string wonPlayer) {
+ 
             endgameUI.gameObject.SetActive(true);
             endgameUI.Show(wonPlayer, string.IsNullOrEmpty(wonPlayer) ? Color.white : _playerControllers[wonPlayer].PlayerColor);
         }

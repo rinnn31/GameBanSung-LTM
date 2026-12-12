@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -12,7 +12,9 @@ namespace GunGunAZ.UI.Customize {
         public HSVAdjustWidget hsvAdjustWidget;
         public string target;
 
-        public event Action<string, string, int, int, int> StyleChanged;
+        // bool cuối: true = đang kéo slider (cần throttle), false = đổi ngay lập tức
+        public event Action<string, string, int, int, int, bool> StyleChanged;
+        public event Action<string> StyleCommitted;
 
         private List<string> _items = new List<string>();
         private int _selectedItemIdx = 0;
@@ -30,18 +32,15 @@ namespace GunGunAZ.UI.Customize {
             _v = v;
 
             inputItem.text = _items[_selectedItemIdx];
-
-            StyleChanged?.Invoke(target, _items[_selectedItemIdx], h, s, v);
         }
 
         private void Awake() {
-            
             EventTrigger eventTrigger = inputItem.gameObject.AddComponent<EventTrigger>();
 
-            EventTrigger.Entry clickEntry = new EventTrigger.Entry() {
+            EventTrigger.Entry clickEntry = new EventTrigger.Entry {
                 eventID = EventTriggerType.PointerClick
             };
-            clickEntry.callback.AddListener((d) => ChangeIndex(1));
+            clickEntry.callback.AddListener(_ => ChangeIndex(1));
             eventTrigger.triggers.Add(clickEntry);
 
             btnFixedColor.onClick.AddListener(() => {
@@ -54,7 +53,13 @@ namespace GunGunAZ.UI.Customize {
                     _h = h;
                     _s = s;
                     _v = v;
-                    StyleChanged?.Invoke(target, _items[_selectedItemIdx], h, s, v);
+                    StyleChanged?.Invoke(target, _items[_selectedItemIdx], h, s, v, true);
+                }
+            };
+
+            hsvAdjustWidget.DragEnded += t => {
+                if (t == target) {
+                    StyleCommitted?.Invoke(target);
                 }
             };
         }
@@ -64,7 +69,7 @@ namespace GunGunAZ.UI.Customize {
             _selectedItemIdx = (_items.Count + _selectedItemIdx + delta) % _items.Count;
 
             inputItem.text = _items[_selectedItemIdx];
-            StyleChanged?.Invoke(target, _items[_selectedItemIdx], _h, _s, _v);
+            StyleChanged?.Invoke(target, _items[_selectedItemIdx], _h, _s, _v, false);
         }
     }
 }

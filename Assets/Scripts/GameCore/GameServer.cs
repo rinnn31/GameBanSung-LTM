@@ -105,7 +105,7 @@ namespace GunGunAZ.GameCore {
 
         private bool AllPlayersInLobby() {
             for (int i = 0; i < _lobbyPlayers.Length; i++) {
-                if (_lobbyPlayers[i] != null && !_playerInLobby[i]) {
+                if (_lobbyPlayers[i] != null && !_playerInLobby[i] && !_botNames.Contains(_lobbyPlayers[i].PlayerName)) {
                     return false;
                 }
             }
@@ -286,8 +286,13 @@ namespace GunGunAZ.GameCore {
             }
         }
 
+        private int CountPlayers() {
+            return _lobbyPlayers.Count(p => p != null);
+        }
+
+
         private void HandleHostStartGame(int id, C2SStartGamePacket packet) {
-            if (_hostId != id || _phase != GamePhase.Lobby || _isCountdown || _connectionMappings.Count < 1 || !AllPlayersInLobby()) return;
+            if (_hostId != id || _phase != GamePhase.Lobby || _isCountdown || CountPlayers() <= 1 || !AllPlayersInLobby()) return;
 
             _phase = GamePhase.Lobby;
             _isCountdown = true;

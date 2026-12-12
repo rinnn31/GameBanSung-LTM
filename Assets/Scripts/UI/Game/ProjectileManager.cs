@@ -42,5 +42,12 @@ namespace GunGunAZ.UI.Game {
             view.End();
             _pool.Push(view);
         }
+
+        public void Clear() {
+            foreach (KeyValuePair<uint, ProjectileView> pair in _active) {
+                Release(pair.Value);
+            }
+            _active.Clear();
+        }
     }
 }

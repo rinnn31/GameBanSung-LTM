@@ -25,6 +25,8 @@ namespace GunGunAZ.GameCore {
 
         public static readonly float CounterKnockBrake = 2.5f;
 
+        public static readonly float HitBrakeLock = 0.35f;
+
         public static readonly int MaxJump = 2;
 
         public static readonly float JumpVelocity = 3.55f;
@@ -75,10 +77,8 @@ namespace GunGunAZ.GameCore {
 
         public static readonly float MineBlastRadius = 1.5f;
 
-        public static readonly float MineMaxKnockbackX = 7.5f;
+        public static readonly float MineMaxKnockback = 9f;
 
-        public static readonly float MineMaxKnockbackY = 5.2f;
-
-        public static readonly float InvulnerabilityTime = 5f;
+        public static readonly float KillCreditTime = 5f;
     }
 }

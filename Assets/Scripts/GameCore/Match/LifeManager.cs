@@ -51,7 +51,7 @@ namespace GunGunAZ.GameCore.Match {
             }
 
             if (player.IsAlive) {
-                if (Time.time - player.LastDamagedTime > GameConfig.InvulnerabilityTime) {
+                if (Time.time - player.LastDamagedTime > GameConfig.KillCreditTime) {
                     player.LastDamagedSource = null;
                 }
 
